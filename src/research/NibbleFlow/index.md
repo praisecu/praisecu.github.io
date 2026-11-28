@@ -178,6 +178,7 @@ With 86% of its weights in 4 bits, NibbleFlow cuts the Sintel error of EdgeFlowN
 With 86% of its weights in 4 bits, NibbleFlow loses less than one pixel of EPE and reaches 4.76 and 5.68, which cuts the error of EdgeFlowNet, the best deployable baseline, by **up to 45%**, with **5.4× fewer parameters**. NanoFlowNet is smaller and faster, but its INT4 error is more than twice as high.
 #}
 
+{#
 ### A controlled test of the update alone
 
 | Update | Clean | Final | Clean, last 50 | Final, last 50 | Range (oct.) | Max step |
@@ -186,6 +187,7 @@ With 86% of its weights in 4 bits, NibbleFlow loses less than one pixel of EPE a
 | **SEM** | **4.85** | **5.84** | **4.95 ± 0.06** | **5.99 ± 0.06** | **7.0** | **2<sup>0.1</sup> px** |
 
 <p class="table-note">Sintel EPE of the same network, trained on FlyingChairs only with the same seed, changing only the output of the update block; last 50: mean ± std over the last 50 epochs. The range and the largest step are measured at the first update of the 1/32 level.</p>
+#}
 
 ## Downstream: visual odometry
 
