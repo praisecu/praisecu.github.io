@@ -158,6 +158,117 @@ RAFT-small iterates a GRU at a single scale, RAPIDFlow refines from coarse to fi
 **Attribution of the quantization error.** Quantizing one part of the network at a time locates this loss in a single layer. In RAPIDFlow, the 4-bit weights of the last convolution alone, which is the layer that SEM replaces, account for **nearly all of the loss of the linear version**. Keeping this one layer in 8 bits also rescues the linear version, which then matches SEM. The value of SEM is that its output layer tolerates 4-bit weights like every other layer, so no layer needs special treatment.
 #}
 
+<figure class="tf-widget" id="nf-sem-widget">
+<div class="tf-controls">
+<div class="tf-group"><span class="tf-group-label">Precision</span><button class="tf-chip" type="button" data-sprec="F32" aria-pressed="false">FP32</button><button class="tf-chip" type="button" data-sprec="INT4" aria-pressed="true">INT4: linear vs SEM</button></div>
+<div class="tf-group"><span class="tf-group-label">Metric</span><button class="tf-chip" type="button" data-smetric="0" aria-pressed="true">Sintel Clean</button><button class="tf-chip" type="button" data-smetric="1" aria-pressed="false">Sintel Final</button><button class="tf-chip" type="button" data-smetric="2" aria-pressed="false">FlyingChairs</button></div>
+</div>
+<div class="tf-legend" id="nf-sem-legend"><span style="--sw:var(--rb-lin-bottom)">INT4, linear</span><span style="--sw:var(--sem)">INT4, SEM</span><span style="--sw:var(--tf-ref)">FP32 (tick)</span></div>
+<svg class="tf-svg" id="nf-sem-svg" viewBox="0 0 640 220" role="img" aria-label="EPE of four iterative networks with the linear output layer and with SEM"></svg>
+<figcaption id="nf-sem-cap"></figcaption>
+</figure>
+
+<script>
+(function () {
+  "use strict";
+  var NS = "http://www.w3.org/2000/svg";
+  var root = document.getElementById("nf-sem-widget"); if (!root) return;
+  var svg = document.getElementById("nf-sem-svg"), cap = document.getElementById("nf-sem-cap"), legend = document.getElementById("nf-sem-legend");
+  var NETS = ["RAFT-small", "RAPIDFlow-it12", "RAPIDFlow-it1", "IRR-PWC"];
+  /* EPE: Sintel Clean, Sintel Final, FlyingChairs (paper Table 1); FP32 is the linear version */
+  var F32 = [[2.84, 4.06, 1.71], [2.57, 3.59, 1.71], [5.32, 6.07, 4.21], [2.94, 4.18, 1.83]];
+  var LIN = [[17.83, 19.70, 8.96], [4.85, 5.83, 3.55], [9.73, 10.25, 8.69], [5.72, 6.72, 3.27]];
+  var SEM = [[8.79, 10.46, 3.89], [3.27, 4.28, 2.33], [5.84, 6.57, 4.83], [4.43, 5.66, 2.70]];
+  var st = { prec: "INT4", m: 0 };
+
+  function el(tag, attrs, parent, text) {
+    var e = document.createElementNS(NS, tag);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    if (text !== undefined) e.textContent = text;
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  function clear() { while (svg.firstChild) svg.removeChild(svg.firstChild); }
+  function vw() { return (svg.clientWidth || svg.parentNode.clientWidth || 640) < 520 ? 380 : 640; }
+  function niceStep(span, n) {
+    var raw = span / n, p = Math.pow(10, Math.floor(Math.log10(raw))), f = raw / p;
+    return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 2.5 ? 2.5 : f <= 5 ? 5 : 10) * p;
+  }
+  function tickLabel(v, step) { return Number.isInteger(step) ? v.toFixed(0) : v.toFixed(1); }
+  function chipGroup(attr, onPick) {
+    var bs = Array.prototype.slice.call(root.querySelectorAll("[" + attr + "]"));
+    bs.forEach(function (b) {
+      b.addEventListener("click", function () {
+        bs.forEach(function (o) { o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
+        onPick(b.getAttribute(attr));
+      });
+    });
+  }
+  function axis(W, L, R, top, H, max, step) {
+    var sx = function (v) { return L + (W - L - R) * v / max; };
+    for (var tv = 0; tv <= max + 1e-9; tv += step) {
+      el("line", { x1: sx(tv), x2: sx(tv), y1: top - 8, y2: H - 22, class: "tf-gridline" }, svg);
+      el("text", { x: sx(tv), y: H - 6, "text-anchor": "middle", "font-size": 11, class: "tf-muted" }, svg, tickLabel(tv, step));
+    }
+    return sx;
+  }
+
+  function drawF32() {
+    clear(); legend.style.display = "none";
+    var W = vw(), L = W < 600 ? 112 : 140, R = W < 600 ? 48 : 60, top = 8, bh = 20, gap = 16;
+    var H = top + NETS.length * (bh + gap) + 22;
+    svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+    var vals = F32.map(function (r) { return r[st.m]; });
+    var vmax = Math.max.apply(null, vals) * 1.04, step = niceStep(vmax, 5), max = Math.ceil(vmax / step) * step;
+    var sx = axis(W, L, R, top + 4, H, max, step);
+    NETS.forEach(function (n, i) {
+      var y = top + i * (bh + gap), v = F32[i][st.m];
+      el("text", { x: L - 10, y: y + bh / 2 + 4.5, "text-anchor": "end", "font-size": 13 }, svg, n);
+      var bar = el("rect", { x: L, y: y, height: bh, width: Math.max(1, sx(v) - L), rx: 4, fill: "var(--tf-ref)", class: "tf-anim" }, svg);
+      el("title", {}, bar, n + " FP32: " + v.toFixed(2));
+      el("text", { x: sx(v) + 6, y: y + bh / 2 + 4.5, "font-size": 12.5 }, svg, v.toFixed(2));
+    });
+    cap.innerHTML = "FP32 EPE of the linear version.";
+  }
+
+  function drawINT4() {
+    clear(); legend.style.display = "";
+    var W = vw(), L = W < 600 ? 112 : 140, R = W < 600 ? 96 : 120, top = 14, rowH = 36;
+    var H = top + NETS.length * rowH + 18;
+    svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+    var hi = Math.max.apply(null, LIN.map(function (r) { return r[st.m]; }));
+    var step = niceStep(hi, 5), max = Math.ceil(hi * 1.02 / step) * step;
+    var sx = axis(W, L, R, top, H, max, step);
+    var cuts = [];
+    NETS.forEach(function (n, i) {
+      var y = top + i * rowH + 6, f = F32[i][st.m], a = LIN[i][st.m], s = SEM[i][st.m];
+      cuts.push(100 * (a - s) / a);
+      el("text", { x: L - 10, y: y + 4.5, "text-anchor": "end", "font-size": 13 }, svg, n);
+      el("line", { x1: sx(s), x2: sx(a), y1: y, y2: y, stroke: "var(--pp-border)", "stroke-width": 4, "stroke-linecap": "round" }, svg);
+      var tk = el("line", { x1: sx(f), x2: sx(f), y1: y - 9, y2: y + 9, stroke: "var(--tf-ref)", "stroke-width": 2.5, "stroke-linecap": "round" }, svg);
+      el("title", {}, tk, n + " FP32: " + f.toFixed(2));
+      var c1 = el("circle", { cx: sx(a), cy: y, r: 6.5, fill: "var(--rb-lin-bottom)" }, svg); el("title", {}, c1, n + " INT4, linear: " + a.toFixed(2));
+      var c2 = el("circle", { cx: sx(s), cy: y, r: 6.5, fill: "var(--sem)" }, svg); el("title", {}, c2, n + " INT4, SEM: " + s.toFixed(2));
+      var t = el("text", { x: W - R + 14, y: y + 4.5, "font-size": 12.5 }, svg);
+      el("tspan", { class: "tf-muted" }, t, a.toFixed(2) + " → ");
+      el("tspan", { class: "tf-strong" }, t, s.toFixed(2));
+    });
+    var lo = Math.min.apply(null, cuts), up = Math.max.apply(null, cuts);
+    cap.innerHTML = "With 4-bit weights, SEM lowers the error of the linear version by " + lo.toFixed(0) + "–" + up.toFixed(0) + "%.";
+  }
+
+  function draw() { if (st.prec === "F32") drawF32(); else drawINT4(); }
+  chipGroup("data-sprec", function (v) { st.prec = v; draw(); });
+  chipGroup("data-smetric", function (v) { st.m = +v; draw(); });
+  draw();
+  var last = window.innerWidth < 600, t;
+  window.addEventListener("resize", function () {
+    clearTimeout(t);
+    t = setTimeout(function () { var now = window.innerWidth < 600; if (now !== last) { last = now; draw(); } }, 150);
+  });
+})();
+</script>
+
 ### Comparison with edge optical flow networks
 
 {# Table, hidden for now: the chart below shows the same numbers.
