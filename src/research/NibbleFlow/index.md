@@ -203,12 +203,14 @@ INT4 flow into the same pose estimator, no depth. NibbleFlow has the lowest ATE 
 Dense flow on a small robot is rarely the end product, so we test whether the ranking survives a downstream task. The three deployable networks run in INT4 and feed the same pose estimator, the five point algorithm inside RANSAC. No depth is used and the translation scale is taken from the ground truth, so the metrics measure only how well the flow constrains the camera rotation and the direction of travel.
 #}
 
+{#
 | Mean ATE (m) | NibbleFlow | EdgeFlowNet | NanoFlowNet | Ground truth flow |
 |---|:---:|:---:|:---:|:---:|
 | TartanAir, 8 synthetic trajectories | **4.95** | 6.70 | 10.64 | 0.26 |
 | UZH-FPV, 3 real drone flights | **5.46** | 8.89 | 18.76 | n/a |
 
 <p class="table-note">ATE after SE(3) alignment, mean over the sequences.</p>
+#}
 
 {# Longer table note, hidden for now.
 <p class="table-note">Absolute trajectory error after SE(3) alignment, unweighted mean over the sequences. NibbleFlow has the lowest ATE on seven of the eleven sequences, EdgeFlowNet on four and NanoFlowNet on none.</p>
