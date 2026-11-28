@@ -109,7 +109,9 @@ Because the step is a product, the outputs set its **logarithm**, so an error in
 Taking the logarithm turns the product into a sum, so the network's outputs set the **logarithm** of the step. An error in them becomes a **relative** error of the step, and a step of $$2^{-6}$$ pixels and a step of $$2^{2}$$ pixels are taken with the same relative precision.
 #}
 
+{# Key-idea box, hidden for now.
 <div class="key-idea"><strong>Why it suits integer hardware.</strong> Every output lies in a fixed interval and quantizes to 8 bits with a static scale; decoding needs only a softmax, a 1×1 convolution and elementwise products, all of which edge accelerators support.</div>
+#}
 
 {# Longer text, hidden for now.
 <div class="key-idea"><strong>Why it suits integer hardware.</strong> Every predicted quantity lies in a fixed interval, $$\tanh(a)\in(-1,1)$$, $$\boldsymbol{\pi}\in[0,1]^K$$ and $$2\sigma(b)\in(0,2)$$, so each quantizes to 8 bits with a static scale. Decoding needs only a softmax, a fixed 1×1 convolution with weights $$2^k$$ and two elementwise products, all of which edge accelerators support.</div>
