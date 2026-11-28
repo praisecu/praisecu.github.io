@@ -174,7 +174,11 @@ RAFT-small iterates a GRU at a single scale, RAPIDFlow refines from coarse to fi
 <p class="table-note">EPE of the INT4 networks quantized for the Hailo-8 (lower is better), on all 1041 Sintel pairs and 640 FlyingChairs validation pairs. In FP32, NibbleFlow reaches 3.88 / 4.76 on Sintel clean / final. No network is trained or calibrated on Sintel.</p>
 #}
 
+With 86% of its weights in 4 bits, NibbleFlow is the most accurate edge network on every benchmark.
+
+{# Longer text, hidden for now.
 With 86% of its weights in 4 bits, NibbleFlow cuts the Sintel error of EdgeFlowNet, the best deployable baseline, by **up to 45%** with **5.4× fewer parameters**. NanoFlowNet is smaller and faster, but its INT4 error is more than twice as high.
+#}
 
 <figure class="tf-widget" id="nf-bench-widget">
 <div class="tf-controls">
@@ -185,7 +189,7 @@ With 86% of its weights in 4 bits, NibbleFlow cuts the Sintel error of EdgeFlowN
 <figcaption id="nf-bench-cap"></figcaption>
 </figure>
 
-<p class="table-note">INT4 EPE measured on the Hailo-8. No network is trained or calibrated on Sintel.</p>
+<p class="table-note">INT4 EPE and FPS on the Hailo-8, Float32 FPS on the CPU of a Raspberry Pi 5. No network is trained or calibrated on Sintel.</p>
 
 <script>
 (function () {
@@ -196,7 +200,10 @@ With 86% of its weights in 4 bits, NibbleFlow cuts the Sintel error of EdgeFlowN
   var KEYS = ["nibbleflow", "edgeflownet", "nanoflownet"];
   var COL = { nibbleflow: "var(--sem)", edgeflownet: "var(--tf-blue)", nanoflownet: "var(--tf-purple)" };
   var NAME = { nibbleflow: "NibbleFlow (Ours)", edgeflownet: "EdgeFlowNet", nanoflownet: "NanoFlowNet" };
-  var SUB = { nibbleflow: "0.51M, 15.2 FPS", edgeflownet: "2.75M, 76.3 FPS", nanoflownet: "0.17M, 120.6 FPS" };
+  var PARAMS = { nibbleflow: "0.51M", edgeflownet: "2.75M", nanoflownet: "0.17M" };
+  /* FPS (paper Table 1): Float32 on the CPU of a Raspberry Pi 5, INT4 on the Hailo-8 */
+  var FPS = { F32: { nibbleflow: "2.25", edgeflownet: "1.02", nanoflownet: "11.24" },
+              INT4: { nibbleflow: "15.19", edgeflownet: "76.30", nanoflownet: "120.55" } };
   /* EPE: Sintel Clean, Sintel Final, FlyingChairs (paper Table 1) */
   var T = {
     F32: { nibbleflow: [3.88, 4.76, 2.45], edgeflownet: [7.41, 8.25, 3.56], nanoflownet: [9.35, 9.83, 7.04] },
@@ -231,7 +238,7 @@ With 86% of its weights in 4 bits, NibbleFlow cuts the Sintel error of EdgeFlowN
   }
   function label(x, y, k) {
     el("text", { x: x, y: y + 4.5, "text-anchor": "end", "font-size": 13, class: k === "nibbleflow" ? "tf-strong" : "" }, svg, NAME[k]);
-    el("text", { x: x, y: y + 17.5, "text-anchor": "end", "font-size": 10.5, class: "tf-muted" }, svg, SUB[k]);
+    el("text", { x: x, y: y + 17.5, "text-anchor": "end", "font-size": 10.5, class: "tf-muted" }, svg, PARAMS[k] + (FPS[st.prec] ? ", " + FPS[st.prec][k] + " FPS" : ""));
   }
 
   function drawBars() {
