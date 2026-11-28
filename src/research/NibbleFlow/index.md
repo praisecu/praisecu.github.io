@@ -174,6 +174,120 @@ RAFT-small iterates a GRU at a single scale, RAPIDFlow refines from coarse to fi
 
 With 86% of its weights in 4 bits, NibbleFlow cuts the Sintel error of EdgeFlowNet, the best deployable baseline, by **up to 45%** with **5.4× fewer parameters**. NanoFlowNet is smaller and faster, but its INT4 error is more than twice as high.
 
+<figure class="tf-widget" id="nf-bench-widget">
+<div class="tf-controls">
+<div class="tf-group"><span class="tf-group-label">Precision</span><button class="tf-chip" type="button" data-nprec="F32" aria-pressed="false">Float32</button><button class="tf-chip" type="button" data-nprec="INT4" aria-pressed="true">INT4</button><button class="tf-chip" type="button" data-nprec="GAP" aria-pressed="false">F32 → INT4</button></div>
+<div class="tf-group"><span class="tf-group-label">Metric</span><button class="tf-chip" type="button" data-nmetric="0" aria-pressed="true">Sintel Clean</button><button class="tf-chip" type="button" data-nmetric="1" aria-pressed="false">Sintel Final</button><button class="tf-chip" type="button" data-nmetric="2" aria-pressed="false">FlyingChairs</button></div>
+</div>
+<svg class="tf-svg" id="nf-bench-svg" viewBox="0 0 640 200" role="img" aria-label="EPE of NibbleFlow, EdgeFlowNet and NanoFlowNet"></svg>
+<figcaption id="nf-bench-cap"></figcaption>
+</figure>
+
+<script>
+(function () {
+  "use strict";
+  var NS = "http://www.w3.org/2000/svg";
+  var root = document.getElementById("nf-bench-widget"); if (!root) return;
+  var svg = document.getElementById("nf-bench-svg"), cap = document.getElementById("nf-bench-cap");
+  var KEYS = ["nibbleflow", "edgeflownet", "nanoflownet"];
+  var COL = { nibbleflow: "var(--tf-orange)", edgeflownet: "var(--tf-blue)", nanoflownet: "var(--tf-purple)" };
+  var NAME = { nibbleflow: "NibbleFlow (Ours)", edgeflownet: "EdgeFlowNet", nanoflownet: "NanoFlowNet" };
+  var SUB = { nibbleflow: "0.51M, 15.2 FPS", edgeflownet: "2.75M, 76.3 FPS", nanoflownet: "0.17M, 120.6 FPS" };
+  /* EPE: Sintel Clean, Sintel Final, FlyingChairs (paper Table 1) */
+  var T = {
+    F32: { nibbleflow: [3.88, 4.76, 2.45], edgeflownet: [7.41, 8.25, 3.56], nanoflownet: [9.35, 9.83, 7.04] },
+    INT4: { nibbleflow: [4.76, 5.68, 3.14], edgeflownet: [8.65, 9.22, 5.50], nanoflownet: [14.14, 14.31, 10.39] }
+  };
+  /* INT4 minus Float32, from the unrounded EPEs (paper supplementary) */
+  var GAP = { nibbleflow: [0.87, 0.92, 0.69], edgeflownet: [1.24, 0.97, 1.94], nanoflownet: [4.78, 4.48, 3.35] };
+  var st = { prec: "INT4", m: 0 };
+
+  function el(tag, attrs, parent, text) {
+    var e = document.createElementNS(NS, tag);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    if (text !== undefined) e.textContent = text;
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  function clear() { while (svg.firstChild) svg.removeChild(svg.firstChild); }
+  function vw() { return (svg.clientWidth || svg.parentNode.clientWidth || 640) < 520 ? 380 : 640; }
+  function niceStep(span, n) {
+    var raw = span / n, p = Math.pow(10, Math.floor(Math.log10(raw))), f = raw / p;
+    return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 2.5 ? 2.5 : f <= 5 ? 5 : 10) * p;
+  }
+  function tickLabel(v, step) { return Number.isInteger(step) ? v.toFixed(0) : v.toFixed(1); }
+  function chipGroup(attr, onPick) {
+    var bs = Array.prototype.slice.call(root.querySelectorAll("[" + attr + "]"));
+    bs.forEach(function (b) {
+      b.addEventListener("click", function () {
+        bs.forEach(function (o) { o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
+        onPick(b.getAttribute(attr));
+      });
+    });
+  }
+  function label(x, y, k) {
+    el("text", { x: x, y: y + 4.5, "text-anchor": "end", "font-size": 13, class: k === "nibbleflow" ? "tf-strong" : "" }, svg, NAME[k]);
+    el("text", { x: x, y: y + 17.5, "text-anchor": "end", "font-size": 10.5, class: "tf-muted" }, svg, SUB[k]);
+  }
+
+  function drawBars() {
+    clear();
+    var W = vw(), L = W < 600 ? 118 : 150, R = W < 600 ? 52 : 70, top = 8, bh = W < 600 ? 26 : 22, gap = W < 600 ? 24 : 18;
+    var H = top + KEYS.length * (bh + gap) + 24;
+    svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+    var vals = KEYS.map(function (k) { return T[st.prec][k][st.m]; });
+    var vmax = Math.max.apply(null, vals) * 1.04, step = niceStep(vmax, 5), max = Math.ceil(vmax / step) * step;
+    var sx = function (v) { return L + (W - L - R) * v / max; };
+    for (var tv = 0; tv <= max + 1e-9; tv += step) {
+      el("line", { x1: sx(tv), x2: sx(tv), y1: top - 4, y2: H - 22, class: "tf-gridline" }, svg);
+      el("text", { x: sx(tv), y: H - 6, "text-anchor": "middle", "font-size": 11, class: "tf-muted" }, svg, tickLabel(tv, step));
+    }
+    KEYS.forEach(function (k, i) {
+      var y = top + i * (bh + gap), v = T[st.prec][k][st.m];
+      label(L - 10, y + bh / 2, k);
+      var bar = el("rect", { x: L, y: y, height: bh, width: Math.max(1, sx(v) - L), rx: 4, fill: COL[k], class: "tf-anim" }, svg);
+      el("title", {}, bar, NAME[k] + ": " + v.toFixed(2));
+      el("text", { x: sx(v) + 6, y: y + bh / 2 + 4.5, "font-size": 12.5, class: k === "nibbleflow" ? "tf-strong" : "" }, svg, v.toFixed(2));
+    });
+    var n = T[st.prec].nibbleflow[st.m], e = T[st.prec].edgeflownet[st.m];
+    cap.innerHTML = "NibbleFlow is " + (100 * (e - n) / e).toFixed(0) + "% lower than EdgeFlowNet.";
+  }
+
+  function drawGap() {
+    clear();
+    var W = vw(), L = W < 600 ? 118 : 150, R = W < 600 ? 50 : 60, top = 14, rowH = 40;
+    var H = top + KEYS.length * rowH + 22;
+    svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+    var vals = []; KEYS.forEach(function (k) { vals.push(T.F32[k][st.m], T.INT4[k][st.m]); });
+    var hi = Math.max.apply(null, vals), step = niceStep(hi, 5), b = Math.ceil(hi * 1.05 / step) * step;
+    var sx = function (v) { return L + (W - L - R) * v / b; };
+    for (var tv = 0; tv <= b + 1e-9; tv += step) {
+      el("line", { x1: sx(tv), x2: sx(tv), y1: top - 10, y2: H - 22, class: "tf-gridline" }, svg);
+      el("text", { x: sx(tv), y: H - 6, "text-anchor": "middle", "font-size": 11, class: "tf-muted" }, svg, tickLabel(tv, step));
+    }
+    KEYS.forEach(function (k, i) {
+      var y = top + i * rowH + 6, f = T.F32[k][st.m], q = T.INT4[k][st.m];
+      label(L - 10, y, k);
+      el("line", { x1: sx(f), x2: sx(q), y1: y, y2: y, stroke: COL[k], "stroke-width": 4, "stroke-linecap": "round" }, svg);
+      var c1 = el("circle", { cx: sx(f), cy: y, r: 6, fill: COL[k] }, svg); el("title", {}, c1, NAME[k] + " Float32: " + f.toFixed(2));
+      var c2 = el("circle", { cx: sx(q), cy: y, r: 6, fill: "var(--pp-surface)", stroke: COL[k], "stroke-width": 2.5 }, svg); el("title", {}, c2, NAME[k] + " INT4: " + q.toFixed(2));
+      el("text", { x: sx(q) + 12, y: y + 4.5, "font-size": 12.5, class: k === "nibbleflow" ? "tf-strong" : "" }, svg, "+" + GAP[k][st.m].toFixed(2));
+    });
+    cap.innerHTML = "Float32 (filled) to INT4 (open).";
+  }
+
+  function draw() { if (st.prec === "GAP") drawGap(); else drawBars(); }
+  chipGroup("data-nprec", function (v) { st.prec = v; draw(); });
+  chipGroup("data-nmetric", function (v) { st.m = +v; draw(); });
+  draw();
+  var last = window.innerWidth < 600, t;
+  window.addEventListener("resize", function () {
+    clearTimeout(t);
+    t = setTimeout(function () { var now = window.innerWidth < 600; if (now !== last) { last = now; draw(); } }, 150);
+  });
+})();
+</script>
+
 {# Previous text, hidden for now.
 With 86% of its weights in 4 bits, NibbleFlow loses less than one pixel of EPE and reaches 4.76 and 5.68, which cuts the error of EdgeFlowNet, the best deployable baseline, by **up to 45%**, with **5.4× fewer parameters**. NanoFlowNet is smaller and faster, but its INT4 error is more than twice as high.
 #}
