@@ -160,6 +160,7 @@ RAFT-small iterates a GRU at a single scale, RAPIDFlow refines from coarse to fi
 
 ### Comparison with edge optical flow networks
 
+{# Table, hidden for now: the chart below shows the same numbers.
 | Network | Params | GMACs | Sintel clean | Sintel final | Chairs | Hailo-8 FPS |
 |---|:---:|:---:|:---:|:---:|:---:|:---:|
 | NanoFlowNet | 0.17M | 0.93 | 14.14 | 14.31 | 10.39 | 120.55 |
@@ -167,6 +168,7 @@ RAFT-small iterates a GRU at a single scale, RAPIDFlow refines from coarse to fi
 | **NibbleFlow (ours)** | **0.51M** | 6.97 | **4.76** | **5.68** | **3.14** | 15.19 |
 
 <p class="table-note">EPE of the INT4 networks on the Hailo-8, on Sintel and the FlyingChairs validation set. In FP32, NibbleFlow reaches 3.88 / 4.76 on Sintel clean / final. No network is trained or calibrated on Sintel.</p>
+#}
 
 {# Previous table note, hidden for now.
 <p class="table-note">EPE of the INT4 networks quantized for the Hailo-8 (lower is better), on all 1041 Sintel pairs and 640 FlyingChairs validation pairs. In FP32, NibbleFlow reaches 3.88 / 4.76 on Sintel clean / final. No network is trained or calibrated on Sintel.</p>
@@ -183,6 +185,8 @@ With 86% of its weights in 4 bits, NibbleFlow cuts the Sintel error of EdgeFlowN
 <figcaption id="nf-bench-cap"></figcaption>
 </figure>
 
+<p class="table-note">INT4 EPE measured on the Hailo-8. No network is trained or calibrated on Sintel.</p>
+
 <script>
 (function () {
   "use strict";
@@ -190,7 +194,7 @@ With 86% of its weights in 4 bits, NibbleFlow cuts the Sintel error of EdgeFlowN
   var root = document.getElementById("nf-bench-widget"); if (!root) return;
   var svg = document.getElementById("nf-bench-svg"), cap = document.getElementById("nf-bench-cap");
   var KEYS = ["nibbleflow", "edgeflownet", "nanoflownet"];
-  var COL = { nibbleflow: "var(--tf-orange)", edgeflownet: "var(--tf-blue)", nanoflownet: "var(--tf-purple)" };
+  var COL = { nibbleflow: "var(--sem)", edgeflownet: "var(--tf-blue)", nanoflownet: "var(--tf-purple)" };
   var NAME = { nibbleflow: "NibbleFlow (Ours)", edgeflownet: "EdgeFlowNet", nanoflownet: "NanoFlowNet" };
   var SUB = { nibbleflow: "0.51M, 15.2 FPS", edgeflownet: "2.75M, 76.3 FPS", nanoflownet: "0.17M, 120.6 FPS" };
   /* EPE: Sintel Clean, Sintel Final, FlyingChairs (paper Table 1) */
