@@ -76,7 +76,11 @@ Refinement needs steps of very different sizes: the first iterations cover most 
 Refinement asks one output layer for steps of very different sizes. The first iterations must cover most of the motion, while the last ones only polish it. At the first step of our coarsest level alone, the needed steps span **seven octaves**, from $$2^{-6}$$ to $$2^{1}$$ pixels.
 #}
 
+A linear output layer represents a step the way a **fixed point** number represents a value: its absolute error sets the smallest step it can output accurately, and its largest output sets the largest step, so the range of accurate steps has a fixed width.
+
+{# Longer text, hidden for now.
 A standard linear output head represents a step the way a **fixed point** number represents a value. Its error is absolute, so this error decides the smallest step the head can take accurately, while the largest value of the last layer decides the largest one. The window of accurate steps therefore has a fixed width.
+#}
 
 <figure class="media-figure range-figure">
 <div class="range-bars" role="img" aria-label="Measured range of one step. Linear update, 0.013 to 0.66 pixels, a 49 times range. SEM, 0.008 to 1.07 pixels, a 128 times range.">
