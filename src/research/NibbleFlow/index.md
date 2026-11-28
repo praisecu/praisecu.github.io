@@ -137,7 +137,11 @@ Drag the slider. Both sides are the same network in INT4, with its linear output
 
 ### SEM in existing networks
 
+We replace only the output layer of three iterative networks with SEM and train both versions identically on FlyingChairs.
+
+{# Longer text, hidden for now.
 We replace only the output layer of three iterative networks with SEM and train both versions identically on FlyingChairs. In floating point, RAFT-small and RAPIDFlow lose no accuracy; with 4-bit weights, SEM loses far less.
+#}
 
 {# Previous text, hidden for now. Remove this comment wrapper to show it again.
 RAFT-small iterates a GRU at a single scale, RAPIDFlow refines from coarse to fine with a shared block, and IRR-PWC refines a feature pyramid with shared weights. In each network, we replace the convolution that regresses the update by the SEM head, with the same exponents for all networks and no tuning, and change nothing else. Both versions are trained from scratch on FlyingChairs with the official settings and the same seed. Replacing the output layer costs no accuracy in RAFT-small and RAPIDFlow in floating point. **The picture changes completely once the weights are quantized to 4 bits.**
@@ -152,9 +156,13 @@ RAFT-small iterates a GRU at a single scale, RAPIDFlow refines from coarse to fi
 | IRR-PWC | 2.94 | 5.72 | **4.43** |
 #}
 
+{# Previous table note, hidden for now.
 <p class="table-note">Sintel clean EPE (lower is better). FP32 is the linear version. INT4 is 4-bit weights with 8-bit activations, simulated with the same quantizer for both versions. Only in IRR-PWC are two layers kept in 8 bits in both versions. With one iteration of RAPIDFlow, 4-bit weights add 4.41 EPE to the linear version and only 0.61 to SEM, which removes 86% of the added error.</p>
+#}
 
+{# Key-idea box, hidden for now.
 <div class="key-idea"><strong>Where the error comes from.</strong> In RAPIDFlow, the 4-bit weights of the last convolution, the layer that SEM replaces, account for nearly all of the loss of the linear version. SEM lets this layer use 4-bit weights like every other layer.</div>
+#}
 
 {# Previous text, hidden for now. Remove this comment wrapper to show it again.
 **Attribution of the quantization error.** Quantizing one part of the network at a time locates this loss in a single layer. In RAPIDFlow, the 4-bit weights of the last convolution alone, which is the layer that SEM replaces, account for **nearly all of the loss of the linear version**. Keeping this one layer in 8 bits also rescues the linear version, which then matches SEM. The value of SEM is that its output layer tolerates 4-bit weights like every other layer, so no layer needs special treatment.
@@ -169,6 +177,8 @@ RAFT-small iterates a GRU at a single scale, RAPIDFlow refines from coarse to fi
 <svg class="tf-svg" id="nf-sem-svg" viewBox="0 0 640 220" role="img" aria-label="EPE of four iterative networks with the linear output layer and with SEM"></svg>
 <figcaption id="nf-sem-cap"></figcaption>
 </figure>
+
+<p class="table-note">INT4: 4-bit weights and 8-bit activations, simulated with the same quantizer for both versions; in IRR-PWC, two layers stay in 8 bits.</p>
 
 <script>
 (function () {
