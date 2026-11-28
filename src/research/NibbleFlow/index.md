@@ -70,7 +70,11 @@ This efficiency comes at a price, since these accelerators execute only a **stat
 
 ## The problem lives in one layer
 
+Refinement needs steps of very different sizes: the first iterations cover most of the motion, the last ones only polish it. At the first step of our coarsest level alone, they span **seven octaves**, from $$2^{-6}$$ to $$2^{1}$$ pixels.
+
+{# Longer text, hidden for now.
 Refinement asks one output layer for steps of very different sizes. The first iterations must cover most of the motion, while the last ones only polish it. At the first step of our coarsest level alone, the needed steps span **seven octaves**, from $$2^{-6}$$ to $$2^{1}$$ pixels.
+#}
 
 A standard linear output head represents a step the way a **fixed point** number represents a value. Its error is absolute, so this error decides the smallest step the head can take accurately, while the largest value of the last layer decides the largest one. The window of accurate steps therefore has a fixed width.
 
