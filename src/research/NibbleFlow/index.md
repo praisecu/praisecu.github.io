@@ -669,10 +669,10 @@ Pick a scene and a network from Fig. 3 of the paper and drag the slider. The rig
   var DIR = "/research/NibbleFlow/static/images/explorer/";
   /* Per-pair EPE of Fig. 3 of the paper: FP32, INT4 with the linear output layer, INT4 with SEM */
   var SC = [
-    { key: "clean1", label: "Sintel Clean 1", e: { nibble: [0.81, 6.51, 1.41], rapid: [0.61, 3.65, 1.24], raft: [0.68, 15.05, 3.50], irr: [0.62, 1.79, 1.72] } },
-    { key: "clean2", label: "Sintel Clean 2", e: { nibble: [2.77, 35.02, 3.78], rapid: [1.50, 6.84, 2.63], raft: [1.74, 17.60, 8.07], irr: [1.65, 7.78, 4.43] } },
-    { key: "final", label: "Sintel Final", e: { nibble: [0.97, 8.46, 1.59], rapid: [0.69, 5.99, 1.28], raft: [0.97, 13.71, 3.30], irr: [0.71, 2.06, 1.58] } },
-    { key: "chairs", label: "FlyingChairs", e: { nibble: [1.64, 13.06, 2.11], rapid: [0.52, 4.80, 1.14], raft: [0.76, 7.67, 3.39], irr: [0.81, 2.94, 1.65] } }
+    { key: "clean1", label: "Clean \u00B7 temple_2", cap: "Sintel Clean temple_2", e: { nibble: [0.81, 6.51, 1.41], rapid: [0.61, 3.65, 1.24], raft: [0.68, 15.05, 3.50], irr: [0.62, 1.79, 1.72] } },
+    { key: "clean2", label: "Clean \u00B7 ambush_4", cap: "Sintel Clean ambush_4", e: { nibble: [2.77, 35.02, 3.78], rapid: [1.50, 6.84, 2.63], raft: [1.74, 17.60, 8.07], irr: [1.65, 7.78, 4.43] } },
+    { key: "final", label: "Final \u00B7 cave_2", cap: "Sintel Final cave_2", e: { nibble: [0.97, 8.46, 1.59], rapid: [0.69, 5.99, 1.28], raft: [0.97, 13.71, 3.30], irr: [0.71, 2.06, 1.58] } },
+    { key: "chairs", label: "Chairs \u00B7 03032", cap: "FlyingChairs 03032", e: { nibble: [1.64, 13.06, 2.11], rapid: [0.52, 4.80, 1.14], raft: [0.76, 7.67, 3.39], irr: [0.81, 2.94, 1.65] } }
   ];
   var NETS = [["nibble", "NibbleFlow (Ours)"], ["rapid", "RAPIDFlow"], ["raft", "RAFT-small"], ["irr", "IRR-PWC"]];
   var LEFT = [["lin", "Linear INT4"], ["f32", "FP32"], ["gt", "Ground Truth"]];
@@ -709,9 +709,9 @@ Pick a scene and a network from Fig. 3 of the paper and drag the slider. The rig
     document.getElementById("nf-ex-lbl-before").textContent = lbl(s, st.left);
     document.getElementById("nf-ex-lbl-after").textContent = lbl(s, "sem");
     document.getElementById("nf-ex-input").src = file(s, "input");
-    document.getElementById("nf-ex-input-cap").textContent = "Input, " + s.label.replace(/ \d$/, "");
+    document.getElementById("nf-ex-input-cap").textContent = "Input, " + s.cap;
     /* the input frame and the two views the slider is not showing */
-    document.getElementById("nf-ex-rest").innerHTML = [["input", "Input, " + s.label.replace(/ \d$/, "")]].concat(LEFT.filter(function (l) { return l[0] !== st.left; })).map(function (l) {
+    document.getElementById("nf-ex-rest").innerHTML = [["input", "Input, " + s.cap]].concat(LEFT.filter(function (l) { return l[0] !== st.left; })).map(function (l) {
       var e = epe(s, l[0]);
       return "<figure><img src=\"" + file(s, l[0]) + "\" alt=\"" + l[1] + "\"><figcaption><span>" + (l[0] === "gt" || l[0] === "input" ? l[1] : NAME[st.n] + ", " + l[1]) + "</span>" +
         (e === undefined ? "" : "<b>" + e.toFixed(2) + " EPE</b>") + "</figcaption></figure>";
