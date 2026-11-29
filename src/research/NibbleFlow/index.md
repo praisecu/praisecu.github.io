@@ -298,7 +298,7 @@ Accurate optical flow relies on iterative refinement, yet the edge accelerators 
 .nf-mot-h{display:block;font-weight:800;font-size:1.05rem;line-height:1.3;margin-bottom:.35rem}
 .nf-mot-card p{margin:0;font-size:.92rem;line-height:1.5}
 .nf-mot-arrow{align-self:center;font-size:1.4rem;color:var(--pp-muted)}
-.nf-mot-goal{padding:.85rem 1.1rem;font-size:1.15rem;border:2px solid var(--sem);border-radius:12px;font-weight:700;text-align:center}
+.nf-mot-goal{padding:.85rem 1.1rem;font-size:1.15rem;border:2px solid var(--pp-gold);border-radius:12px;background:var(--pp-gold-tint);color:var(--pp-ink);font-weight:700;text-align:center}
 @media (max-width:760px){.nf-mot{grid-template-columns:1fr}.nf-mot-arrow{transform:rotate(90deg);justify-self:center}}
 </style>
 
@@ -317,7 +317,7 @@ Accurate optical flow relies on iterative refinement, yet the edge accelerators 
 <div class="nf-mot-card"><span class="nf-mot-k">The gap</span><span class="nf-mot-h">Accuracy lost at 4 bits</span><p>Iterative networks degrade sharply at 4 bits, and current edge networks offer no accurate alternative.</p></div>
 </div>
 
-<div class="nf-mot-goal">Our goal: <span style="color:var(--sem)">accurate iterative optical flow with 4-bit weights</span>.</div>
+<div class="nf-mot-goal">Our goal: <span style="color:var(--pp-gold-text)">accurate iterative optical flow with 4-bit weights</span>.</div>
 
 {# Paragraph version, hidden for now. Remove this comment wrapper to show it again.
 Optical flow underpins visual odometry, tracking and navigation, and its accuracy today comes from iterative refinement. Small robots, however, run on edge AI accelerators such as the Hailo-8, which execute only a static integer graph. These chips keep all weights in their limited on-chip memory, so the weights often have to be quantized to **4 bits**. At 4 bits, iterative flow networks lose much of their accuracy, while the networks designed for these chips are far less accurate to begin with. **Our goal is a refinement method that is robust to 4-bit quantization, so that accurate and efficient iterative flow networks can be deployed on these chips.**
