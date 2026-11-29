@@ -259,7 +259,9 @@ This efficiency comes at a price, since these accelerators execute only a **stat
 {# Previous caption: **(a)** No warp: each level correlates along fixed directions, and the flow is refined coarse to fine from zero. **(b)** One SEM update block, shared across the levels except its first layer. #}
 {% figure src="static/images/architecture.png", alt="NibbleFlow architecture: features at 1/8, 1/16 and 1/32 are correlated along fixed directions without warping, and one shared SEM update block refines the flow coarse to fine", caption="**(a)** No warp: fixed-direction correlation, coarse to fine from zero. **(b)** Shared SEM update block across levels, except its first layer." %}
 
+{# Hidden for now.
 NibbleFlow compiles to **a single static graph** and runs on a Hailo-8 with **86% of its weights in 4 bits**.
+#}
 
 {# Longer text, hidden for now.
 NibbleFlow compiles to **a single static graph** and runs on a Hailo-8 with **0.51M parameters** and **86% of its weights in 4 bits**. It is quantized with the Hailo compiler and its quantization-aware fine-tuning, which uses no Sintel data.
