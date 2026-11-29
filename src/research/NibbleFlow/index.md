@@ -290,7 +290,7 @@ Refinement needs steps of very different sizes: at the first step of our coarses
 
 <div class="nf-duo">
 <div class="nf-duo-card"><span class="nf-duo-k">Linear output layer</span><span class="nf-duo-h">Fixed point step</span><span class="nf-duo-eq">$$\Delta = g$$</span><p>Its error is absolute, so the smallest accurate step and the largest output fix a range of constant width. <strong>At 4 bits, rounding swamps the small steps, and the error accumulates over the iterations.</strong></p></div>
-<div class="nf-duo-card is-ours"><span class="nf-duo-k">SEM (Ours)</span><span class="nf-duo-h">Floating point step</span><span class="nf-duo-eq">$$\Delta = \tanh(a)\cdot E\cdot 2\sigma(b)$$<br>$$E=\textstyle\sum_k \pi_k 2^{k},\quad \boldsymbol{\pi}=\mathrm{softmax}(\boldsymbol{\ell})$$</span><p>The exponent $$E$$ mixes powers of two, so an error is relative: steps of $$2^{-6}$$ and $$2^{1}$$ pixels are equally precise. <strong>This makes the step robust to 4-bit quantization: rounding perturbs each step only in proportion to its size.</strong></p></div>
+<div class="nf-duo-card is-ours"><span class="nf-duo-k">SEM (Ours)</span><span class="nf-duo-h">Floating point step</span><span class="nf-duo-eq">$$\Delta = \tanh(a)\cdot E\cdot 2\sigma(b)$$<br>$$E=\textstyle\sum_k \pi_k 2^{k},\quad \boldsymbol{\pi}=\mathrm{softmax}(\boldsymbol{\ell})$$</span><p>The exponent $$E$$ mixes powers of two, so an error is relative to the step. <strong>This makes the step robust to 4-bit quantization: rounding perturbs each step only in proportion to its size.</strong></p></div>
 </div>
 
 {# Paragraph version, hidden for now.
