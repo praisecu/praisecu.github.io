@@ -417,25 +417,23 @@ Because the step is a product, the outputs set its **logarithm**, so an error in
 #}
 
 <figure class="tf-widget nf-step" id="nf-step-widget">
-<div class="nf-step-head"><label for="nf-step-range">Drag the step the update needs</label><output id="nf-step-out">0.010 px</output></div>
-<div class="tf-legend nf-step-legend"><span style="--sw:var(--rb-lin-bottom)">Linear</span><span style="--sw:var(--sem)">SEM (Ours)</span><span class="nf-leg-diag">step taken = step needed</span></div>
-<svg class="tf-svg" id="nf-step-svg" viewBox="0 0 640 400" role="img" aria-label="Step taken against step needed on log axes: each update follows the needed step inside its measured range and stays at its smallest or largest step outside it; the linear range is 0.013 to 0.66 pixels, the SEM range 0.008 to 1.07 pixels"></svg>
-<input class="nf-step-range" type="range" id="nf-step-range" min="-8" max="2" step="0.02" value="-6.64" aria-label="Needed step, log2 of pixels">
+<div class="nf-step-head"><label for="nf-step-range">Drag the step the update needs</label><output id="nf-step-out">0.021 px</output></div>
+<svg class="tf-svg" id="nf-step-svg" viewBox="0 0 640 206" role="img" aria-label="Two rulers with 16 values each on a log scale of step size: a fixed point ruler with evenly spaced values from 0.25 to 1.75 pixels, and a floating point ruler with the powers of two from 2 to the minus 6 to 2 pixels, with a draggable needed step rounded to the nearest value of each"></svg>
+<input class="nf-step-range" type="range" id="nf-step-range" min="-7" max="1.5" step="0.02" value="-5.6" aria-label="Needed step, log2 of pixels">
 <div class="tf-readout nf-step-read" id="nf-step-read"></div>
-<figcaption><strong>Measured range of one step</strong> at the first step of the 1/32 level. Inside its range, an update takes the step that is needed (dashed line); outside it, the update stays at its smallest or largest step. Drawn from the two measured ends of each range.</figcaption>
+<figcaption><strong>An analogy with 16 values each.</strong> A fixed point ruler spaces its values evenly, so it is precise for large steps but rounds every step below 0.125 px to zero. A floating point ruler spaces them by powers of two, so every step from 2<sup>−6</sup> to 2<sup>1</sup> px keeps the same relative precision; SEM's mantissa then refines the step between these values. In the trained networks, at the first step of the 1/32 level, the linear update covers 0.013 to 0.66 px and SEM 0.008 to 1.07 px.</figcaption>
 </figure>
 
 <style>
 .nf-step-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: 0.2rem; }
 .nf-step-head label { font-size: 0.74rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--pp-muted); }
 .nf-step-head output { white-space: nowrap; font: 800 1.4rem/1 var(--pp-font-heading); font-variant-numeric: tabular-nums; color: var(--pp-ink); }
-.nf-step-legend { margin: 0.1rem 0 0.2rem; }
-.nf-step-legend .nf-leg-diag::before { background: none; border-top: 2px dashed var(--pp-ink); height: 0; border-radius: 0; }
 #nf-step-svg { touch-action: none; cursor: ew-resize; user-select: none; -webkit-user-select: none; }
 .nf-step-range { display: block; width: 100%; margin: 0.1rem 0 0; accent-color: var(--sem); }
 .nf-step-read { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .nf-step-read div { border-width: 2px; }
 .nf-step-read .is-ok { border-color: var(--sem); }
+.nf-step-read .is-mid { border-color: var(--pp-border); }
 .nf-step-read .is-bad { border-color: var(--rb-lin-bottom); }
 .nf-step-read b { font-size: 1.1rem; }
 .nf-step-read .is-ok b { color: var(--rb-sem-text); }
@@ -450,84 +448,94 @@ Because the step is a product, the outputs set its **logarithm**, so an error in
   var NS = "http://www.w3.org/2000/svg";
   var svg = document.getElementById("nf-step-svg"); if (!svg) return;
   var range = document.getElementById("nf-step-range"), out = document.getElementById("nf-step-out"), read = document.getElementById("nf-step-read");
-  /* Paper, Sec. IV-C, first step of the 1/32 level: SEM follows the needed step from 2^-6.9 to 2^0.1 px; the
-     linear update saturates with a largest step of 2^-0.6 px and does not go below 2^-6.3 px. */
-  var LIN = { k0: -6.3, k1: -0.6, lo: 0.013, hi: 0.66, name: "Linear", x: "49\u00D7" };
-  var SEM = { k0: -6.9, k1: 0.1, lo: 0.008, hi: 1.07, name: "SEM", x: "128\u00D7" };
-  var K0 = -8, K1 = 2;                       /* both axes: 2^-8 to 2^2 px */
-  var NEED = [-6, 1];                        /* steps refinement needs at that step: 2^-6 to 2^1 px (paper) */
-  function taken(m, kk) { return Math.max(m.k0, Math.min(m.k1, kk)); }
+  /* An analogy, as in the paper (Sec. III): the same 16 values as a fixed point and as a floating point number.
+     Fixed point: -2 to 1.75 px in steps of 0.25 px, so the positive values are 0, 0.25, ..., 1.75 px.
+     Floating point: a sign and NibbleFlow's 8 exponents, 2^-6 to 2^1 px (paper: k from -6 to 1). */
+  var FIX = [0]; for (var i = 1; i <= 7; i++) FIX.push(0.25 * i);
+  var FLT = []; for (var e = -6; e <= 1; e++) FLT.push(Math.pow(2, e));
+  var K0 = -7, K1 = 1.5;                     /* axis: 2^-7 to 2^1.5 px */
+  var NEED = [-6, 1];                        /* steps refinement needs at the first step of the 1/32 level (paper) */
   var k = +range.value, g = null, els = {};
 
   function el(tag, attrs, parent, text) {
-    var e = document.createElementNS(NS, tag);
-    for (var at in attrs) e.setAttribute(at, attrs[at]);
-    if (text !== undefined) e.textContent = text;
-    if (parent) parent.appendChild(e);
-    return e;
+    var n = document.createElementNS(NS, tag);
+    for (var at in attrs) n.setAttribute(at, attrs[at]);
+    if (text !== undefined) n.textContent = text;
+    if (parent) parent.appendChild(n);
+    return n;
   }
-  function lab(v) { return v >= 1 ? v.toFixed(0) : v >= 0.1 ? v.toFixed(2) : v >= 0.01 ? v.toFixed(3) : v.toFixed(4).replace(/0+$/, ""); }
-  function fmt(v) { return v >= 0.1 ? v.toFixed(2) : v >= 0.01 ? v.toFixed(3) : v.toFixed(4); }
+  function lg(v) { return Math.log(v) / Math.LN2; }
+  function fmt(v) { return v === 0 ? "0" : v >= 0.1 ? v.toFixed(2).replace(/\.?0+$/, "") : v >= 0.01 ? v.toFixed(3) : v.toFixed(4); }
+  function nearest(vals, s) { var best = vals[0]; vals.forEach(function (v) { if (Math.abs(v - s) < Math.abs(best - s)) best = v; }); return best; }
 
   function build() {
     while (svg.firstChild) svg.removeChild(svg.firstChild);
     var narrow = (svg.clientWidth || svg.parentNode.clientWidth || 640) < 520;
-    var W = narrow ? 380 : 640, L = narrow ? 50 : 64, R = 14, T = 10, PB = narrow ? 260 : 300, fs = narrow ? 11.5 : 13;
-    var H = PB + 44;
+    var W = narrow ? 380 : 640, L = narrow ? 40 : 54, R = 14, fs = narrow ? 11.5 : 13;
+    var Y1 = 50, Y2 = 124, AX = 168, H = AX + 38;
     svg.setAttribute("viewBox", "0 0 " + W + " " + H);
     var sx = function (kk) { return L + (W - L - R) * (kk - K0) / (K1 - K0); };
-    var sy = function (kk) { return PB - (PB - T) * (kk - K0) / (K1 - K0); };
-    g = { W: W, L: L, R: R, sx: sx, sy: sy };
-    /* steps that refinement needs */
-    el("rect", { x: sx(NEED[0]), y: T, width: sx(NEED[1]) - sx(NEED[0]), height: PB - T, fill: "var(--pp-gold-tint)" }, svg);
-    el("text", { x: (sx(NEED[0]) + sx(NEED[1])) / 2, y: T + 16, "text-anchor": "middle", "font-size": fs - 1.5, class: "tf-muted" }, svg,
+    var zx = L - (narrow ? 22 : 30);           /* where zero sits, left of the log axis */
+    g = { W: W, L: L, R: R, sx: sx, zx: zx, Y1: Y1, Y2: Y2 };
+    /* steps refinement needs */
+    el("rect", { x: sx(NEED[0]), y: 16, width: sx(NEED[1]) - sx(NEED[0]), height: AX - 16, rx: 8, fill: "var(--pp-gold-tint)" }, svg);
+    el("text", { x: (sx(NEED[0]) + sx(NEED[1])) / 2, y: AX - 8, "text-anchor": "middle", "font-size": fs - 1.5, class: "tf-muted" }, svg,
        narrow ? "steps refinement needs" : "steps refinement needs, 2\u207B\u2076 to 2\u00B9 px");
-    /* axes */
-    for (var t = K0; t <= K1; t += 2) {
-      el("line", { x1: sx(t), x2: sx(t), y1: T, y2: PB, class: "tf-gridline" }, svg);
-      el("line", { x1: L, x2: W - R, y1: sy(t), y2: sy(t), class: "tf-gridline" }, svg);
-      el("text", { x: sx(t), y: PB + 17, "text-anchor": "middle", "font-size": fs, class: "tf-muted" }, svg, lab(Math.pow(2, t)));
-      if (t > K0) el("text", { x: L - 7, y: sy(t) + 4, "text-anchor": "end", "font-size": fs - 0.5, class: "tf-muted" }, svg, lab(Math.pow(2, t)));
+    /* the two rulers */
+    [[Y1, "Fixed point", "linear output layer", FIX, "var(--rb-lin-bottom)", "var(--rb-lin-text)"],
+     [Y2, "Floating point", "SEM (Ours)", FLT, "var(--sem)", "var(--rb-sem-text)"]].forEach(function (r) {
+      var y = r[0];
+      var ttl = el("text", { x: zx - 6, y: y - 21, "font-size": fs + 1, "font-weight": 800, style: "fill:" + r[5] }, svg, r[1]);
+      el("tspan", { "font-size": fs - 1, "font-weight": 400, class: "tf-muted" }, ttl, narrow ? (y === Y1 ? "  linear" : "  SEM") : "   " + r[2] + ", 16 values");
+      el("line", { x1: zx, x2: W - R, y1: y, y2: y, stroke: "var(--pp-border)", "stroke-width": 3, "stroke-linecap": "round" }, svg);
+      r[3].forEach(function (v) {
+        var x = v === 0 ? zx : sx(lg(v));
+        el("line", { x1: x, x2: x, y1: y - 9, y2: y + 9, style: "stroke:" + r[4], "stroke-width": 3, "stroke-linecap": "round" }, svg);
+      });
+      el("text", { x: zx, y: y + 24, "text-anchor": "middle", "font-size": fs - 1.5, class: "tf-muted" }, svg, r[3][0] === 0 ? "0" : "");
+    });
+    /* fixed point: everything below 0.125 px rounds to zero */
+    var x125 = sx(lg(0.125));
+    el("rect", { x: zx, y: Y1 - 13, width: x125 - zx, height: 26, rx: 6, fill: "var(--rb-lin-bottom)", "fill-opacity": 0.12 }, svg);
+    el("text", { x: (zx + x125) / 2, y: Y1 + 26, "text-anchor": "middle", "font-size": fs - 1, "font-weight": 700, style: "fill:var(--rb-lin-text)" }, svg, "rounds to 0");
+    /* step axis */
+    for (var t = -6; t <= 1; t++) {
+      var lbl = t >= 0 ? String(Math.pow(2, t)) : (narrow && t % 2 ? "" : "2" + "\u207B" + "\u2070\u00B9\u00B2\u00B3\u2074\u2075\u2076".charAt(-t));
+      el("line", { x1: sx(t), x2: sx(t), y1: AX - 4, y2: AX + 2, stroke: "var(--pp-border)", "stroke-width": 1.5 }, svg);
+      el("text", { x: sx(t), y: AX + 17, "text-anchor": "middle", "font-size": fs, class: "tf-muted" }, svg, lbl);
     }
-    el("text", { x: (L + W - R) / 2, y: PB + 36, "text-anchor": "middle", "font-size": fs, "font-weight": 700 }, svg, "step the update needs (px)");
-    el("text", { x: 14, y: (T + PB) / 2, "text-anchor": "middle", "font-size": fs, "font-weight": 700, transform: "rotate(-90 14 " + (T + PB) / 2 + ")" }, svg, "step the update takes (px)");
-    /* ideal: the step taken equals the step needed */
-    el("line", { x1: sx(K0), y1: sy(K0), x2: sx(K1), y2: sy(K1), stroke: "var(--pp-ink)", "stroke-width": 2, "stroke-dasharray": "6 5" }, svg);
-    /* the two updates: SEM wide underneath, linear narrow on top, so both show where they overlap */
-    [[SEM, "var(--sem)", 9], [LIN, "var(--rb-lin-bottom)", 4]].forEach(function (c) {
-      var m = c[0], pts = [[K0, m.k0], [m.k0, m.k0], [m.k1, m.k1], [K1, m.k1]].map(function (q) { return sx(q[0]).toFixed(1) + "," + sy(q[1]).toFixed(1); });
-      el("polyline", { points: pts.join(" "), fill: "none", style: "stroke:" + c[1], "stroke-width": c[2], "stroke-linejoin": "round", "stroke-linecap": "round", "stroke-opacity": m === SEM ? 0.85 : 1 }, svg);
-    });
-    /* the measured ends, labelled on the flat parts */
-    [[LIN, "var(--rb-lin-text)"], [SEM, "var(--rb-sem-text)"]].forEach(function (c) {
-      var m = c[0];
-      el("text", { x: sx(K1) - 4, y: sy(m.k1) + (m === SEM ? -12 : 20), "text-anchor": "end", "font-size": fs - 1, "font-weight": 700, style: "fill:" + c[1] }, svg, "largest " + m.hi + " px");
-      el("text", { x: sx(K0) + 4, y: sy(m.k0) + (m === SEM ? 22 : -10), "font-size": fs - 1, "font-weight": 700, style: "fill:" + c[1] }, svg, "smallest " + m.lo + " px");
-    });
-    /* the needed step */
-    els.line = el("line", { y1: T, y2: PB, stroke: "var(--pp-ink)", "stroke-width": 1.5, "stroke-opacity": 0.55 }, svg);
-    els.dotS = el("circle", { r: 8, fill: "var(--pp-surface)", style: "stroke:var(--sem)", "stroke-width": 3.5 }, svg);
-    els.dotL = el("circle", { r: 5.5, fill: "var(--pp-surface)", style: "stroke:var(--rb-lin-bottom)", "stroke-width": 3 }, svg);
-    els.knob = el("circle", { cy: PB, r: 8, fill: "var(--pp-gold)", stroke: "var(--pp-surface)", "stroke-width": 3 }, svg);
+    el("text", { x: (L + W - R) / 2, y: AX + 35, "text-anchor": "middle", "font-size": fs, "font-weight": 700 }, svg, "step the update needs (px, log scale)");
+    /* the needed step, and where each ruler rounds it */
+    els.line = el("line", { y1: 22, y2: AX, stroke: "var(--pp-ink)", "stroke-width": 1.5, "stroke-dasharray": "5 4" }, svg);
+    els.arrL = el("line", { y1: Y1, y2: Y1, style: "stroke:var(--rb-lin-text)", "stroke-width": 3 }, svg);
+    els.arrS = el("line", { y1: Y2, y2: Y2, style: "stroke:var(--rb-sem-text)", "stroke-width": 3 }, svg);
+    els.dotL = el("circle", { cy: Y1, r: 8, fill: "var(--pp-surface)", style: "stroke:var(--rb-lin-bottom)", "stroke-width": 4 }, svg);
+    els.dotS = el("circle", { cy: Y2, r: 8, fill: "var(--pp-surface)", style: "stroke:var(--sem)", "stroke-width": 4 }, svg);
+    els.needL = el("circle", { cy: Y1, r: 4, fill: "var(--pp-ink)" }, svg);
+    els.needS = el("circle", { cy: Y2, r: 4, fill: "var(--pp-ink)" }, svg);
+    els.knob = el("circle", { cy: AX, r: 8, fill: "var(--pp-gold)", stroke: "var(--pp-surface)", "stroke-width": 3 }, svg);
     draw();
   }
 
-  function status(m, s) {
-    if (s > m.hi * 1.0001) return { ok: false, t: "Too small a step", d: "it takes at most " + m.hi + " px, " + (s / m.hi).toFixed(1) + "\u00D7 less than needed" };
-    if (s < m.lo * 0.9999) return { ok: false, t: "Too large a step", d: "it takes at least " + m.lo + " px, " + (m.lo / s).toFixed(1) + "\u00D7 more than needed" };
-    return { ok: true, t: "Takes the needed step", d: "within its measured range, " + m.lo + " to " + m.hi + " px" };
+  function card(name, s, v) {
+    var rel = Math.abs(v - s) / s, pct = Math.round(100 * rel);
+    var cls = rel >= 0.5 ? "is-bad" : rel <= 0.35 ? "is-ok" : "is-mid";
+    var t = v === 0 ? "Rounds to 0" : "Rounds to " + fmt(v) + " px";
+    return "<div class=\"" + cls + "\"><b>" + name + ": " + t + "</b><span>" + (v === 0 ? "the step is lost, 100% error" : pct + "% error relative to the step") + "</span></div>";
   }
 
   function draw() {
     var s = Math.pow(2, k), xm = g.sx(k);
+    var vF = nearest(FIX, s), vS = nearest(FLT, s);
+    var xF = vF === 0 ? g.zx : g.sx(lg(vF)), xS = g.sx(lg(vS));
     els.line.setAttribute("x1", xm); els.line.setAttribute("x2", xm); els.knob.setAttribute("cx", xm);
-    els.dotL.setAttribute("cx", xm); els.dotL.setAttribute("cy", g.sy(taken(LIN, k)));
-    els.dotS.setAttribute("cx", xm); els.dotS.setAttribute("cy", g.sy(taken(SEM, k)));
+    els.needL.setAttribute("cx", xm); els.needS.setAttribute("cx", xm);
+    els.dotL.setAttribute("cx", xF); els.dotS.setAttribute("cx", xS);
+    els.arrL.setAttribute("x1", xm); els.arrL.setAttribute("x2", xF);
+    els.arrS.setAttribute("x1", xm); els.arrS.setAttribute("x2", xS);
     out.textContent = fmt(s) + " px";
     range.value = k.toFixed(2);
-    read.innerHTML = [["Linear", status(LIN, s)], ["SEM", status(SEM, s)]].map(function (r) {
-      return "<div class=\"" + (r[1].ok ? "is-ok" : "is-bad") + "\"><b>" + r[0] + ": " + r[1].t + "</b><span>" + r[1].d + "</span></div>";
-    }).join("");
+    read.innerHTML = card("Fixed point", s, vF) + card("Floating point", s, vS);
   }
 
   function fromPointer(ev) {
@@ -542,16 +550,16 @@ Because the step is a product, the outputs set its **logarithm**, so an error in
   svg.addEventListener("pointercancel", function () { dragging = false; });
   range.addEventListener("input", function () { k = +range.value; draw(); stopIntro(); });
 
-  /* one slow sweep up to 2^1.5 px, down to 2^-7.5 px and back when the chart first scrolls into view */
+  /* one slow sweep up to 2^1.3 px, down to 2^-6.8 px and back when the rulers first scroll into view */
   var intro = null;
   function stopIntro() { if (intro) { cancelAnimationFrame(intro); intro = null; } }
   function sweep() {
-    var t0 = null, k0 = k, dur = 5200;
+    var t0 = null, k0 = k, dur = 6000;
     function f(ts) {
       if (t0 === null) t0 = ts;
-      var u = Math.min(1, (ts - t0) / dur), P = [[0, k0], [0.25, 1.5], [0.75, -7.5], [1, k0]], i = u < 0.25 ? 0 : u < 0.75 ? 1 : 2;
-      var ph = (u - P[i][0]) / (P[i + 1][0] - P[i][0]), e = ph < 0.5 ? 2 * ph * ph : 1 - Math.pow(-2 * ph + 2, 2) / 2;
-      k = P[i][1] + (P[i + 1][1] - P[i][1]) * e;
+      var u = Math.min(1, (ts - t0) / dur), P = [[0, k0], [0.25, 1.3], [0.75, -6.8], [1, k0]], j = u < 0.25 ? 0 : u < 0.75 ? 1 : 2;
+      var ph = (u - P[j][0]) / (P[j + 1][0] - P[j][0]), ee = ph < 0.5 ? 2 * ph * ph : 1 - Math.pow(-2 * ph + 2, 2) / 2;
+      k = P[j][1] + (P[j + 1][1] - P[j][1]) * ee;
       draw();
       intro = u < 1 ? requestAnimationFrame(f) : null;
     }
