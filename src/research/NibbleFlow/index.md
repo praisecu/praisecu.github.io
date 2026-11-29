@@ -358,13 +358,29 @@ This efficiency comes at a price, since these accelerators execute only a **stat
   box-shadow: 0 12px 34px var(--pp-shadow);
 }
 .content .nf-paper img[src$=".svg"] { cursor: zoom-in; }
+.nf-lightbox { position: fixed; inset: 0; z-index: 1000; display: flex; align-items: center; justify-content: center;
+  padding: 2vh 2vw; background: rgba(10, 10, 8, 0.86); cursor: zoom-out; overflow: auto; }
+.nf-lightbox img { width: min(96vw, 2400px); max-width: none; height: auto; max-height: none; background: #ffffff;
+  border-radius: 12px; padding: clamp(8px, 1.2vw, 20px); box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5); }
+.nf-lightbox-close { position: fixed; top: 14px; right: 18px; width: 44px; height: 44px; border: 0; border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92); color: #1d1e00; font-size: 26px; line-height: 44px; cursor: pointer; }
 </style>
 
 <script>
-/* the architecture figure is a vector image: a click opens it full size in a new tab */
+/* the architecture figure is a vector image: a click shows it at the full width of the screen, in place */
 document.querySelectorAll('.nf-paper img[src$=".svg"]').forEach(function (img) {
-  img.title = "Open full size";
-  img.addEventListener("click", function () { window.open(img.src, "_blank", "noopener"); });
+  img.title = "Enlarge";
+  img.addEventListener("click", function () {
+    var box = document.createElement("div"), big = document.createElement("img"), x = document.createElement("button");
+    box.className = "nf-lightbox"; box.setAttribute("role", "dialog"); box.setAttribute("aria-label", img.alt);
+    big.src = img.src; big.alt = img.alt;
+    x.className = "nf-lightbox-close"; x.type = "button"; x.setAttribute("aria-label", "Close"); x.textContent = "\u00D7";
+    box.appendChild(big); box.appendChild(x); document.body.appendChild(box);
+    var over = document.documentElement.style.overflow; document.documentElement.style.overflow = "hidden";
+    function close() { box.remove(); document.documentElement.style.overflow = over; document.removeEventListener("keydown", key); }
+    function key(e) { if (e.key === "Escape") close(); }
+    box.addEventListener("click", close); document.addEventListener("keydown", key); x.focus();
+  });
 });
 </script>
 
