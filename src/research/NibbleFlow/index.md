@@ -338,7 +338,7 @@ Optical flow underpins visual odometry, structure from motion, tracking and navi
 This efficiency comes at a price, since these accelerators execute only a **static graph with integer weights** and keep all weights in the memory on the chip, which often leaves **only 4 bits per weight**. Under such quantization, iterative flow networks lose much of their accuracy, while the networks that were designed for these chips are far less accurate to begin with. As a result, accurate optical flow has remained out of reach on the very hardware that needs it.
 #}
 
-## NibbleFlow
+## Architecture
 
 {# Previous caption: **(a)** No warp: each level correlates along fixed directions, and the flow is refined coarse to fine from zero. **(b)** One SEM update block, shared across the levels except its first layer. #}
 <div class="nf-paper">
