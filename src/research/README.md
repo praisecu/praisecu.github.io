@@ -49,7 +49,7 @@ Everything between the `---` lines at the top of `index.md` is YAML. Only `title
 | `authors` | List of `name`, optional `url`, `affiliations: [1, 2]`, and `note: "*"`. |
 | `affiliations` | List of institutions. Superscript numbers appear automatically when there is more than one. |
 | `author_notes` | Line under the affiliations, e.g. `"*Equal contribution"`. |
-| `links` | Buttons: `text`, `url`, `icon`. The same icons appear in the footer. The usual set, in this order: arXiv (or Paper), Results (`#results`), Code, Video (`#video` or YouTube), BibTeX (`#BibTeX`). For something not released yet, write `(Coming Soon)` in the text and use `url: "#coming-soon"`: the button is dimmed and not clickable. |
+| `links` | Buttons: `text`, `url`, `icon`. The same icons appear in the footer. The usual set, in this order: arXiv (or Paper), Results (`#results`), Video (`#video` or YouTube), Code, BibTeX (`#BibTeX`). For something not released yet, write `(Coming Soon)` in the text and use `url: "#coming-soon"`: the button is dimmed and not clickable. |
 | `teaser` | A video or photo path (`static/videos/teaser.mp4`, `static/images/teaser.jpg`), or `video:` / `image:` / `youtube:` with optional `poster:` (videos only), `alt:` and `caption:`. |
 | `carousel` | List of videos and/or photos for the results strip. Every slot is 16:9 and media is cropped to fill it; `carousel_ratio: "4 / 3"` (or `"1 / 1"`, `"3 / 4"`) changes the shape. `carousel_slides: 2` shows two at a time (default 3). |
 | `math: true` | Needed for `$$...$$` equations to render. |

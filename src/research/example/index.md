@@ -50,12 +50,12 @@ links:                                   # buttons under the authors; any Font A
   - text: Results
     url: "#results"                      # jumps to <div id="results"></div> in the body
     icon: fas fa-chart-line
-  - text: Code (Coming Soon)
-    url: "#coming-soon"                  # shown dimmed and not clickable until released
-    icon: fab fa-github
   - text: Video
     url: "#video"
     icon: fab fa-youtube
+  - text: Code (Coming Soon)
+    url: "#coming-soon"                  # shown dimmed and not clickable until released
+    icon: fab fa-github
   - text: BibTeX
     url: "#BibTeX"                       # jumps to the BibTeX box at the bottom
     icon: fas fa-quote-right
