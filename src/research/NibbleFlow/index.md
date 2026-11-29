@@ -188,7 +188,7 @@ bibtex: |
   ];
   var COL = ["var(--nf-f32)", "var(--rb-lin-bottom)", "var(--sem)"];
   var TXT = ["var(--nf-f32)", "var(--rb-lin-text)", "var(--rb-sem-text)"];
-  var MAX = 20;
+  var MAX = 18;
   function el(tag, attrs, parent, text) {
     var e = document.createElementNS(NS, tag);
     for (var a in attrs) e.setAttribute(a, attrs[a]);
@@ -199,13 +199,11 @@ bibtex: |
   function draw() {                         /* one row per network: FP32 dot, and an arrow from 4-bit linear to 4-bit SEM */
     while (svg.firstChild) svg.removeChild(svg.firstChild);
     var narrow = (svg.clientWidth || svg.parentNode.clientWidth || 760) < 560;
-    var W = narrow ? 380 : 760, L = narrow ? 92 : 150, R = narrow ? 92 : 150, top = 4, rh = narrow ? 30 : 28, n = D.length;
+    var W = narrow ? 380 : 760, L = narrow ? 92 : 150, R = narrow ? 78 : 140, top = 4, rh = narrow ? 30 : 30, n = D.length;
     var H = top + n * rh + 24;
     svg.setAttribute("viewBox", "0 0 " + W + " " + H);
     var sx = function (v) { return L + (W - L - R) * v / MAX; };
-    var defs = el("defs", {}, svg), mk = el("marker", { id: "nf-trend-arrow", viewBox: "0 0 10 10", refX: 8, refY: 5, markerWidth: 5, markerHeight: 5, orient: "auto-start-reverse" }, defs);
-    el("path", { d: "M0,0 L10,5 L0,10 z", style: "fill:var(--sem)" }, mk);
-    for (var t = 0; t <= MAX; t += 5) {
+    for (var t = 0; t <= MAX; t += (narrow ? 6 : 3)) {
       el("line", { x1: sx(t), x2: sx(t), y1: top, y2: H - 20, class: "tf-gridline" }, svg);
       el("text", { x: sx(t), y: H - 6, "text-anchor": "middle", "font-size": 11, class: "tf-muted" }, svg, t);
     }
@@ -214,7 +212,11 @@ bibtex: |
       if (ours) el("rect", { x: 2, y: y - rh / 2 + 1, width: W - 4, height: rh - 2, rx: 8, fill: "var(--sem)", "fill-opacity": 0.09 }, svg);
       var nm = el("text", { x: L - 12, y: y + 4.5, "text-anchor": "end", "font-size": narrow ? 12 : 13.5, "font-weight": 800, style: ours ? "fill:var(--rb-sem-text)" : "" }, svg, d[0]);
       if (d[1].indexOf("iter") >= 0) el("tspan", { "font-weight": 400, class: "tf-muted" }, nm, narrow ? "-" + d[1].split(" ")[0] : " (" + d[1].split(",")[0] + ")");
-      el("line", { x1: sx(a), x2: sx(m) + 9, y1: y, y2: y, stroke: "var(--sem)", "stroke-width": 2.5, "marker-end": "url(#nf-trend-arrow)" }, svg);
+      /* the arrow: a wide translucent band from linear to SEM, a line and an explicit head touching the SEM dot */
+      var hx = sx(m) + 7, hl = narrow ? 9 : 12, hw = narrow ? 6 : 7.5;
+      el("line", { x1: sx(a), x2: sx(m), y1: y, y2: y, style: "stroke:var(--sem)", "stroke-opacity": 0.18, "stroke-width": narrow ? 10 : 13, "stroke-linecap": "round" }, svg);
+      if (sx(a) - 6 > hx + hl) el("line", { x1: sx(a) - 6, x2: hx + hl - 1, y1: y, y2: y, style: "stroke:var(--sem)", "stroke-width": 3 }, svg);
+      el("polygon", { points: hx + "," + y + " " + (hx + hl) + "," + (y - hw) + " " + (hx + hl) + "," + (y + hw), style: "fill:var(--sem)" }, svg);
       var c0 = el("circle", { cx: sx(f), cy: y, r: 5.5, style: "fill:var(--nf-f32)" }, svg); el("title", {}, c0, d[0] + " FP32: " + f.toFixed(2));
       var c1 = el("circle", { cx: sx(a), cy: y, r: 6, style: "fill:var(--rb-lin-bottom)" }, svg); el("title", {}, c1, d[0] + " 4-bit, linear: " + a.toFixed(2));
       var c2 = el("circle", { cx: sx(m), cy: y, r: 6.5, style: "fill:var(--sem)", stroke: "var(--pp-surface)", "stroke-width": 1.5 }, svg); el("title", {}, c2, d[0] + " 4-bit, SEM: " + m.toFixed(2));
