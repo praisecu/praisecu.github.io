@@ -366,7 +366,7 @@ SEM drops into **any network that refines its flow by increments**: swap its lin
 
 {# Previous heading: ## See the difference #}
 
-Drag the slider. Both sides are the same network in INT4, with its linear output layer or with SEM, on four pairs from Fig. 3 of the paper, with the EPE of the pair.
+Drag the slider. Both sides are the same network in INT4, with its linear output layer or with SEM.
 
 {# Sintel final cave_2 example, hidden for now. Remove this comment wrapper to show it again.
 Drag the slider. Both sides are the same network in INT4, with its linear output layer or with SEM, on one Sintel final pair from Fig. 3 of the paper, with the EPE of the pair.
@@ -420,6 +420,10 @@ Pick a scene and drag each slider: the left side is the network with its linear 
 .content.page-content #nf-explorer .compare-figure figcaption.nf-ex-cap { margin-top: 0.4rem; font-size: 0.84rem; text-align: center; color: var(--pp-muted); font-style: normal; }
 #nf-explorer .tf-ex-in figcaption { font-style: normal; }
 .content.page-content #nf-explorer .compare-figure figcaption.nf-ex-ours { font-weight: 700; color: var(--sem); }
+/* slider labels in the colors of the SEM chart: linear gold, SEM green */
+#nf-ex-rapid-lb, #nf-ex-raft-lb, #nf-ex-irr-lb, #nf-ex-nib-lb { background: var(--rb-lin-bottom); color: #1d1606; }
+#nf-ex-rapid-la, #nf-ex-raft-la, #nf-ex-irr-la, #nf-ex-nib-la { background: var(--sem); color: #fff; }
+:root[data-theme="dark"] #nf-ex-rapid-la, :root[data-theme="dark"] #nf-ex-raft-la, :root[data-theme="dark"] #nf-ex-irr-la, :root[data-theme="dark"] #nf-ex-nib-la { color: #0f2412; }
 </style>
 
 <script>
