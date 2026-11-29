@@ -2,7 +2,7 @@
 title: "NibbleFlow: Sign-Exponent-Mantissa Refinement for 4-Bit Optical Flow"
 # Optional: the same title with markup for the page heading only (tab title and metadata use title).
 title_html: '<span class="title-accent">Nibble</span>Flow: <span class="sem">S</span>ign-<span class="sem">E</span>xponent-<span class="sem">M</span>antissa Refinement for 4-Bit Optical Flow'
-description: "SEM replaces the linear output layer of iterative optical flow networks with a floating point step, a sign, an exponent and a mantissa. It removes up to 86% of the error that 4-bit weights add, and NibbleFlow, built around it, runs on a Hailo-8 with 0.51M parameters."
+description: "SEM replaces the linear output layer of iterative optical flow networks with a floating point step, a sign, an exponent and a mantissa. It reduces the error that 4-bit weights add by up to 86%, and NibbleFlow, built around it, runs on a Hailo-8 with 0.51M parameters."
 image: static/images/social-card.jpg
 keywords: [optical flow, edge AI, Hailo-8, 4-bit quantization, INT4, iterative refinement, tiny robots, NibbleFlow, SEM]
 
@@ -29,8 +29,8 @@ links:
 
 teaser:
   image: static/images/teaser.png
-  alt: "A Sintel clean input frame goes into NibbleFlow with 4-bit weights; with a linear output layer its flow has 6.51 EPE, with SEM 1.41 EPE, shown next to the ground truth flow"
-  caption: "**The same 4-bit network, two output layers.** NibbleFlow in INT4 on a Sintel clean pair from Fig. 3 of the paper, with the EPE of each output."
+  alt: "Flow of RAFT-small, RAPIDFlow and NibbleFlow on a Sintel clean pair in FP32, with 4-bit weights and a linear output layer, and with 4-bit weights and SEM, next to a chart of Sintel clean EPE for five networks"
+  caption: "**SEM improves every network with 4-bit weights.** One Sintel clean pair (ambush_7) in FP32, 4-bit linear and 4-bit SEM, and the Sintel clean EPE on the right. The 4-bit results use 4-bit weights and 8-bit activations; NibbleFlow with SEM runs as INT4 on the Hailo-8. The FP32 panels of RAFT-small and RAPIDFlow use SEM."
 
 math: true
 
@@ -160,7 +160,7 @@ bibtex: |
 
 <div class="nf-facts">
 <div class="nf-fact">
-<span class="nf-fact-kicker">4-Bit Error Removed</span>
+<span class="nf-fact-kicker">4-Bit Error Reduction</span>
 <span class="nf-fact-num">86<small>%</small></span>
 <span class="nf-fact-viz" aria-hidden="true">
 <span class="nf-fbar is-lin" style="--w: 100%"><span>Linear output</span><span>+4.41</span><i></i></span>
