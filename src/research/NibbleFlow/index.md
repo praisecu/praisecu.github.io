@@ -43,12 +43,168 @@ bibtex: |
   }
 ---
 
+<style>
+:root {
+  --nf-ours: var(--sem, #22702f);
+  --nf-ours-soft: rgba(34, 112, 47, 0.10);
+  --nf-lin: #8a6a12;
+  --nf-lin-soft: rgba(207, 170, 70, 0.16);
+  --nf-base: #8b8b84;
+}
+:root[data-theme="dark"] {
+  --nf-ours-soft: rgba(141, 220, 146, 0.13);
+  --nf-lin: #e3c271;
+  --nf-lin-soft: rgba(214, 189, 114, 0.14);
+  --nf-base: #9a9a92;
+}
+
+/* ---- Four results under the teaser --------------------------------------- */
+.content.page-content .nf-facts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0.6rem 0 2.4rem;
+  border: 1px solid var(--pp-border);
+  border-radius: var(--pp-radius-lg);
+  background: var(--pp-surface);
+  overflow: hidden;
+}
+.nf-fact {
+  display: flex;
+  flex-direction: column;
+  padding: 1.15rem 1.25rem 1.1rem;
+  border-left: 1px solid var(--pp-border);
+  text-align: left;
+}
+.nf-fact:first-child { border-left: 0; }
+.nf-fact-kicker {
+  font-family: var(--pp-font-heading);
+  font-size: 0.68rem;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--pp-gold-text);
+}
+.nf-fact-num {
+  margin-top: 0.5rem;
+  font-family: var(--pp-font-heading);
+  font-size: 2.6rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: var(--pp-ink);
+}
+.nf-fact-num small {
+  margin-left: 0.2em;
+  font-size: 0.38em;
+  font-weight: 700;
+  letter-spacing: 0;
+  color: var(--pp-muted);
+}
+.nf-fact-viz {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 3.9rem;
+  margin: 0.7rem 0 0.65rem;
+}
+.nf-fact-text {
+  font-size: 0.84rem;
+  line-height: 1.4;
+  color: var(--pp-muted);
+}
+.nf-fbar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.2rem 0.5rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+  color: var(--pp-muted);
+}
+.nf-fbar i {
+  grid-column: 1 / -1;
+  display: block;
+  width: var(--w);
+  min-width: 6px;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--nf-base);
+}
+.nf-fbar.is-lin i { background: var(--nf-lin); }
+.nf-fbar.is-ours { color: var(--pp-ink); font-weight: 700; }
+.nf-fbar.is-ours i { background: var(--nf-ours); }
+
+@media (max-width: 900px) {
+  .content.page-content .nf-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .nf-fact:nth-child(odd) { border-left: 0; }
+  .nf-fact:nth-child(n + 3) { border-top: 1px solid var(--pp-border); }
+}
+@media (max-width: 480px) {
+  .nf-fact { padding: 0.95rem 0.85rem 0.9rem; }
+  .nf-fact-num { font-size: 2rem; }
+  .nf-fact-text { font-size: 0.78rem; }
+  .nf-fbar { font-size: 0.64rem; }
+}
+@media (max-width: 340px) {
+  .content.page-content .nf-facts { grid-template-columns: minmax(0, 1fr); }
+  .nf-fact { border-left: 0; }
+  .nf-fact:nth-child(n + 2) { border-top: 1px solid var(--pp-border); }
+  .nf-fact-viz { min-height: 0; }
+}
+</style>
+
+<div class="nf-facts">
+<div class="nf-fact">
+<span class="nf-fact-kicker">4-Bit Error Removed</span>
+<span class="nf-fact-num">86<small>%</small></span>
+<span class="nf-fact-viz" aria-hidden="true">
+<span class="nf-fbar is-lin" style="--w: 100%"><span>Linear output</span><span>+4.41</span><i></i></span>
+<span class="nf-fbar is-ours" style="--w: 13.8%"><span>SEM</span><span>+0.61</span><i></i></span>
+</span>
+<span class="nf-fact-text">EPE that 4-bit weights add to RAPIDFlow-it1 on Sintel clean.</span>
+</div>
+<div class="nf-fact">
+<span class="nf-fact-kicker">Parameters</span>
+<span class="nf-fact-num">0.51<small>M</small></span>
+<span class="nf-fact-viz" aria-hidden="true">
+<span class="nf-fbar" style="--w: 100%"><span>EdgeFlowNet</span><span>2.75M</span><i></i></span>
+<span class="nf-fbar is-ours" style="--w: 18.5%"><span>NibbleFlow</span><span>0.51M</span><i></i></span>
+</span>
+<span class="nf-fact-text">5.4× fewer, with 86% of the weights in 4 bits.</span>
+</div>
+<div class="nf-fact">
+<span class="nf-fact-kicker">Sintel Error on Hailo-8</span>
+<span class="nf-fact-num">−45<small>%</small></span>
+<span class="nf-fact-viz" aria-hidden="true">
+<span class="nf-fbar" style="--w: 100%"><span>EdgeFlowNet</span><span>8.65</span><i></i></span>
+<span class="nf-fbar is-ours" style="--w: 55.0%"><span>NibbleFlow</span><span>4.76</span><i></i></span>
+</span>
+<span class="nf-fact-text">INT4 EPE on Sintel clean, against the best deployable baseline.</span>
+</div>
+<div class="nf-fact">
+<span class="nf-fact-kicker">FP32 to INT4</span>
+<span class="nf-fact-num">&lt;1<small>px</small></span>
+<span class="nf-fact-viz" aria-hidden="true">
+<span class="nf-fbar" style="--w: 81.5%"><span>FP32</span><span>3.88</span><i></i></span>
+<span class="nf-fbar is-ours" style="--w: 100%"><span>INT4 on Hailo-8</span><span>4.76</span><i></i></span>
+</span>
+<span class="nf-fact-text">EPE lost by NibbleFlow on Sintel clean.</span>
+</div>
+</div>
+
+{# Previous stat cards, hidden for now. Remove this comment wrapper to show them again.
 <div class="stat-strip">
   <div class="stat-card"><span class="stat-value"><small>up to </small>86%</span><span class="stat-label">of the error that 4-bit weights add, removed by SEM</span></div>
   <div class="stat-card"><span class="stat-value">0.51<small>M</small></span><span class="stat-label">parameters, with 86% of the weights in 4 bits</span></div>
   <div class="stat-card"><span class="stat-value"><small>up to </small>45%</span><span class="stat-label">lower Sintel error than the best deployable baseline</span></div>
   <div class="stat-card"><span class="stat-value">&lt;1<small> px</small></span><span class="stat-label">of EPE lost to the FP32 version on Sintel</span></div>
 </div>
+#}
 
 ## Abstract
 
