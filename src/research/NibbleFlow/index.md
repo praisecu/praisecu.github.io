@@ -390,7 +390,7 @@ We build a network around SEM that an edge accelerator can run as **a single sta
 .nf-duo-k{display:block;font-size:.7rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--pp-muted)}
 .nf-duo-h{display:block;font-weight:800;font-size:1.1rem;margin:.15rem 0 .4rem}
 .nf-duo-card.is-ours .nf-duo-h{color:var(--sem)}
-.nf-duo-eq{display:block;margin:.1rem 0 .55rem;padding:.15rem 0;overflow-x:auto;overflow-y:hidden}
+.nf-duo-eq{display:block;text-align:center;margin:.1rem 0 .55rem;padding:.15rem 0;overflow-x:auto;overflow-y:hidden}
 .nf-duo-card p{margin:0;font-size:.95rem;line-height:1.55}
 @media (max-width:768px){.nf-duo{grid-template-columns:1fr}}
 </style>
