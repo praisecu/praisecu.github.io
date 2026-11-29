@@ -366,6 +366,8 @@ SEM drops into **any network that refines its flow by increments**: swap its lin
 
 {# Previous heading: ## See the difference #}
 
+Drag the slider. Both sides are the same network in INT4, with its linear output layer or with SEM, on four pairs from Fig. 3 of the paper, with the EPE of the pair.
+
 {# Sintel final cave_2 example, hidden for now. Remove this comment wrapper to show it again.
 Drag the slider. Both sides are the same network in INT4, with its linear output layer or with SEM, on one Sintel final pair from Fig. 3 of the paper, with the EPE of the pair.
 
@@ -394,7 +396,9 @@ Drag the slider. Both sides are the same network in INT4, with its linear output
 {% compare before="static/images/panel_nibble_linear.jpg", after="static/images/panel_nibble_sem.jpg", before_label="Linear · 6.51 EPE", after_label="SEM · 1.41 EPE" %}
 #}
 
+{# Qualitative figure, hidden for now: the explorer below shows the same pairs.
 {% figure src="static/images/qualitative.jpg", alt="Grid of flow fields from RAPIDFlow, RAFT-small, IRR-PWC and NibbleFlow on Sintel clean, Sintel final and FlyingChairs, each in FP32, linear INT4 and SEM INT4", caption="**The linear output layer and SEM in four iterative flow networks.** Each network is shown in FP32 and in INT4, with its linear output layer or with SEM, and the EPE of the pair is given in each panel. With the linear layer, every network loses much of the flow in INT4, whereas with SEM the flow stays close to FP32." %}
+#}
 
 {# Explorer heading and text, hidden for now.
 ### All networks, four scenes
