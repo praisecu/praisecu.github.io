@@ -392,6 +392,71 @@ Drag the slider. Both sides are the same network in INT4, with its linear output
 
 {% figure src="static/images/qualitative.jpg", alt="Grid of flow fields from RAPIDFlow, RAFT-small, IRR-PWC and NibbleFlow on Sintel clean, Sintel final and FlyingChairs, each in FP32, linear INT4 and SEM INT4", caption="**The linear output layer and SEM in four iterative flow networks.** Each network is shown in FP32 and in INT4, with its linear output layer or with SEM, and the EPE of the pair is given in each panel. With the linear layer, every network loses much of the flow in INT4, whereas with SEM the flow stays close to FP32." %}
 
+### All networks, four scenes
+
+Pick a scene and drag each slider: the left side is the network with its linear output layer, the right side with SEM, both in INT4, with the EPE of the pair. EdgeFlowNet and NanoFlowNet have no SEM version, so their sliders compare INT4 with FP32.
+
+<figure class="tf-widget tf-explorer" id="nf-explorer">
+<div class="tf-controls"><div class="tf-group" id="nf-ex-scenes"><span class="tf-group-label">Scene</span></div></div>
+<div class="tf-ex-pair"><figure class="tf-ex-in"><img id="nf-ex-input" src="/research/NibbleFlow/static/images/explorer/clean_temple_2_input.jpg" alt="Input frame"><figcaption id="nf-ex-input-cap">Input</figcaption></figure><figure class="tf-ex-in"><img id="nf-ex-gt" src="/research/NibbleFlow/static/images/explorer/clean_temple_2_gt.jpg" alt="Ground truth flow"><figcaption>Ground truth</figcaption></figure></div>
+<div class="tf-ex-pair nf-ex-row"><figure class="media-figure compare-figure"><div class="compare"><img class="compare-after" id="nf-ex-rapid-a" src="/research/NibbleFlow/static/images/explorer/clean_temple_2_rapid_sem.jpg" alt="RAPIDFlow-it12, SEM"><img class="compare-before" id="nf-ex-rapid-b" src="/research/NibbleFlow/static/images/explorer/clean_temple_2_rapid_lin.jpg" alt="RAPIDFlow-it12, Linear"><div class="compare-handle" aria-hidden="true"></div><span class="compare-label compare-label-before" id="nf-ex-rapid-lb">Linear</span><span class="compare-label compare-label-after" id="nf-ex-rapid-la">SEM</span><input class="compare-range" type="range" min="0" max="100" value="50" aria-label="RAPIDFlow-it12: Linear vs SEM"></div><figcaption class="nf-ex-cap">RAPIDFlow-it12</figcaption></figure><figure class="media-figure compare-figure"><div class="compare"><img class="compare-after" id="nf-ex-raft-a" src="/research/NibbleFlow/static/images/explorer/clean_temple_2_raft_sem.jpg" alt="RAFT-small, SEM"><img class="compare-before" id="nf-ex-raft-b" src="/research/NibbleFlow/static/images/explorer/clean_temple_2_raft_lin.jpg" alt="RAFT-small, Linear"><div class="compare-handle" aria-hidden="true"></div><span class="compare-label compare-label-before" id="nf-ex-raft-lb">Linear</span><span class="compare-label compare-label-after" id="nf-ex-raft-la">SEM</span><input class="compare-range" type="range" min="0" max="100" value="50" aria-label="RAFT-small: Linear vs SEM"></div><figcaption class="nf-ex-cap">RAFT-small</figcaption></figure></div>
+<div class="tf-ex-pair nf-ex-row"><figure class="media-figure compare-figure"><div class="compare"><img class="compare-after" id="nf-ex-irr-a" src="/research/NibbleFlow/static/images/explorer/clean_temple_2_irr_sem.jpg" alt="IRR-PWC, SEM"><img class="compare-before" id="nf-ex-irr-b" src="/research/NibbleFlow/static/images/explorer/clean_temple_2_irr_lin.jpg" alt="IRR-PWC, Linear"><div class="compare-handle" aria-hidden="true"></div><span class="compare-label compare-label-before" id="nf-ex-irr-lb">Linear</span><span class="compare-label compare-label-after" id="nf-ex-irr-la">SEM</span><input class="compare-range" type="range" min="0" max="100" value="50" aria-label="IRR-PWC: Linear vs SEM"></div><figcaption class="nf-ex-cap">IRR-PWC</figcaption></figure><figure class="media-figure compare-figure"><div class="compare"><img class="compare-after" id="nf-ex-nib-a" src="/research/NibbleFlow/static/images/explorer/clean_temple_2_nib_sem.jpg" alt="NibbleFlow (Ours), SEM"><img class="compare-before" id="nf-ex-nib-b" src="/research/NibbleFlow/static/images/explorer/clean_temple_2_nib_lin.jpg" alt="NibbleFlow (Ours), Linear"><div class="compare-handle" aria-hidden="true"></div><span class="compare-label compare-label-before" id="nf-ex-nib-lb">Linear</span><span class="compare-label compare-label-after" id="nf-ex-nib-la">SEM</span><input class="compare-range" type="range" min="0" max="100" value="50" aria-label="NibbleFlow (Ours): Linear vs SEM"></div><figcaption class="nf-ex-cap">NibbleFlow (Ours)</figcaption></figure></div>
+<div class="tf-ex-pair nf-ex-row"><figure class="media-figure compare-figure"><div class="compare"><img class="compare-after" id="nf-ex-edge-a" src="/research/NibbleFlow/static/images/explorer/clean_temple_2_edge_f32.jpg" alt="EdgeFlowNet (no SEM version), FP32"><img class="compare-before" id="nf-ex-edge-b" src="/research/NibbleFlow/static/images/explorer/clean_temple_2_edge_int4.jpg" alt="EdgeFlowNet (no SEM version), INT4"><div class="compare-handle" aria-hidden="true"></div><span class="compare-label compare-label-before" id="nf-ex-edge-lb">INT4</span><span class="compare-label compare-label-after" id="nf-ex-edge-la">FP32</span><input class="compare-range" type="range" min="0" max="100" value="50" aria-label="EdgeFlowNet (no SEM version): INT4 vs FP32"></div><figcaption class="nf-ex-cap">EdgeFlowNet (no SEM version)</figcaption></figure><figure class="media-figure compare-figure"><div class="compare"><img class="compare-after" id="nf-ex-nano-a" src="/research/NibbleFlow/static/images/explorer/clean_temple_2_nano_f32.jpg" alt="NanoFlowNet (no SEM version), FP32"><img class="compare-before" id="nf-ex-nano-b" src="/research/NibbleFlow/static/images/explorer/clean_temple_2_nano_int4.jpg" alt="NanoFlowNet (no SEM version), INT4"><div class="compare-handle" aria-hidden="true"></div><span class="compare-label compare-label-before" id="nf-ex-nano-lb">INT4</span><span class="compare-label compare-label-after" id="nf-ex-nano-la">FP32</span><input class="compare-range" type="range" min="0" max="100" value="50" aria-label="NanoFlowNet (no SEM version): INT4 vs FP32"></div><figcaption class="nf-ex-cap">NanoFlowNet (no SEM version)</figcaption></figure></div>
+<figcaption id="nf-ex-note"></figcaption>
+</figure>
+
+<style>
+#nf-explorer .nf-ex-row { margin-top: 0.9rem; }
+.content.page-content #nf-explorer .compare-figure figcaption.nf-ex-cap { margin-top: 0.4rem; font-size: 0.84rem; text-align: center; color: var(--pp-muted); font-style: normal; }
+#nf-explorer .tf-ex-in figcaption { font-style: normal; }
+</style>
+
+<script>
+(function () {
+  "use strict";
+  var root = document.getElementById("nf-explorer"); if (!root) return;
+  var DIR = "/research/NibbleFlow/static/images/explorer/";
+  /* per-pair EPE (px), mycheckpoint/quali_web/render_web.py; the 4 scenes of the paper's qualitative figure */
+  var SC = [
+    { key: "clean_temple_2", label: "temple_2", set: "Sintel Clean", e: { rapid_lin: 3.65, rapid_sem: 1.24, raft_lin: 15.05, raft_sem: 3.50, irr_lin: 1.79, irr_sem: 1.72, nib_lin: 6.51, nib_sem: 1.41, edge_int4: 1.63, edge_f32: 0.87, nano_int4: 4.69, nano_f32: 2.05 } },
+    { key: "clean_ambush_4", label: "ambush_4", set: "Sintel Clean", e: { rapid_lin: 6.84, rapid_sem: 2.63, raft_lin: 17.60, raft_sem: 8.07, irr_lin: 7.78, irr_sem: 4.43, nib_lin: 35.02, nib_sem: 3.78, edge_int4: 9.62, edge_f32: 6.84, nano_int4: 29.14, nano_f32: 12.64 } },
+    { key: "final_cave_2", label: "cave_2", set: "Sintel Final", e: { rapid_lin: 5.99, rapid_sem: 1.28, raft_lin: 13.71, raft_sem: 3.30, irr_lin: 2.05, irr_sem: 1.58, nib_lin: 8.46, nib_sem: 1.59, edge_int4: 1.63, edge_f32: 1.14, nano_int4: 5.26, nano_f32: 2.42 } },
+    { key: "chairs_03032", label: "03032", set: "FlyingChairs", e: { rapid_lin: 4.80, rapid_sem: 1.14, raft_lin: 7.67, raft_sem: 3.39, irr_lin: 2.94, irr_sem: 1.65, nib_lin: 13.06, nib_sem: 2.11, edge_int4: 7.89, edge_f32: 1.55, nano_int4: 13.59, nano_f32: 8.72 } }
+  ];
+  /* slider cells: id, left (before) image key and tag, right (after) image key and tag */
+  var CELLS = [
+    ["rapid", "rapid_lin", "Linear", "rapid_sem", "SEM"], ["raft", "raft_lin", "Linear", "raft_sem", "SEM"],
+    ["irr", "irr_lin", "Linear", "irr_sem", "SEM"], ["nib", "nib_lin", "Linear", "nib_sem", "SEM"],
+    ["edge", "edge_int4", "INT4", "edge_f32", "FP32"], ["nano", "nano_int4", "INT4", "nano_f32", "FP32"]
+  ];
+  var row = 0, scenes = document.getElementById("nf-ex-scenes");
+  var btns = SC.map(function (s, i) {
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "tf-chip"; b.setAttribute("aria-pressed", i === 0 ? "true" : "false");
+    b.innerHTML = "<small style=\"opacity:.7\">" + (s.set === "FlyingChairs" ? "Chairs" : s.set.replace("Sintel ", "")) + " · </small>" + s.label;
+    b.addEventListener("click", function () {
+      btns.forEach(function (o) { o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
+      row = i; draw();
+    });
+    scenes.appendChild(b); return b;
+  });
+  function $(id) { return document.getElementById(id); }
+  function draw() {
+    var s = SC[row], f = DIR + s.key + "_";
+    $("nf-ex-input").src = f + "input.jpg"; $("nf-ex-gt").src = f + "gt.jpg";
+    $("nf-ex-input-cap").textContent = "Input, " + s.set + " " + s.label;
+    CELLS.forEach(function (c) {
+      $("nf-ex-" + c[0] + "-b").src = f + c[1] + ".jpg"; $("nf-ex-" + c[0] + "-a").src = f + c[3] + ".jpg";
+      $("nf-ex-" + c[0] + "-lb").textContent = c[2] + " · " + s.e[c[1]].toFixed(2) + " EPE";
+      $("nf-ex-" + c[0] + "-la").textContent = c[4] + " · " + s.e[c[3]].toFixed(2) + " EPE";
+    });
+    $("nf-ex-note").innerHTML = "On this pair, SEM lowers the INT4 error of NibbleFlow from " + s.e.nib_lin.toFixed(2) + " to " +
+      s.e.nib_sem.toFixed(2) + " EPE (" + (s.e.nib_lin / s.e.nib_sem).toFixed(1) + "×).";
+  }
+  draw();
+})();
+</script>
+
 <div id="results"></div>
 
 ## Results
