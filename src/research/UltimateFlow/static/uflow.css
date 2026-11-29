@@ -822,6 +822,80 @@
 .uf-fbar.is-ours { color: var(--pp-ink); font-weight: 700; }
 .uf-fbar.is-ours i { background: var(--uf-ours); }
 
+/* Error against the share of events removed (0 to 90%): events alone climb, UltimateFlow stays flat.
+   The SVG stretches to the card; strokes keep their screen width, and a zero-length round-capped
+   path gives each line a round end dot. */
+.uf-fline {
+  position: relative;
+  display: block;
+  height: 46px;
+  margin-right: 2.4rem;
+}
+.uf-fline svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.uf-fline path { fill: none; vector-effect: non-scaling-stroke; stroke-linecap: round; stroke-linejoin: round; }
+.uf-fline .uf-fline-grid { stroke: var(--pp-border); stroke-width: 1; }
+.uf-fline .uf-fline-base { stroke: var(--uf-base); stroke-width: 2.5; }
+.uf-fline .uf-fline-ours { stroke: var(--uf-ours); stroke-width: 3; }
+.uf-fline .uf-fline-dot { stroke-width: 7; }
+.uf-fline-val {
+  position: absolute;
+  left: calc(100% + 0.45rem);
+  top: var(--y);
+  transform: translateY(-50%);
+  font-size: 0.7rem;
+  font-weight: 600;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--pp-muted);
+}
+.uf-fline-val.is-ours { font-weight: 700; color: var(--pp-ink); }
+/* share of events removed, under the matching points of the lines */
+.uf-fline-axis {
+  position: relative;
+  display: block;
+  height: 0.8rem;
+  margin: 0.15rem 2.4rem 0.1rem 0;
+  font-size: 0.62rem;
+  font-weight: 600;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--pp-muted);
+}
+.uf-fline-axis span { position: absolute; top: 0; left: var(--x); transform: translateX(-50%); white-space: nowrap; }
+.uf-fline-axis span:first-child { transform: translateX(-3px); }
+@media (max-width: 480px) {
+  .uf-fline-axis .is-minor { display: none; }
+  .uf-fline-axis::after { content: none; }
+}
+.uf-fline-axis::after {
+  content: "removed";
+  position: absolute;
+  top: 0;
+  left: calc(100% + 0.45rem);
+  font-weight: 600;
+}
+.uf-fline-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15rem 0.8rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--pp-muted);
+}
+.uf-fline-key span { white-space: nowrap; }
+.uf-fline-key .is-ours { font-weight: 700; color: var(--pp-ink); }
+.uf-fline-key i {
+  display: inline-block;
+  width: 0.8rem;
+  height: 3px;
+  margin: 0 0.3rem 0.2em 0;
+  border-radius: 2px;
+  vertical-align: middle;
+  background: var(--uf-base);
+}
+.uf-fline-key .is-ours i { background: var(--uf-ours); }
+
 @media (max-width: 900px) {
   .content.page-content .uf-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .uf-fact:nth-child(odd) { border-left: 0; }

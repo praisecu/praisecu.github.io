@@ -23,15 +23,15 @@ links:
   - text: Results
     url: "#compare"
     icon: fas fa-chart-line
-  - text: BibTeX
-    url: "#BibTeX"
-    icon: fas fa-quote-right
-  - text: Code (Coming Soon)
-    url: "#coming-soon"
-    icon: fab fa-github
   - text: Video
     url: https://www.youtube.com/watch?v=WbBBy93YdgQ
     icon: fab fa-youtube
+  - text: Code (Coming Soon)
+    url: "#coming-soon"
+    icon: fab fa-github
+  - text: BibTeX
+    url: "#BibTeX"
+    icon: fas fa-quote-right
 
 teaser:
   video: static/videos/teaser.mp4?v=2

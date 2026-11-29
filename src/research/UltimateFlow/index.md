@@ -21,12 +21,12 @@ links:
   - text: Results
     url: "#results"
     icon: fas fa-chart-line
-  - text: Code (Coming Soon)
-    url: "#coming-soon"
-    icon: fab fa-github
   - text: Video
     url: "#video"
     icon: fab fa-youtube
+  - text: Code (Coming Soon)
+    url: "#coming-soon"
+    icon: fab fa-github
   - text: BibTeX
     url: "#BibTeX"
     icon: fas fa-quote-right
@@ -73,19 +73,31 @@ bibtex: |
 <span class="uf-fact-kicker">Visual Odometry</span>
 <span class="uf-fact-num">20.5<small>% drift</small></span>
 <span class="uf-fact-viz" aria-hidden="true">
-<span class="uf-fbar" style="--w: 100%"><span>E-RAFT</span><span>27.9%</span><i></i></span>
-<span class="uf-fbar is-ours" style="--w: 73.5%"><span>UltimateFlow</span><span>20.5%</span><i></i></span>
+<span class="uf-fbar" style="--w: 100%"><span>Spike-FlowNet</span><span>31.2%</span><i></i></span>
+<span class="uf-fbar" style="--w: 89.4%"><span>E-RAFT</span><span>27.9%</span><i></i></span>
+<span class="uf-fbar is-ours" style="--w: 65.7%"><span>UltimateFlow</span><span>20.5%</span><i></i></span>
 </span>
-<span class="uf-fact-text">Translation drift on MVSEC outdoor_day1, against 31.2% for Spike-FlowNet.</span>
+<span class="uf-fact-text">Translation drift on MVSEC outdoor_day1, 27% less than E&#8209;RAFT.</span>
 </div>
 <div class="uf-fact">
-<span class="uf-fact-kicker">90% Fewer Events</span>
-<span class="uf-fact-num">+8<small>% error</small></span>
+<span class="uf-fact-kicker">90% of Events Removed</span>
+<span class="uf-fact-num">0.476<small>px</small></span>
 <span class="uf-fact-viz" aria-hidden="true">
-<span class="uf-fbar" style="--w: 100%"><span>Events Only</span><span>+66%</span><i></i></span>
-<span class="uf-fbar is-ours" style="--w: 12.1%"><span>UltimateFlow</span><span>+8%</span><i></i></span>
+<span class="uf-fline">
+<svg viewBox="0 0 100 40" preserveAspectRatio="none">
+<path class="uf-fline-grid" d="M3 36H97M3 36V39M29.11 36V39M55.22 36V39M81.33 36V39M97 36V39"/>
+<path class="uf-fline-base" d="M3 27.45L13.44 27.16L29.11 26.63L55.22 24.89L81.33 19.94L97 6.5"/>
+<path class="uf-fline-ours" d="M3 33.61L13.44 33.61L29.11 33.73L55.22 33.21L81.33 32.74L97 31.58"/>
+<path class="uf-fline-dot uf-fline-base" d="M97 6.5h0"/>
+<path class="uf-fline-dot uf-fline-ours" d="M97 31.58h0"/>
+</svg>
+<span class="uf-fline-val is-base" style="--y: 16%">0.907</span>
+<span class="uf-fline-val is-ours" style="--y: 79%">0.476</span>
 </span>
-<span class="uf-fact-text">Against +66% for events alone.</span>
+<span class="uf-fline-axis"><span style="--x: 3%">0%</span><span class="is-minor" style="--x: 29.11%">25%</span><span style="--x: 55.22%">50%</span><span style="--x: 97%">90%</span></span>
+<span class="uf-fline-key"><span><i></i>Events Only</span><span class="is-ours"><i></i>UltimateFlow</span></span>
+</span>
+<span class="uf-fact-text">Validation error as events are removed. Events alone climb from 0.547 to 0.907 px.</span>
 </div>
 </div>
 
