@@ -165,8 +165,8 @@ bibtex: |
 </figure>
 
 <style>
-:root { --nf-f32: #3b68b0; }
-:root[data-theme="dark"] { --nf-f32: #6f9be0; }
+:root { --nf-f32: #3b68b0; --nf-on-sem: #ffffff; }
+:root[data-theme="dark"] { --nf-f32: #6f9be0; --nf-on-sem: #0f2a14; }
 .content.page-content .nf-trend { margin: -3.6rem 0 2rem; }   /* sits close under the teaser caption */
 .nf-trend-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.3rem 1rem; margin-bottom: 0.3rem; }
 .nf-trend-title { font-family: var(--pp-font-heading); font-weight: 800; font-size: 1rem; color: var(--pp-ink); }
@@ -454,10 +454,10 @@ Because the step is a product, the outputs set its **logarithm**, so an error in
   var LIN = { lo: 0.013, hi: 0.66, name: "Linear", x: "49\u00D7" }, SEM = { lo: 0.008, hi: 1.07, name: "SEM", x: "128\u00D7" };
   var K0 = -8, K1 = 2, E0 = -10, E1 = 2;     /* x: step 2^-8 to 2^2 px; y: error 2^-10 to 2^2 px */
   /* Illustration only. Linear: a constant error in pixels, equal to its smallest measured step, so it
-     crosses the diagonal at 0.013 px. SEM: an error of a quarter of the step inside its measured range;
-     below it, it cannot make the step smaller. Beyond the largest step, both miss the rest of the step. */
+     crosses the diagonal at 0.013 px. SEM: an error of a quarter of the step inside its measured range,
+     and the error of its smallest step below it. Beyond the largest step, both miss the rest of the step. */
   function errLin(s) { return s <= LIN.hi ? LIN.lo : s - LIN.hi + LIN.lo; }
-  function errSem(s) { return s < SEM.lo ? SEM.lo - s + 0.25 * SEM.lo : s <= SEM.hi ? 0.25 * s : s - SEM.hi + 0.25 * SEM.hi; }
+  function errSem(s) { return s < SEM.lo ? 0.25 * SEM.lo : s <= SEM.hi ? 0.25 * s : s - SEM.hi + 0.25 * SEM.hi; }
   var k = +range.value, g = null, els = {};
 
   function el(tag, attrs, parent, text) {
@@ -493,7 +493,7 @@ Because the step is a product, the outputs set its **logarithm**, so an error in
     }
     for (var u = E0; u <= E1; u += 2) {
       el("line", { x1: L, x2: W - R, y1: sy(u), y2: sy(u), class: "tf-gridline" }, svg);
-      el("text", { x: L - 7, y: sy(u) + 4, "text-anchor": "end", "font-size": fs - 0.5, class: "tf-muted" }, svg, lab(Math.pow(2, u)));
+      if (u > E0) el("text", { x: L - 7, y: sy(u) + 4, "text-anchor": "end", "font-size": fs - 0.5, class: "tf-muted" }, svg, lab(Math.pow(2, u)));
     }
     el("text", { x: (L + W - R) / 2, y: PB + 35, "text-anchor": "middle", "font-size": fs, "font-weight": 700 }, svg, "step the update needs (px)");
     el("text", { x: 13, y: (T + PB) / 2, "text-anchor": "middle", "font-size": fs, "font-weight": 700, transform: "rotate(-90 13 " + (T + PB) / 2 + ")" }, svg, "error of the step (px)");
@@ -510,12 +510,12 @@ Because the step is a product, the outputs set its **logarithm**, so an error in
       var m = r[0], y = r[1], x0 = sx(lg(m.lo)), x1 = sx(lg(m.hi));
       el("text", { x: L - 7, y: y + 4.5, "text-anchor": "end", "font-size": fs, "font-weight": 800, style: "fill:" + r[3] }, svg, m.name);
       el("rect", { x: x0, y: y - 7, width: x1 - x0, height: 14, rx: 7, fill: r[2] }, svg);
-      el("text", { x: (x0 + x1) / 2, y: y + 4.5, "text-anchor": "middle", "font-size": fs - 1.5, "font-weight": 800, style: "fill:" + (m === SEM ? "#ffffff" : "#3b2d05") }, svg, m.x + " range");
+      el("text", { x: (x0 + x1) / 2, y: y + 4.5, "text-anchor": "middle", "font-size": fs - 1.5, "font-weight": 800, style: "fill:" + (m === SEM ? "var(--nf-on-sem)" : "#3b2d05") }, svg, m.x + " range");
       el("text", { x: x0 - 6, y: y + 4.5, "text-anchor": "end", "font-size": fs - 1.5, class: "tf-muted" }, svg, m.lo);
       el("text", { x: x1 + 6, y: y + 4.5, "font-size": fs - 1.5, class: "tf-muted" }, svg, m.hi);
     });
     /* the needed step */
-    els.line = el("line", { y1: T, y2: BAR2 + 12, stroke: "var(--pp-ink)", "stroke-width": 1.5, "stroke-opacity": 0.55 }, svg);
+    els.line = el("line", { y1: T, y2: PB, stroke: "var(--pp-ink)", "stroke-width": 1.5, "stroke-opacity": 0.55 }, svg);
     els.dotL = el("circle", { r: 7, fill: "var(--pp-surface)", stroke: "var(--rb-lin-bottom)", "stroke-width": 3.5 }, svg);
     els.dotS = el("circle", { r: 7, fill: "var(--pp-surface)", stroke: "var(--sem)", "stroke-width": 3.5 }, svg);
     els.knob = el("circle", { cy: PB, r: 8, fill: "var(--pp-gold)", stroke: "var(--pp-surface)", "stroke-width": 3 }, svg);
