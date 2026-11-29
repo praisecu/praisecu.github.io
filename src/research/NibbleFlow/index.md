@@ -447,7 +447,6 @@ Because the step is a product, the outputs set its **logarithm**, so an error in
 .nf-step-head label { font-family: var(--pp-font-heading); font-size: 1rem; font-weight: 800; color: var(--pp-ink); }
 .nf-step-head output { white-space: nowrap; font: 800 1.4rem/1 var(--pp-font-heading); font-variant-numeric: tabular-nums; color: var(--pp-ink); }
 #nf-step-svg { touch-action: none; cursor: ew-resize; user-select: none; -webkit-user-select: none; }
-#nf-step-svg text { paint-order: stroke; stroke: var(--pp-surface); stroke-width: 5px; stroke-linejoin: round; }
 .nf-step-range { display: block; width: 100%; margin: 0.1rem 0 0; accent-color: var(--sem); }
 .nf-step-read { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .nf-step-read div { border-width: 2px; }
@@ -525,8 +524,8 @@ Because the step is a product, the outputs set its **logarithm**, so an error in
     }
     el("text", { x: (L + W - R) / 2, y: AX + 35, "text-anchor": "middle", "font-size": fs, "font-weight": 700 }, svg, "Step Size (px, Log Scale)");
     /* the needed step, and where each ruler rounds it */
-    els.line = el("line", { y1: 22, y2: AX, stroke: "var(--pp-ink)", "stroke-width": 1.5, "stroke-dasharray": "5 4", "stroke-opacity": 0.7 }, svg);
-    svg.insertBefore(els.line, svg.childNodes[1] || null);   /* under the labels and the rulers */
+    els.line = el("line", { y1: Y1 - 13, y2: Y1 + 13, stroke: "var(--pp-ink)", "stroke-width": 1.5, "stroke-dasharray": "4 3", "stroke-opacity": 0.75 }, svg);
+    els.line2 = el("line", { y1: Y2 - 13, y2: AX, stroke: "var(--pp-ink)", "stroke-width": 1.5, "stroke-dasharray": "4 3", "stroke-opacity": 0.75 }, svg);
     els.arrL = el("line", { y1: Y1, y2: Y1, style: "stroke:var(--rb-lin-text)", "stroke-width": 3 }, svg);
     els.arrS = el("line", { y1: Y2, y2: Y2, style: "stroke:var(--rb-sem-text)", "stroke-width": 3 }, svg);
     els.dotL = el("circle", { cy: Y1, r: 8, fill: "var(--pp-surface)", style: "stroke:var(--rb-lin-bottom)", "stroke-width": 4 }, svg);
@@ -549,6 +548,7 @@ Because the step is a product, the outputs set its **logarithm**, so an error in
     var vF = nearest(FIX, s), vS = nearest(FLT, s);
     var xF = vF === 0 ? g.zx : g.sx(lg(vF)), xS = g.sx(lg(vS));
     els.line.setAttribute("x1", xm); els.line.setAttribute("x2", xm); els.knob.setAttribute("cx", xm);
+    els.line2.setAttribute("x1", xm); els.line2.setAttribute("x2", xm);
     els.needL.setAttribute("cx", xm); els.needS.setAttribute("cx", xm);
     els.dotL.setAttribute("cx", xF); els.dotS.setAttribute("cx", xS);
     els.arrL.setAttribute("x1", xm); els.arrL.setAttribute("x2", xF);
@@ -1038,7 +1038,7 @@ With 86% of its weights in 4 bits, NibbleFlow loses less than one pixel of EPE a
 <p class="table-note">Sintel EPE of the same network, trained on FlyingChairs only with the same seed, changing only the output of the update block; last 50: mean ± std over the last 50 epochs. The range and the largest step are measured at the first update of the 1/32 level.</p>
 #}
 
-## Downstream: Visual Odometry
+## Visual Odometry
 
 INT4 flow into the same pose estimator, no depth. NibbleFlow has the lowest ATE on **7 of 11** sequences.
 
