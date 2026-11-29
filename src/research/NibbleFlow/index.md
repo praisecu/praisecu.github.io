@@ -294,11 +294,7 @@ bibtex: |
 
 ## Abstract
 
-Accurate optical flow relies on iterative refinement, yet the edge accelerators that small robots and other devices on batteries carry execute only static integer graphs and often leave just 4 bits per weight. Under this constraint, iterative networks lose much of their accuracy, and the networks designed for these chips are far less accurate to begin with.
-
-We trace this loss to a single layer, the linear output of the update block. Refinement needs steps whose sizes differ by more than a factor of one hundred, but a linear output represents them like a fixed point number. The rounding error of its weights therefore adds the same error to every update, however small, and this error accumulates over the iterations.
-
-We introduce <strong class="sem">SEM</strong>, an output layer that instead predicts each flow update as a floating point number with a <strong class="sem">S</strong>ign, an <strong class="sem">E</strong>xponent and a <strong class="sem">M</strong>antissa. A rounding error then perturbs each update only in proportion to its size, while every output remains bounded and easy to quantize. Replacing only the output layer of existing networks such as RAFT-small and RAPIDFlow preserves their floating point accuracy and removes **up to 86%** of the error that 4-bit weights add. Built around SEM, **NibbleFlow** has only **0.51M parameters** and runs on a Hailo-8 with most of its weights in 4 bits. It loses less than one pixel of EPE to its floating point version and cuts the Sintel error of the best deployable baseline by **up to 45%**, with **5.4× fewer parameters**.
+Accurate optical flow relies on iterative refinement, yet the edge accelerators that small robots and other devices on batteries carry execute only static integer graphs and often leave just 4 bits per weight. Under this constraint, iterative networks lose much of their accuracy, and the networks designed for these chips are far less accurate to begin with. We trace this loss to a single layer, the linear output of the update block. Refinement needs steps whose sizes differ by more than a factor of one hundred, but a linear output represents them like a fixed point number. The rounding error of its weights therefore adds the same error to every update, however small, and this error accumulates over the iterations. We introduce <strong class="sem">SEM</strong>, an output layer that instead predicts each flow update as a floating point number with a <strong class="sem">S</strong>ign, an <strong class="sem">E</strong>xponent and a <strong class="sem">M</strong>antissa. A rounding error then perturbs each update only in proportion to its size, while every output remains bounded and easy to quantize. Replacing only the output layer of existing networks such as RAFT-small and RAPIDFlow preserves their floating point accuracy and removes up to 86% of the error that 4-bit weights add. Built around SEM, NibbleFlow has only 0.51M parameters and runs on a Hailo-8 with most of its weights in 4 bits. It loses less than one pixel of EPE to its floating point version and cuts the Sintel error of the best deployable baseline by up to 45%, with 5.4× fewer parameters.
 
 ## Motivation
 
@@ -429,25 +425,29 @@ Because the step is a product, the outputs set its **logarithm**, so an error in
 
 <figure class="tf-widget nf-step" id="nf-step-widget">
 <div class="nf-step-head"><label for="nf-step-range">Drag the step the update needs</label><output id="nf-step-out">0.010 px</output></div>
-<svg class="tf-svg" id="nf-step-svg" viewBox="0 0 640 236" role="img" aria-label="Measured range of one step for the linear output layer and for SEM on a log scale of step size, with the needed step as a draggable marker"></svg>
+<div class="tf-legend nf-step-legend"><span style="--sw:var(--rb-lin-bottom)">Linear</span><span style="--sw:var(--sem)">SEM (Ours)</span><span class="nf-leg-diag">error = step</span></div>
+<svg class="tf-svg" id="nf-step-svg" viewBox="0 0 640 380" role="img" aria-label="Error of one step against the step size on log axes for the linear output layer and for SEM, with the measured range of each, and a draggable needed step"></svg>
 <input class="nf-step-range" type="range" id="nf-step-range" min="-8" max="2" step="0.02" value="-6.64" aria-label="Needed step, log2 of pixels">
 <div class="tf-readout nf-step-read" id="nf-step-read"></div>
-<figcaption>Bars: <strong>measured range of one step</strong> at the first step of the 1/32 level. Bands: an illustration of a constant absolute error for the linear layer and a constant relative error for SEM.</figcaption>
+<figcaption>Bars: the <strong>measured range of one step</strong> at the first step of the 1/32 level. Curves: an illustration, a constant error in pixels for the linear layer and an error proportional to the step for SEM. Above the diagonal, the error is larger than the step.</figcaption>
 </figure>
 
 <style>
 .nf-step-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: 0.2rem; }
-.nf-step-head label { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--pp-muted); }
-.nf-step-head output { white-space: nowrap; font: 800 1.35rem/1 var(--pp-font-heading); font-variant-numeric: tabular-nums; color: var(--pp-ink); }
+.nf-step-head label { font-size: 0.74rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--pp-muted); }
+.nf-step-head output { white-space: nowrap; font: 800 1.4rem/1 var(--pp-font-heading); font-variant-numeric: tabular-nums; color: var(--pp-ink); }
+.nf-step-legend { margin: 0.1rem 0 0.2rem; }
+.nf-step-legend .nf-leg-diag::before { background: none; border-top: 2px dashed var(--pp-ink); height: 0; border-radius: 0; }
 #nf-step-svg { touch-action: none; cursor: ew-resize; user-select: none; -webkit-user-select: none; }
 .nf-step-range { display: block; width: 100%; margin: 0.1rem 0 0; accent-color: var(--sem); }
 .nf-step-read { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .nf-step-read div { border-width: 2px; }
 .nf-step-read .is-ok { border-color: var(--sem); }
 .nf-step-read .is-bad { border-color: var(--rb-lin-bottom); }
-.nf-step-read b { font-size: 1.05rem; }
+.nf-step-read b { font-size: 1.1rem; }
 .nf-step-read .is-ok b { color: var(--rb-sem-text); }
 .nf-step-read .is-bad b { color: var(--rb-lin-text); }
+.nf-step-read span { font-size: 0.88rem; }
 @media (max-width: 520px) { .nf-step-read { grid-template-columns: minmax(0, 1fr); } }
 </style>
 
@@ -458,98 +458,99 @@ Because the step is a product, the outputs set its **logarithm**, so an error in
   var svg = document.getElementById("nf-step-svg"); if (!svg) return;
   var range = document.getElementById("nf-step-range"), out = document.getElementById("nf-step-out"), read = document.getElementById("nf-step-read");
   /* Measured range of one step at the first step of the 1/32 level (paper, Sec. IV-C), in pixels */
-  var LIN = { lo: 0.013, hi: 0.66, k: [-6.3, -0.6] }, SEM = { lo: 0.008, hi: 1.07, k: [-6.9, 0.1] };
-  var K0 = -8, K1 = 2;                       /* axis: 2^-8 to 2^2 px */
-  var NEED = [-6, 1];                        /* steps refinement needs: 2^-6 to 2^1 px (paper) */
-  /* Illustration only: the linear layer has a constant absolute error, here half its smallest accurate
-     step; SEM has a constant relative error, here a factor 2^0.35, and cannot leave its measured range. */
-  var ABS = LIN.lo / 2, REL = Math.pow(2, 0.35);
-  var k = +range.value, geo = null, els = {};
+  var LIN = { lo: 0.013, hi: 0.66, name: "Linear", x: "49\u00D7" }, SEM = { lo: 0.008, hi: 1.07, name: "SEM", x: "128\u00D7" };
+  var K0 = -8, K1 = 2, E0 = -10, E1 = 2;     /* x: step 2^-8 to 2^2 px; y: error 2^-10 to 2^2 px */
+  /* Illustration only. Linear: a constant error in pixels, equal to its smallest measured step, so it
+     crosses the diagonal at 0.013 px. SEM: an error of a quarter of the step inside its measured range;
+     below it, it cannot make the step smaller. Beyond the largest step, both miss the rest of the step. */
+  function errLin(s) { return s <= LIN.hi ? LIN.lo : s - LIN.hi + LIN.lo; }
+  function errSem(s) { return s < SEM.lo ? SEM.lo - s + 0.25 * SEM.lo : s <= SEM.hi ? 0.25 * s : s - SEM.hi + 0.25 * SEM.hi; }
+  var k = +range.value, g = null, els = {};
 
   function el(tag, attrs, parent, text) {
     var e = document.createElementNS(NS, tag);
-    for (var a in attrs) e.setAttribute(a, attrs[a]);
+    for (var at in attrs) e.setAttribute(at, attrs[at]);
     if (text !== undefined) e.textContent = text;
     if (parent) parent.appendChild(e);
     return e;
   }
-  function fmt(v) { return v >= 1 ? v.toFixed(2) : v >= 0.1 ? v.toFixed(2) : v >= 0.01 ? v.toFixed(3) : v.toFixed(4); }
   function lg(v) { return Math.log(v) / Math.LN2; }
+  function lab(v) { return v >= 1 ? v.toFixed(0) : v >= 0.1 ? v.toFixed(2) : v >= 0.01 ? v.toFixed(3) : v.toFixed(4).replace(/0+$/, ""); }
+  function fmt(v) { return v >= 0.1 ? v.toFixed(2) : v >= 0.01 ? v.toFixed(3) : v.toFixed(4); }
 
   function build() {
     while (svg.firstChild) svg.removeChild(svg.firstChild);
     var narrow = (svg.clientWidth || svg.parentNode.clientWidth || 640) < 520;
-    var W = narrow ? 380 : 640, L = narrow ? 62 : 104, R = narrow ? 14 : 22, H = 236;
-    var yL = 84, yS = 150, bh = narrow ? 24 : 28, ax = 196;
+    var W = narrow ? 380 : 640, L = narrow ? 50 : 64, R = 14, T = 10, PB = narrow ? 228 : 250, fs = narrow ? 11.5 : 13;
+    var BAR1 = PB + 52, BAR2 = PB + 82, H = BAR2 + 26;
     svg.setAttribute("viewBox", "0 0 " + W + " " + H);
     var sx = function (kk) { return L + (W - L - R) * (kk - K0) / (K1 - K0); };
-    geo = { W: W, L: L, R: R, sx: sx, yL: yL, yS: yS, bh: bh };
-    var defs = el("defs", {}, svg);
-    [["nfgl", "var(--rb-lin-top)", "var(--rb-lin-bottom)"], ["nfgs", "var(--rb-sem-top)", "var(--rb-sem-bottom)"]].forEach(function (g) {
-      var lgd = el("linearGradient", { id: g[0], x1: 0, y1: 0, x2: 0, y2: 1 }, defs);
-      el("stop", { offset: "0", "stop-color": g[1] }, lgd); el("stop", { offset: "1", "stop-color": g[2] }, lgd);
-    });
-    /* band of the steps refinement needs */
-    el("rect", { x: sx(NEED[0]), y: 22, width: sx(NEED[1]) - sx(NEED[0]), height: ax - 22, rx: 8, fill: "var(--pp-gold-tint, rgba(207,184,124,.14))" }, svg);
-    el("text", { x: (sx(NEED[0]) + sx(NEED[1])) / 2, y: 38, "text-anchor": "middle", "font-size": narrow ? 10.5 : 12, class: "tf-muted" }, svg,
-       narrow ? "Steps refinement needs" : "Steps refinement needs, 2\u207B\u2076 to 2\u00B9 px");
-    /* axis */
+    var sy = function (ee) { return PB - (PB - T) * (Math.max(E0, Math.min(E1, ee)) - E0) / (E1 - E0); };
+    g = { W: W, L: L, R: R, sx: sx, sy: sy };
+    /* region where the error is larger than the step */
+    var reg = [];
+    for (var q = K0; q <= K1 + 1e-9; q += 0.25) reg.push(sx(q) + "," + sy(q));
+    reg.push(sx(K1) + "," + T, sx(K0) + "," + T);
+    el("polygon", { points: reg.join(" "), fill: "var(--rb-lin-bottom)", "fill-opacity": 0.12 }, svg);
+    el("text", { x: sx(K0) + 10, y: T + 20, "font-size": fs, "font-weight": 700, style: "fill:var(--rb-lin-text)" }, svg, "error larger than the step");
+    /* grid and axes */
     for (var t = K0; t <= K1; t += 2) {
-      el("line", { x1: sx(t), x2: sx(t), y1: 48, y2: ax, class: "tf-gridline" }, svg);
-      var v = Math.pow(2, t);
-      el("text", { x: sx(t), y: ax + 16, "text-anchor": "middle", "font-size": 11, class: "tf-muted" }, svg, v >= 1 ? v.toFixed(0) : v >= 0.25 ? v.toFixed(2) : v.toFixed(3));
+      el("line", { x1: sx(t), x2: sx(t), y1: T, y2: PB, class: "tf-gridline" }, svg);
+      el("text", { x: sx(t), y: PB + 17, "text-anchor": "middle", "font-size": fs, class: "tf-muted" }, svg, lab(Math.pow(2, t)));
     }
-    el("text", { x: (L + W - R) / 2, y: ax + 34, "text-anchor": "middle", "font-size": 11.5, class: "tf-muted" }, svg, "step size (pixels, log scale)");
-    /* the two measured ranges */
-    [[LIN, yL, "Linear", "nfgl", "49\u00D7 range"], [SEM, yS, narrow ? "SEM" : "SEM (Ours)", "nfgs", "128\u00D7 range"]].forEach(function (r) {
-      var m = r[0], y = r[1], x0 = sx(m.k[0]), x1 = sx(m.k[1]);
-      el("text", { x: L - 10, y: y + 4.5, "text-anchor": "end", "font-size": narrow ? 12 : 13.5, "font-weight": 700, style: "fill:" + (r[0] === SEM ? "var(--rb-sem-text)" : "var(--rb-lin-text)") }, svg, r[2]);
-      el("rect", { x: x0, y: y - bh / 2, width: x1 - x0, height: bh, rx: bh / 2, fill: "url(#" + r[3] + ")" }, svg);
-      el("text", { x: (x0 + x1) / 2, y: y + 4.5, "text-anchor": "middle", "font-size": narrow ? 11 : 12.5, "font-weight": 800, style: "fill:" + (r[0] === SEM ? "#ffffff" : "#3b2d05") }, svg, r[4]);
-      el("text", { x: x0, y: y + bh / 2 + 13, "text-anchor": "middle", "font-size": 10.5, class: "tf-muted" }, svg, m.lo + " px");
-      el("text", { x: x1, y: y + bh / 2 + 13, "text-anchor": "middle", "font-size": 10.5, class: "tf-muted" }, svg, m.hi + " px");
+    for (var u = E0; u <= E1; u += 2) {
+      el("line", { x1: L, x2: W - R, y1: sy(u), y2: sy(u), class: "tf-gridline" }, svg);
+      el("text", { x: L - 7, y: sy(u) + 4, "text-anchor": "end", "font-size": fs - 0.5, class: "tf-muted" }, svg, lab(Math.pow(2, u)));
+    }
+    el("text", { x: (L + W - R) / 2, y: PB + 35, "text-anchor": "middle", "font-size": fs, "font-weight": 700 }, svg, "step the update needs (px)");
+    el("text", { x: 13, y: (T + PB) / 2, "text-anchor": "middle", "font-size": fs, "font-weight": 700, transform: "rotate(-90 13 " + (T + PB) / 2 + ")" }, svg, "error of the step (px)");
+    /* diagonal: error equals the step */
+    el("line", { x1: sx(K0), y1: sy(K0), x2: sx(E1), y2: sy(E1), stroke: "var(--pp-ink)", "stroke-width": 2, "stroke-dasharray": "6 5" }, svg);
+    /* the two error curves */
+    [[errLin, "var(--rb-lin-bottom)"], [errSem, "var(--sem)"]].forEach(function (c) {
+      var pts = [];
+      for (var q = K0; q <= K1 + 1e-9; q += 0.02) pts.push(sx(q).toFixed(1) + "," + sy(lg(c[0](Math.pow(2, q)))).toFixed(1));
+      el("polyline", { points: pts.join(" "), fill: "none", stroke: c[1], "stroke-width": 4, "stroke-linejoin": "round", "stroke-linecap": "round" }, svg);
     });
-    /* error bands and output dots, updated by draw() */
-    els.bandL = el("rect", { class: "nf-band", y: yL - 7, height: 14, rx: 7, fill: "var(--pp-ink)", "fill-opacity": 0.28 }, svg);
-    els.bandS = el("rect", { class: "nf-band", y: yS - 7, height: 14, rx: 7, fill: "var(--pp-ink)", "fill-opacity": 0.28 }, svg);
-    els.dotL = el("circle", { cy: yL, r: 6.5, fill: "var(--pp-surface)", stroke: "var(--pp-ink)", "stroke-width": 2.5 }, svg);
-    els.dotS = el("circle", { cy: yS, r: 6.5, fill: "var(--pp-surface)", stroke: "var(--pp-ink)", "stroke-width": 2.5 }, svg);
-    /* the needed step: marker and handle */
-    els.line = el("line", { y1: 48, y2: ax, stroke: "var(--pp-ink)", "stroke-width": 2, "stroke-dasharray": "5 4" }, svg);
-    els.knob = el("circle", { cy: ax, r: 9, fill: "var(--pp-gold)", stroke: "var(--pp-surface)", "stroke-width": 3 }, svg);
+    /* measured ranges as bars under the axis */
+    [[LIN, BAR1, "var(--rb-lin-bottom)", "var(--rb-lin-text)"], [SEM, BAR2, "var(--sem)", "var(--rb-sem-text)"]].forEach(function (r) {
+      var m = r[0], y = r[1], x0 = sx(lg(m.lo)), x1 = sx(lg(m.hi));
+      el("text", { x: L - 7, y: y + 4.5, "text-anchor": "end", "font-size": fs, "font-weight": 800, style: "fill:" + r[3] }, svg, m.name);
+      el("rect", { x: x0, y: y - 7, width: x1 - x0, height: 14, rx: 7, fill: r[2] }, svg);
+      el("text", { x: (x0 + x1) / 2, y: y + 4.5, "text-anchor": "middle", "font-size": fs - 1.5, "font-weight": 800, style: "fill:" + (m === SEM ? "#ffffff" : "#3b2d05") }, svg, m.x + " range");
+      el("text", { x: x0 - 6, y: y + 4.5, "text-anchor": "end", "font-size": fs - 1.5, class: "tf-muted" }, svg, m.lo);
+      el("text", { x: x1 + 6, y: y + 4.5, "font-size": fs - 1.5, class: "tf-muted" }, svg, m.hi);
+    });
+    /* the needed step */
+    els.line = el("line", { y1: T, y2: BAR2 + 12, stroke: "var(--pp-ink)", "stroke-width": 1.5, "stroke-opacity": 0.55 }, svg);
+    els.dotL = el("circle", { r: 7, fill: "var(--pp-surface)", stroke: "var(--rb-lin-bottom)", "stroke-width": 3.5 }, svg);
+    els.dotS = el("circle", { r: 7, fill: "var(--pp-surface)", stroke: "var(--sem)", "stroke-width": 3.5 }, svg);
+    els.knob = el("circle", { cy: PB, r: 8, fill: "var(--pp-gold)", stroke: "var(--pp-surface)", "stroke-width": 3 }, svg);
     draw();
   }
 
   function status(m, s, isSem) {
-    if (s > m.hi * 1.0001) return { ok: false, t: "Cannot reach it", d: "the largest step is " + m.hi + " px" };
-    if (s < m.lo) return isSem ? { ok: false, t: "Below its range", d: "the smallest step is " + m.lo + " px" }
-                               : { ok: false, t: "Swamped by rounding", d: "the error is fixed in pixels, as large as the step" };
-    return { ok: true, t: "Accurate", d: isSem ? "the error scales with the step" : "the step is large enough for a fixed error" };
+    if (s > m.hi * 1.0001) return { ok: false, t: "Cannot reach it", d: "its largest step is " + m.hi + " px" };
+    if (s < m.lo) return isSem ? { ok: false, t: "Below its range", d: "its smallest step is " + m.lo + " px" }
+                               : { ok: false, t: "Swamped by rounding", d: "the fixed error is larger than the step" };
+    return { ok: true, t: "Accurate", d: isSem ? "the error stays a fraction of the step" : "the step is larger than the fixed error" };
   }
 
   function draw() {
-    var g = geo, s = Math.pow(2, k), sx = g.sx, xm = sx(k);
+    var s = Math.pow(2, k), xm = g.sx(k);
     els.line.setAttribute("x1", xm); els.line.setAttribute("x2", xm); els.knob.setAttribute("cx", xm);
-    /* linear: output clamps at its largest step, the error is absolute */
-    var oL = Math.min(s, LIN.hi), a = oL - ABS, b = oL + ABS;
-    var xa = a <= Math.pow(2, K0) ? g.L - 4 : sx(lg(a)), xb = sx(Math.min(lg(b), K1));
-    els.bandL.setAttribute("x", xa); els.bandL.setAttribute("width", Math.max(14, xb - xa));
-    els.dotL.setAttribute("cx", sx(lg(oL)));
-    /* SEM: output clamps at both ends of its range, the error is relative */
-    var oS = Math.min(Math.max(s, SEM.lo), SEM.hi), ka = lg(oS / REL), kb = lg(oS * REL);
-    els.bandS.setAttribute("x", sx(ka)); els.bandS.setAttribute("width", sx(kb) - sx(ka));
-    els.dotS.setAttribute("cx", sx(lg(oS)));
+    els.dotL.setAttribute("cx", xm); els.dotL.setAttribute("cy", g.sy(lg(errLin(s))));
+    els.dotS.setAttribute("cx", xm); els.dotS.setAttribute("cy", g.sy(lg(errSem(s))));
     out.textContent = fmt(s) + " px";
     range.value = k.toFixed(2);
-    var rows = [["Linear", status(LIN, s, false)], ["SEM", status(SEM, s, true)]];
-    read.innerHTML = rows.map(function (r) {
+    read.innerHTML = [["Linear", status(LIN, s, false)], ["SEM", status(SEM, s, true)]].map(function (r) {
       return "<div class=\"" + (r[1].ok ? "is-ok" : "is-bad") + "\"><b>" + r[0] + ": " + r[1].t + "</b><span>" + r[1].d + "</span></div>";
     }).join("");
   }
 
   function fromPointer(ev) {
-    var box = svg.getBoundingClientRect(), x = (ev.clientX - box.left) * geo.W / box.width;
-    k = Math.max(K0, Math.min(K1, K0 + (K1 - K0) * (x - geo.L) / (geo.W - geo.L - geo.R)));
+    var box = svg.getBoundingClientRect(), x = (ev.clientX - box.left) * g.W / box.width;
+    k = Math.max(K0, Math.min(K1, K0 + (K1 - K0) * (x - g.L) / (g.W - g.L - g.R)));
     draw();
   }
   var dragging = false;
@@ -577,9 +578,7 @@ Because the step is a product, the outputs set its **logarithm**, so an error in
   build();
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (!reduce && "IntersectionObserver" in window) {
-    var io = new IntersectionObserver(function (es) {
-      if (es[0].isIntersecting) { io.disconnect(); sweep(); }
-    }, { threshold: 0.6 });
+    var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { io.disconnect(); sweep(); } }, { threshold: 0.6 });
     io.observe(svg);
   }
   var narrowNow = window.innerWidth < 600, rt;
