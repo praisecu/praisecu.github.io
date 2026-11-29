@@ -389,8 +389,8 @@ We build a network around SEM that an edge accelerator can run as **a single sta
 An iterative flow network improves its estimate in **steps**. At every iteration, the last layer of its update block outputs a correction $$\Delta$$, in pixels, that is added to the current flow. These steps differ a lot in size: at the first step of our coarsest level alone, they range from about 0.016 to 2 pixels, a factor of 128.
 
 <div class="nf-duo">
-<div class="nf-duo-card"><span class="nf-duo-k">Linear output layer</span><span class="nf-duo-h">Fixed Point Step</span><span class="nf-duo-eq">$$\Delta = \underbrace{g}_{\text{layer output}}$$</span><p>The layer outputs the step directly, like a <strong>fixed point</strong> number: it is equally precise in pixels for every step size. With 4-bit weights, rounding adds the same error in pixels to every step. <strong>Small steps are swamped, and the error builds up over the iterations.</strong></p></div>
-<div class="nf-duo-card is-ours"><span class="nf-duo-k">SEM (Ours)</span><span class="nf-duo-h">Floating Point Step</span><span class="nf-duo-eq">$$\Delta = \underbrace{\tanh(a)}_{\text{sign}}\cdot\underbrace{E\vphantom{(a)}}_{\text{exponent}}\cdot\underbrace{2\sigma(b)}_{\text{mantissa}}$$</span><p>The layer outputs the step like a <strong>floating point</strong> number, in three parts: a sign, between −1 and 1, that gives the direction of the step and can shrink it to zero; an exponent that selects its order of magnitude, as a weighted mix of the powers of two from 2<sup>−6</sup> to 2<sup>1</sup> pixels; and a mantissa, between 0 and 2, that refines it continuously. <strong>A rounding error then changes each step only in proportion to its size, so small steps stay accurate.</strong></p></div>
+<div class="nf-duo-card"><span class="nf-duo-k">Linear output layer</span><span class="nf-duo-h">Fixed Point Step</span><span class="nf-duo-eq">$$\Delta = \underbrace{g}_{\textsf{layer output}}$$</span><p>The layer outputs the step directly, like a <strong>fixed point</strong> number: it is equally precise in pixels for every step size. With 4-bit weights, rounding adds the same error in pixels to every step. <strong>Small steps are swamped, and the error builds up over the iterations.</strong></p></div>
+<div class="nf-duo-card is-ours"><span class="nf-duo-k">SEM (Ours)</span><span class="nf-duo-h">Floating Point Step</span><span class="nf-duo-eq">$$\Delta = \underbrace{\tanh(a)}_{\textsf{sign}}\cdot\underbrace{E\vphantom{(a)}}_{\textsf{exponent}}\cdot\underbrace{2\sigma(b)}_{\textsf{mantissa}}$$</span><p>The layer outputs the step like a <strong>floating point</strong> number, in three parts: a sign, between −1 and 1, that gives the direction of the step and can shrink it to zero; an exponent that selects its order of magnitude, as a weighted mix of the powers of two from 2<sup>−6</sup> to 2<sup>1</sup> pixels; and a mantissa, between 0 and 2, that refines it continuously. <strong>A rounding error then changes each step only in proportion to its size, so small steps stay accurate.</strong></p></div>
 </div>
 
 {# Paragraph version, hidden for now.
@@ -426,7 +426,7 @@ Because the step is a product, the outputs set its **logarithm**, so an error in
 #}
 
 <figure class="tf-widget nf-step" id="nf-step-widget">
-<div class="nf-step-head"><label for="nf-step-range">Drag the Step the Update Needs</label><output id="nf-step-out">0.021 px</output></div>
+<div class="nf-step-head"><label for="nf-step-range">Drag to Choose a Step Size</label><output id="nf-step-out">0.021 px</output></div>
 <svg class="tf-svg" id="nf-step-svg" viewBox="0 0 640 206" role="img" aria-label="Two rulers with 16 values each on a log scale of step size: a fixed point ruler with evenly spaced values from 0.25 to 1.75 pixels, and a floating point ruler with the powers of two from 2 to the minus 6 to 2 pixels, with a draggable needed step rounded to the nearest value of each"></svg>
 <input class="nf-step-range" type="range" id="nf-step-range" min="-7" max="1.5" step="0.02" value="-5.6" aria-label="Needed step, log2 of pixels">
 <div class="tf-readout nf-step-read" id="nf-step-read"></div>
@@ -435,7 +435,7 @@ Because the step is a product, the outputs set its **logarithm**, so an error in
 
 <style>
 .nf-step-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: 0.2rem; }
-.nf-step-head label { font-size: 0.74rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--pp-muted); }
+.nf-step-head label { font-family: var(--pp-font-heading); font-size: 1rem; font-weight: 800; color: var(--pp-ink); }
 .nf-step-head output { white-space: nowrap; font: 800 1.4rem/1 var(--pp-font-heading); font-variant-numeric: tabular-nums; color: var(--pp-ink); }
 #nf-step-svg { touch-action: none; cursor: ew-resize; user-select: none; -webkit-user-select: none; }
 #nf-step-svg text { paint-order: stroke; stroke: var(--pp-surface); stroke-width: 5px; stroke-linejoin: round; }
@@ -514,7 +514,7 @@ Because the step is a product, the outputs set its **logarithm**, so an error in
       el("line", { x1: sx(t), x2: sx(t), y1: AX - 4, y2: AX + 2, stroke: "var(--pp-border)", "stroke-width": 1.5 }, svg);
       el("text", { x: sx(t), y: AX + 17, "text-anchor": "middle", "font-size": fs, class: "tf-muted" }, svg, lbl);
     }
-    el("text", { x: (L + W - R) / 2, y: AX + 35, "text-anchor": "middle", "font-size": fs, "font-weight": 700 }, svg, "Step the Update Needs (px, Log Scale)");
+    el("text", { x: (L + W - R) / 2, y: AX + 35, "text-anchor": "middle", "font-size": fs, "font-weight": 700 }, svg, "Step Size (px, Log Scale)");
     /* the needed step, and where each ruler rounds it */
     els.line = el("line", { y1: 22, y2: AX, stroke: "var(--pp-ink)", "stroke-width": 1.5, "stroke-dasharray": "5 4", "stroke-opacity": 0.7 }, svg);
     svg.insertBefore(els.line, svg.childNodes[1] || null);   /* under the labels and the rulers */
