@@ -30,7 +30,7 @@ links:
 teaser:
   image: static/images/teaser.png
   alt: "Flow of RAFT-small, RAPIDFlow and NibbleFlow on a Sintel clean pair in FP32, with 4-bit weights and a linear output layer, and with 4-bit weights and SEM, next to a chart of Sintel clean EPE for five networks"
-  caption: "**SEM improves every network with 4-bit weights.** One Sintel clean pair (ambush_7) in FP32, 4-bit linear and 4-bit SEM, and the Sintel clean EPE on the right. The 4-bit results use 4-bit weights and 8-bit activations; NibbleFlow with SEM runs as INT4 on the Hailo-8. The FP32 panels of RAFT-small and RAPIDFlow use SEM."
+  caption: "**SEM improves every network with 4-bit weights.** One Sintel clean pair (ambush_7) in FP32, 4-bit linear and 4-bit SEM. The 4-bit results use 4-bit weights and 8-bit activations; NibbleFlow with SEM runs as INT4 on the Hailo-8. The FP32 panels of RAFT-small and RAPIDFlow use SEM."
 
 math: true
 
@@ -157,6 +157,92 @@ bibtex: |
   .nf-fact-viz { min-height: 0; }
 }
 </style>
+
+<figure class="tf-widget nf-trend" id="nf-trend">
+<div class="nf-trend-head"><span class="nf-trend-title">Sintel clean EPE, FP32 vs. 4-bit weights</span><span class="tf-legend nf-trend-legend"><span style="--sw:var(--nf-f32)">FP32</span><span style="--sw:var(--rb-lin-bottom)">4-bit, linear</span><span style="--sw:var(--sem)">4-bit, SEM (Ours)</span></span></div>
+<svg class="tf-svg" id="nf-trend-svg" viewBox="0 0 760 250" role="img" aria-label="Sintel clean EPE of RAFT-small, RAPIDFlow with 12 and 1 iterations, IRR-PWC and NibbleFlow in FP32, with 4-bit weights and a linear output layer, and with 4-bit weights and SEM"></svg>
+<figcaption>With 4-bit weights, the linear output layer loses much of each network's accuracy, and <strong class="sem">SEM</strong> reduces the 4-bit error of every network.</figcaption>
+</figure>
+
+<style>
+:root { --nf-f32: #3b68b0; }
+:root[data-theme="dark"] { --nf-f32: #6f9be0; }
+.content.page-content .nf-trend { margin: 0.4rem 0 2rem; }
+.nf-trend-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.3rem 1rem; margin-bottom: 0.3rem; }
+.nf-trend-title { font-family: var(--pp-font-heading); font-weight: 800; font-size: 1rem; color: var(--pp-ink); }
+.nf-trend-legend { margin: 0; }
+</style>
+
+<script>
+(function () {
+  "use strict";
+  var NS = "http://www.w3.org/2000/svg";
+  var svg = document.getElementById("nf-trend-svg"); if (!svg) return;
+  /* Sintel clean EPE (paper, Fig. 1 and Table I): FP32, 4-bit linear, 4-bit SEM */
+  var D = [
+    ["RAFT-small", "0.99M", [2.84, 17.83, 8.79]],
+    ["RAPIDFlow", "12 iter., 1.65M", [2.57, 4.85, 3.27]],
+    ["RAPIDFlow", "1 iter., 1.65M", [5.32, 9.73, 5.84]],
+    ["IRR-PWC", "3.35M", [2.94, 5.72, 4.43]],
+    ["NibbleFlow", "0.51M", [3.88, 12.75, 4.76]]
+  ];
+  var COL = ["var(--nf-f32)", "var(--rb-lin-bottom)", "var(--sem)"];
+  var TXT = ["var(--nf-f32)", "var(--rb-lin-text)", "var(--rb-sem-text)"];
+  var MAX = 20;
+  function el(tag, attrs, parent, text) {
+    var e = document.createElementNS(NS, tag);
+    for (var a in attrs) e.setAttribute(a, attrs[a]);
+    if (text !== undefined) e.textContent = text;
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  function columns() {                       /* desktop: one group of three columns per network */
+    var W = 760, H = 250, L = 34, R = 6, top = 14, bot = 196, n = D.length, gw = (W - L - R) / n, bw = 30, gap = 7;
+    svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+    var sy = function (v) { return bot - (bot - top) * v / MAX; };
+    for (var t = 0; t <= MAX; t += 5) {
+      el("line", { x1: L, x2: W - R, y1: sy(t), y2: sy(t), class: "tf-gridline" }, svg);
+      el("text", { x: L - 8, y: sy(t) + 4, "text-anchor": "end", "font-size": 11, class: "tf-muted" }, svg, t);
+    }
+    D.forEach(function (d, i) {
+      var ours = d[0] === "NibbleFlow", cx = L + gw * (i + 0.5), x0 = cx - (3 * bw + 2 * gap) / 2;
+      if (ours) el("rect", { x: L + gw * i + 6, y: top - 10, width: gw - 12, height: H - top + 6, rx: 12, fill: "var(--sem)", "fill-opacity": 0.07, stroke: "var(--sem)", "stroke-opacity": 0.45, "stroke-width": 1.5 }, svg);
+      d[2].forEach(function (v, k) {
+        var x = x0 + k * (bw + gap), b = el("rect", { x: x, y: sy(v), width: bw, height: bot - sy(v), rx: 4, fill: COL[k], class: "tf-anim" }, svg);
+        el("title", {}, b, d[0] + " (" + d[1] + "), " + ["FP32", "4-bit, linear", "4-bit, SEM"][k] + ": " + v.toFixed(2));
+        el("text", { x: x + bw / 2, y: sy(v) - 6, "text-anchor": "middle", "font-size": 12, "font-weight": k === 2 ? 800 : 600, style: "fill:" + TXT[k] }, svg, v.toFixed(2));
+      });
+      el("text", { x: cx, y: bot + 22, "text-anchor": "middle", "font-size": 14, "font-weight": 800, style: ours ? "fill:var(--rb-sem-text)" : "" }, svg, d[0]);
+      el("text", { x: cx, y: bot + 39, "text-anchor": "middle", "font-size": 11.5, class: "tf-muted" }, svg, d[1]);
+    });
+  }
+  function rows() {                          /* phones: one row of three bars per network */
+    var W = 380, L = 108, R = 46, top = 6, gh = 54, bh = 11, n = D.length, H = top + n * gh + 4;
+    svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+    var sx = function (v) { return L + (W - L - R) * v / MAX; };
+    D.forEach(function (d, i) {
+      var y0 = top + i * gh, ours = d[0] === "NibbleFlow";
+      el("text", { x: L - 10, y: y0 + 18, "text-anchor": "end", "font-size": 13, "font-weight": 800, style: ours ? "fill:var(--rb-sem-text)" : "" }, svg, d[0]);
+      el("text", { x: L - 10, y: y0 + 33, "text-anchor": "end", "font-size": 10.5, class: "tf-muted" }, svg, d[1]);
+      d[2].forEach(function (v, k) {
+        var y = y0 + 4 + k * (bh + 3);
+        el("rect", { x: L, y: y, width: Math.max(3, sx(v) - L), height: bh, rx: 3, fill: COL[k], class: "tf-anim" }, svg);
+        el("text", { x: sx(v) + 5, y: y + bh - 1.5, "font-size": 11, "font-weight": k === 2 ? 800 : 600, style: "fill:" + TXT[k] }, svg, v.toFixed(2));
+      });
+    });
+  }
+  function draw() {
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    ((svg.clientWidth || svg.parentNode.clientWidth || 760) < 560 ? rows : columns)();
+  }
+  draw();
+  var narrow = window.innerWidth < 640, t;
+  window.addEventListener("resize", function () {
+    clearTimeout(t);
+    t = setTimeout(function () { var n = window.innerWidth < 640; if (n !== narrow) { narrow = n; draw(); } }, 150);
+  });
+})();
+</script>
 
 <div class="nf-facts">
 <div class="nf-fact">
