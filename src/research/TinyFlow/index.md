@@ -29,8 +29,8 @@ links:
   - text: Code (Coming Soon)
     url: "#coming-soon"
     icon: fab fa-github
-  - text: Video (Coming Soon)
-    url: "#coming-soon"
+  - text: Video
+    url: https://www.youtube.com/watch?v=WbBBy93YdgQ
     icon: fab fa-youtube
 
 teaser:
