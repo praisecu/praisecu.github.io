@@ -160,7 +160,7 @@ bibtex: |
 
 <figure class="tf-widget nf-trend" id="nf-trend">
 <div class="nf-trend-head"><span class="nf-trend-title">Sintel clean EPE, FP32 vs. 4-bit weights</span><span class="tf-legend nf-trend-legend"><span style="--sw:var(--nf-f32)">FP32</span><span style="--sw:var(--rb-lin-bottom)">4-bit, linear</span><span style="--sw:var(--sem)">4-bit, SEM (Ours)</span></span></div>
-<svg class="tf-svg" id="nf-trend-svg" viewBox="0 0 760 250" role="img" aria-label="Sintel clean EPE of RAFT-small, RAPIDFlow with 12 and 1 iterations, IRR-PWC and NibbleFlow in FP32, with 4-bit weights and a linear output layer, and with 4-bit weights and SEM"></svg>
+<svg class="tf-svg" id="nf-trend-svg" viewBox="0 0 760 168" role="img" aria-label="Sintel clean EPE of RAFT-small, RAPIDFlow with 12 and 1 iterations, IRR-PWC and NibbleFlow in FP32, with 4-bit weights and a linear output layer, and with 4-bit weights and SEM"></svg>
 <figcaption>With 4-bit weights, the linear output layer loses much of each network's accuracy, and <strong class="sem">SEM</strong> reduces the 4-bit error of every network.</figcaption>
 </figure>
 
@@ -196,44 +196,35 @@ bibtex: |
     if (parent) parent.appendChild(e);
     return e;
   }
-  function columns() {                       /* desktop: one group of three columns per network */
-    var W = 760, H = 250, L = 34, R = 6, top = 14, bot = 196, n = D.length, gw = (W - L - R) / n, bw = 30, gap = 7;
-    svg.setAttribute("viewBox", "0 0 " + W + " " + H);
-    var sy = function (v) { return bot - (bot - top) * v / MAX; };
-    for (var t = 0; t <= MAX; t += 5) {
-      el("line", { x1: L, x2: W - R, y1: sy(t), y2: sy(t), class: "tf-gridline" }, svg);
-      el("text", { x: L - 8, y: sy(t) + 4, "text-anchor": "end", "font-size": 11, class: "tf-muted" }, svg, t);
-    }
-    D.forEach(function (d, i) {
-      var ours = d[0] === "NibbleFlow", cx = L + gw * (i + 0.5), x0 = cx - (3 * bw + 2 * gap) / 2;
-      if (ours) el("rect", { x: L + gw * i + 6, y: top - 10, width: gw - 12, height: H - top + 6, rx: 12, fill: "var(--sem)", "fill-opacity": 0.07, stroke: "var(--sem)", "stroke-opacity": 0.45, "stroke-width": 1.5 }, svg);
-      d[2].forEach(function (v, k) {
-        var x = x0 + k * (bw + gap), b = el("rect", { x: x, y: sy(v), width: bw, height: bot - sy(v), rx: 4, fill: COL[k], class: "tf-anim" }, svg);
-        el("title", {}, b, d[0] + " (" + d[1] + "), " + ["FP32", "4-bit, linear", "4-bit, SEM"][k] + ": " + v.toFixed(2));
-        el("text", { x: x + bw / 2, y: sy(v) - 6, "text-anchor": "middle", "font-size": 12, "font-weight": k === 2 ? 800 : 600, style: "fill:" + TXT[k] }, svg, v.toFixed(2));
-      });
-      el("text", { x: cx, y: bot + 22, "text-anchor": "middle", "font-size": 14, "font-weight": 800, style: ours ? "fill:var(--rb-sem-text)" : "" }, svg, d[0]);
-      el("text", { x: cx, y: bot + 39, "text-anchor": "middle", "font-size": 11.5, class: "tf-muted" }, svg, d[1]);
-    });
-  }
-  function rows() {                          /* phones: one row of three bars per network */
-    var W = 380, L = 108, R = 46, top = 6, gh = 54, bh = 11, n = D.length, H = top + n * gh + 4;
+  function draw() {                         /* one row per network: FP32 dot, and an arrow from 4-bit linear to 4-bit SEM */
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    var narrow = (svg.clientWidth || svg.parentNode.clientWidth || 760) < 560;
+    var W = narrow ? 380 : 760, L = narrow ? 92 : 150, R = narrow ? 92 : 150, top = 4, rh = narrow ? 30 : 28, n = D.length;
+    var H = top + n * rh + 24;
     svg.setAttribute("viewBox", "0 0 " + W + " " + H);
     var sx = function (v) { return L + (W - L - R) * v / MAX; };
+    var defs = el("defs", {}, svg), mk = el("marker", { id: "nf-trend-arrow", viewBox: "0 0 10 10", refX: 8, refY: 5, markerWidth: 5, markerHeight: 5, orient: "auto-start-reverse" }, defs);
+    el("path", { d: "M0,0 L10,5 L0,10 z", style: "fill:var(--sem)" }, mk);
+    for (var t = 0; t <= MAX; t += 5) {
+      el("line", { x1: sx(t), x2: sx(t), y1: top, y2: H - 20, class: "tf-gridline" }, svg);
+      el("text", { x: sx(t), y: H - 6, "text-anchor": "middle", "font-size": 11, class: "tf-muted" }, svg, t);
+    }
     D.forEach(function (d, i) {
-      var y0 = top + i * gh, ours = d[0] === "NibbleFlow";
-      el("text", { x: L - 10, y: y0 + 18, "text-anchor": "end", "font-size": 13, "font-weight": 800, style: ours ? "fill:var(--rb-sem-text)" : "" }, svg, d[0]);
-      el("text", { x: L - 10, y: y0 + 33, "text-anchor": "end", "font-size": 10.5, class: "tf-muted" }, svg, d[1]);
-      d[2].forEach(function (v, k) {
-        var y = y0 + 4 + k * (bh + 3);
-        el("rect", { x: L, y: y, width: Math.max(3, sx(v) - L), height: bh, rx: 3, fill: COL[k], class: "tf-anim" }, svg);
-        el("text", { x: sx(v) + 5, y: y + bh - 1.5, "font-size": 11, "font-weight": k === 2 ? 800 : 600, style: "fill:" + TXT[k] }, svg, v.toFixed(2));
-      });
+      var y = top + i * rh + rh / 2, ours = d[0] === "NibbleFlow", f = d[2][0], a = d[2][1], m = d[2][2];
+      if (ours) el("rect", { x: 2, y: y - rh / 2 + 1, width: W - 4, height: rh - 2, rx: 8, fill: "var(--sem)", "fill-opacity": 0.09 }, svg);
+      var nm = el("text", { x: L - 12, y: y + 4.5, "text-anchor": "end", "font-size": narrow ? 12 : 13.5, "font-weight": 800, style: ours ? "fill:var(--rb-sem-text)" : "" }, svg, d[0]);
+      if (d[1].indexOf("iter") >= 0) el("tspan", { "font-weight": 400, class: "tf-muted" }, nm, narrow ? "-" + d[1].split(" ")[0] : " (" + d[1].split(",")[0] + ")");
+      el("line", { x1: sx(a), x2: sx(m) + 9, y1: y, y2: y, stroke: "var(--sem)", "stroke-width": 2.5, "marker-end": "url(#nf-trend-arrow)" }, svg);
+      var c0 = el("circle", { cx: sx(f), cy: y, r: 5.5, style: "fill:var(--nf-f32)" }, svg); el("title", {}, c0, d[0] + " FP32: " + f.toFixed(2));
+      var c1 = el("circle", { cx: sx(a), cy: y, r: 6, style: "fill:var(--rb-lin-bottom)" }, svg); el("title", {}, c1, d[0] + " 4-bit, linear: " + a.toFixed(2));
+      var c2 = el("circle", { cx: sx(m), cy: y, r: 6.5, style: "fill:var(--sem)", stroke: "var(--pp-surface)", "stroke-width": 1.5 }, svg); el("title", {}, c2, d[0] + " 4-bit, SEM: " + m.toFixed(2));
+      var tx = el("text", { x: W - R + 12, y: y + 4.5, "font-size": narrow ? 11 : 12.5 }, svg);
+      if (!narrow) el("tspan", { style: "fill:var(--nf-f32)", "font-weight": 600 }, tx, f.toFixed(2) + "   ");
+      el("tspan", { style: "fill:var(--rb-lin-text)", "font-weight": 600 }, tx, a.toFixed(2));
+      el("tspan", { class: "tf-muted" }, tx, " → ");
+      el("tspan", { style: "fill:var(--rb-sem-text)", "font-weight": 800 }, tx, m.toFixed(2));
     });
-  }
-  function draw() {
-    while (svg.firstChild) svg.removeChild(svg.firstChild);
-    ((svg.clientWidth || svg.parentNode.clientWidth || 760) < 560 ? rows : columns)();
+    el("text", { x: (L + W - R) / 2, y: H - 6, "text-anchor": "middle", "font-size": 11, class: "tf-muted", dx: (W - L - R) / 2 + 26 }, svg, narrow ? "" : "EPE");
   }
   draw();
   var narrow = window.innerWidth < 640, t;
