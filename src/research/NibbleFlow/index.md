@@ -30,7 +30,7 @@ links:
 teaser:
   image: static/images/teaser.png
   alt: "Flow of RAFT-small, RAPIDFlow and NibbleFlow on a Sintel clean pair in FP32, with 4-bit weights and a linear output layer, and with 4-bit weights and SEM, with FP32 marked as running on a PC and the 4-bit columns on the Hailo-8"
-  caption: "**Swap one layer, keep the flow.** With 4-bit weights, SEM recovers most of the FP32 accuracy of every network, and NibbleFlow with SEM runs on the Hailo‑8."
+  caption: "**Swap One Layer, Keep the Flow.** With 4-bit weights, SEM recovers most of the FP32 accuracy of every network, and NibbleFlow with SEM runs on the Hailo‑8."
 
 math: true
 
@@ -159,7 +159,7 @@ bibtex: |
 </style>
 
 <figure class="tf-widget nf-trend" id="nf-trend">
-<div class="nf-trend-head"><span class="nf-trend-title">Sintel clean EPE, FP32 vs. 4-bit weights</span><span class="tf-legend nf-trend-legend"><span style="--sw:var(--nf-f32)">FP32</span><span style="--sw:var(--rb-lin-bottom)">4-bit, linear</span><span style="--sw:var(--sem)">4-bit, SEM (Ours)</span></span></div>
+<div class="nf-trend-head"><span class="nf-trend-title">Sintel Clean EPE, FP32 vs. 4-Bit Weights</span><span class="tf-legend nf-trend-legend"><span style="--sw:var(--nf-f32)">FP32</span><span style="--sw:var(--rb-lin-bottom)">4-Bit, Linear</span><span style="--sw:var(--sem)">4-Bit, SEM (Ours)</span></span></div>
 <svg class="tf-svg" id="nf-trend-svg" viewBox="0 0 760 168" role="img" aria-label="Sintel clean EPE of RAFT-small, RAPIDFlow with 12 and 1 iterations, IRR-PWC and NibbleFlow in FP32, with 4-bit weights and a linear output layer, and with 4-bit weights and SEM"></svg>
 <figcaption>With 4-bit weights, the linear output layer loses much of each network's accuracy, and <strong class="sem">SEM</strong> reduces the 4-bit error of every network.</figcaption>
 </figure>
@@ -305,16 +305,16 @@ Accurate optical flow relies on iterative refinement, yet the edge accelerators 
 {# Optical flow underpins visual odometry, tracking and navigation, and its accuracy comes from **iterative refinement**. #}
 
 <div class="nf-mot">
-<div class="nf-mot-card"><span class="nf-mot-k">The method</span><span class="nf-mot-h">Iterative refinement</span><p>Gives the most accurate optical flow, for odometry, tracking and navigation.</p></div>
+<div class="nf-mot-card"><span class="nf-mot-k">The method</span><span class="nf-mot-h">Iterative Refinement</span><p>Gives the most accurate optical flow, for odometry, tracking and navigation.</p></div>
 <div class="nf-mot-arrow" aria-hidden="true">→</div>
-<div class="nf-mot-card"><span class="nf-mot-k">The hardware</span><span class="nf-mot-h">Edge AI accelerators</span><p>Small robots use chips such as the Hailo-8: a static integer graph, with all weights on chip, often at 4 bits.</p></div>
+<div class="nf-mot-card"><span class="nf-mot-k">The hardware</span><span class="nf-mot-h">Edge AI Accelerators</span><p>Small robots use chips such as the Hailo-8: a static integer graph, with all weights on chip, often at 4 bits.</p></div>
 {# Separate hardware and constraint cards, hidden for now.
-<div class="nf-mot-card"><span class="nf-mot-k">The hardware</span><span class="nf-mot-h">Edge AI accelerators</span><p>Small robots use chips such as the Hailo-8, which run only a static integer graph.</p></div>
+<div class="nf-mot-card"><span class="nf-mot-k">The hardware</span><span class="nf-mot-h">Edge AI Accelerators</span><p>Small robots use chips such as the Hailo-8, which run only a static integer graph.</p></div>
 <div class="nf-mot-arrow" aria-hidden="true">→</div>
-<div class="nf-mot-card"><span class="nf-mot-k">The constraint</span><span class="nf-mot-h">4-bit weights</span><p>All weights must fit in the small on-chip memory, often at 4 bits.</p></div>
+<div class="nf-mot-card"><span class="nf-mot-k">The constraint</span><span class="nf-mot-h">4-Bit Weights</span><p>All weights must fit in the small on-chip memory, often at 4 bits.</p></div>
 #}
 <div class="nf-mot-arrow" aria-hidden="true">→</div>
-<div class="nf-mot-card"><span class="nf-mot-k">The gap</span><span class="nf-mot-h">Accuracy lost at 4 bits</span><p>Iterative networks degrade sharply at 4 bits, and current edge networks offer no accurate alternative.</p></div>
+<div class="nf-mot-card"><span class="nf-mot-k">The gap</span><span class="nf-mot-h">Accuracy Lost at 4 Bits</span><p>Iterative networks degrade sharply at 4 bits, and current edge networks offer no accurate alternative.</p></div>
 </div>
 
 <div class="nf-mot-goal">Our goal: <span style="color:var(--pp-gold-text)">accurate iterative optical flow with 4-bit weights</span>.</div>
@@ -363,7 +363,7 @@ We build a network around SEM that an edge accelerator can run as **a single sta
 #}
 
 {# Previous heading: The problem lives in one layer #}
-## <span class="sem">SEM</span>: a floating point step
+## <span class="sem">SEM</span>: A Floating Point Step
 
 <style>
 .nf-duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:1.3rem 0}
@@ -380,8 +380,8 @@ We build a network around SEM that an edge accelerator can run as **a single sta
 An iterative flow network improves its estimate in **steps**. At every iteration, the last layer of its update block outputs a correction $$\Delta$$, in pixels, that is added to the current flow. These steps differ a lot in size: at the first step of our coarsest level alone, they range from about 0.016 to 2 pixels, a factor of 128.
 
 <div class="nf-duo">
-<div class="nf-duo-card"><span class="nf-duo-k">Linear output layer</span><span class="nf-duo-h">Fixed point step</span><span class="nf-duo-eq">$$\Delta = \underbrace{g}_{\text{layer output}}$$</span><p>The layer outputs the step directly, like a <strong>fixed point</strong> number: it is equally precise in pixels for every step size. With 4-bit weights, rounding adds the same error in pixels to every step. <strong>Small steps are swamped, and the error builds up over the iterations.</strong></p></div>
-<div class="nf-duo-card is-ours"><span class="nf-duo-k">SEM (Ours)</span><span class="nf-duo-h">Floating point step</span><span class="nf-duo-eq">$$\Delta = \underbrace{\tanh(a)}_{\text{sign}}\cdot\underbrace{E\vphantom{(a)}}_{\text{exponent}}\cdot\underbrace{2\sigma(b)}_{\text{mantissa}}$$</span><p>The layer outputs the step like a <strong>floating point</strong> number, in three parts: a sign, between −1 and 1, that gives the direction of the step and can shrink it to zero; an exponent that selects its order of magnitude, as a weighted mix of the powers of two from 2<sup>−6</sup> to 2<sup>1</sup> pixels; and a mantissa, between 0 and 2, that refines it continuously. <strong>A rounding error then changes each step only in proportion to its size, so small steps stay accurate.</strong></p></div>
+<div class="nf-duo-card"><span class="nf-duo-k">Linear output layer</span><span class="nf-duo-h">Fixed Point Step</span><span class="nf-duo-eq">$$\Delta = \underbrace{g}_{\text{layer output}}$$</span><p>The layer outputs the step directly, like a <strong>fixed point</strong> number: it is equally precise in pixels for every step size. With 4-bit weights, rounding adds the same error in pixels to every step. <strong>Small steps are swamped, and the error builds up over the iterations.</strong></p></div>
+<div class="nf-duo-card is-ours"><span class="nf-duo-k">SEM (Ours)</span><span class="nf-duo-h">Floating Point Step</span><span class="nf-duo-eq">$$\Delta = \underbrace{\tanh(a)}_{\text{sign}}\cdot\underbrace{E\vphantom{(a)}}_{\text{exponent}}\cdot\underbrace{2\sigma(b)}_{\text{mantissa}}$$</span><p>The layer outputs the step like a <strong>floating point</strong> number, in three parts: a sign, between −1 and 1, that gives the direction of the step and can shrink it to zero; an exponent that selects its order of magnitude, as a weighted mix of the powers of two from 2<sup>−6</sup> to 2<sup>1</sup> pixels; and a mantissa, between 0 and 2, that refines it continuously. <strong>A rounding error then changes each step only in proportion to its size, so small steps stay accurate.</strong></p></div>
 </div>
 
 {# Paragraph version, hidden for now.
@@ -417,7 +417,7 @@ Because the step is a product, the outputs set its **logarithm**, so an error in
 #}
 
 <figure class="tf-widget nf-step" id="nf-step-widget">
-<div class="nf-step-head"><label for="nf-step-range">Drag the step the update needs</label><output id="nf-step-out">0.021 px</output></div>
+<div class="nf-step-head"><label for="nf-step-range">Drag the Step the Update Needs</label><output id="nf-step-out">0.021 px</output></div>
 <svg class="tf-svg" id="nf-step-svg" viewBox="0 0 640 206" role="img" aria-label="Two rulers with 16 values each on a log scale of step size: a fixed point ruler with evenly spaced values from 0.25 to 1.75 pixels, and a floating point ruler with the powers of two from 2 to the minus 6 to 2 pixels, with a draggable needed step rounded to the nearest value of each"></svg>
 <input class="nf-step-range" type="range" id="nf-step-range" min="-7" max="1.5" step="0.02" value="-5.6" aria-label="Needed step, log2 of pixels">
 <div class="tf-readout nf-step-read" id="nf-step-read"></div>
@@ -429,6 +429,7 @@ Because the step is a product, the outputs set its **logarithm**, so an error in
 .nf-step-head label { font-size: 0.74rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--pp-muted); }
 .nf-step-head output { white-space: nowrap; font: 800 1.4rem/1 var(--pp-font-heading); font-variant-numeric: tabular-nums; color: var(--pp-ink); }
 #nf-step-svg { touch-action: none; cursor: ew-resize; user-select: none; -webkit-user-select: none; }
+#nf-step-svg text { paint-order: stroke; stroke: var(--pp-surface); stroke-width: 5px; stroke-linejoin: round; }
 .nf-step-range { display: block; width: 100%; margin: 0.1rem 0 0; accent-color: var(--sem); }
 .nf-step-read { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .nf-step-read div { border-width: 2px; }
@@ -480,13 +481,13 @@ Because the step is a product, the outputs set its **logarithm**, so an error in
     /* steps refinement needs */
     el("rect", { x: sx(NEED[0]), y: 16, width: sx(NEED[1]) - sx(NEED[0]), height: AX - 16, rx: 8, fill: "var(--pp-gold-tint)" }, svg);
     el("text", { x: (sx(NEED[0]) + sx(NEED[1])) / 2, y: AX - 8, "text-anchor": "middle", "font-size": fs - 1.5, class: "tf-muted" }, svg,
-       narrow ? "steps refinement needs" : "steps refinement needs, 2\u207B\u2076 to 2\u00B9 px");
+       narrow ? "Steps Refinement Needs" : "Steps Refinement Needs, 2\u207B\u2076 to 2\u00B9 px");
     /* the two rulers */
-    [[Y1, "Fixed point", "linear output layer", FIX, "var(--rb-lin-bottom)", "var(--rb-lin-text)"],
-     [Y2, "Floating point", "SEM (Ours)", FLT, "var(--sem)", "var(--rb-sem-text)"]].forEach(function (r) {
+    [[Y1, "Fixed Point", "Linear Output Layer", FIX, "var(--rb-lin-bottom)", "var(--rb-lin-text)"],
+     [Y2, "Floating Point", "SEM (Ours)", FLT, "var(--sem)", "var(--rb-sem-text)"]].forEach(function (r) {
       var y = r[0];
       var ttl = el("text", { x: zx - 6, y: y - 21, "font-size": fs + 1, "font-weight": 800, style: "fill:" + r[5] }, svg, r[1]);
-      el("tspan", { "font-size": fs - 1, "font-weight": 400, class: "tf-muted" }, ttl, narrow ? (y === Y1 ? "  linear" : "  SEM") : "   " + r[2] + ", 16 values");
+      el("tspan", { "font-size": fs - 1, "font-weight": 400, class: "tf-muted" }, ttl, narrow ? (y === Y1 ? "  Linear" : "  SEM") : "   " + r[2] + ", 16 Values");
       el("line", { x1: zx, x2: W - R, y1: y, y2: y, stroke: "var(--pp-border)", "stroke-width": 3, "stroke-linecap": "round" }, svg);
       r[3].forEach(function (v) {
         var x = v === 0 ? zx : sx(lg(v));
@@ -497,16 +498,17 @@ Because the step is a product, the outputs set its **logarithm**, so an error in
     /* fixed point: everything below 0.125 px rounds to zero */
     var x125 = sx(lg(0.125));
     el("rect", { x: zx, y: Y1 - 13, width: x125 - zx, height: 26, rx: 6, fill: "var(--rb-lin-bottom)", "fill-opacity": 0.12 }, svg);
-    el("text", { x: (zx + x125) / 2, y: Y1 + 26, "text-anchor": "middle", "font-size": fs - 1, "font-weight": 700, style: "fill:var(--rb-lin-text)" }, svg, "rounds to 0");
+    el("text", { x: (zx + x125) / 2, y: Y1 + 26, "text-anchor": "middle", "font-size": fs - 1, "font-weight": 700, style: "fill:var(--rb-lin-text)" }, svg, "Rounds to 0");
     /* step axis */
     for (var t = -6; t <= 1; t++) {
       var lbl = t >= 0 ? String(Math.pow(2, t)) : (narrow && t % 2 ? "" : "2" + "\u207B" + "\u2070\u00B9\u00B2\u00B3\u2074\u2075\u2076".charAt(-t));
       el("line", { x1: sx(t), x2: sx(t), y1: AX - 4, y2: AX + 2, stroke: "var(--pp-border)", "stroke-width": 1.5 }, svg);
       el("text", { x: sx(t), y: AX + 17, "text-anchor": "middle", "font-size": fs, class: "tf-muted" }, svg, lbl);
     }
-    el("text", { x: (L + W - R) / 2, y: AX + 35, "text-anchor": "middle", "font-size": fs, "font-weight": 700 }, svg, "step the update needs (px, log scale)");
+    el("text", { x: (L + W - R) / 2, y: AX + 35, "text-anchor": "middle", "font-size": fs, "font-weight": 700 }, svg, "Step the Update Needs (px, Log Scale)");
     /* the needed step, and where each ruler rounds it */
-    els.line = el("line", { y1: 22, y2: AX, stroke: "var(--pp-ink)", "stroke-width": 1.5, "stroke-dasharray": "5 4" }, svg);
+    els.line = el("line", { y1: 22, y2: AX, stroke: "var(--pp-ink)", "stroke-width": 1.5, "stroke-dasharray": "5 4", "stroke-opacity": 0.7 }, svg);
+    svg.insertBefore(els.line, svg.childNodes[1] || null);   /* under the labels and the rulers */
     els.arrL = el("line", { y1: Y1, y2: Y1, style: "stroke:var(--rb-lin-text)", "stroke-width": 3 }, svg);
     els.arrS = el("line", { y1: Y2, y2: Y2, style: "stroke:var(--rb-sem-text)", "stroke-width": 3 }, svg);
     els.dotL = el("circle", { cy: Y1, r: 8, fill: "var(--pp-surface)", style: "stroke:var(--rb-lin-bottom)", "stroke-width": 4 }, svg);
@@ -535,7 +537,7 @@ Because the step is a product, the outputs set its **logarithm**, so an error in
     els.arrS.setAttribute("x1", xm); els.arrS.setAttribute("x2", xS);
     out.textContent = fmt(s) + " px";
     range.value = k.toFixed(2);
-    read.innerHTML = card("Fixed point", s, vF) + card("Floating point", s, vS);
+    read.innerHTML = card("Fixed Point", s, vF) + card("Floating Point", s, vS);
   }
 
   function fromPointer(ev) {
@@ -610,7 +612,7 @@ SEM drops into **any network that refines its flow by increments**: swap its lin
 
 <div id="compare"></div>
 
-## See the difference
+## Qualitative Results
 
 Pick a scene and a network from Fig. 3 of the paper and drag the slider. The right side is the network in INT4 with SEM; the left side is the same network in INT4 with its linear output layer, in FP32, or the ground truth.
 
@@ -620,7 +622,7 @@ Pick a scene and a network from Fig. 3 of the paper and drag the slider. The rig
 </div>
 <div class="tf-controls">
 <div class="tf-group" id="nf-ex-nets"><span class="tf-group-label">Network</span></div>
-<div class="tf-group" id="nf-ex-left"><span class="tf-group-label">Left side</span></div>
+<div class="tf-group" id="nf-ex-left"><span class="tf-group-label">Left Side</span></div>
 </div>
 <div class="tf-ex-pair"><figure class="media-figure compare-figure"><div class="compare" id="nf-ex-compare"><img class="compare-after" id="nf-ex-after" src="/research/NibbleFlow/static/images/explorer/clean2_nibble_sem.jpg" alt="NibbleFlow, INT4 with SEM"><img class="compare-before" id="nf-ex-before" src="/research/NibbleFlow/static/images/explorer/clean2_nibble_lin.jpg" alt="NibbleFlow, INT4 with the linear output layer"><div class="compare-handle" aria-hidden="true"></div><span class="compare-label compare-label-before" id="nf-ex-lbl-before">Linear · 35.02 EPE</span><span class="compare-label compare-label-after" id="nf-ex-lbl-after">SEM · 3.78 EPE</span><input class="compare-range" type="range" min="0" max="100" value="50" aria-label="Comparison slider"></div></figure><figure class="tf-ex-in"><img id="nf-ex-input" src="/research/NibbleFlow/static/images/explorer/clean2_input.jpg" alt="Input frame"><figcaption id="nf-ex-input-cap">Input, Sintel Clean</figcaption></figure></div>
 <div class="tf-ex-rest" id="nf-ex-rest"></div>
@@ -653,7 +655,7 @@ Pick a scene and a network from Fig. 3 of the paper and drag the slider. The rig
     { key: "chairs", label: "FlyingChairs", e: { nibble: [1.64, 13.06, 2.11], rapid: [0.52, 4.80, 1.14], raft: [0.76, 7.67, 3.39], irr: [0.81, 2.94, 1.65] } }
   ];
   var NETS = [["nibble", "NibbleFlow (Ours)"], ["rapid", "RAPIDFlow"], ["raft", "RAFT-small"], ["irr", "IRR-PWC"]];
-  var LEFT = [["lin", "Linear INT4"], ["f32", "FP32"], ["gt", "Ground truth"]];
+  var LEFT = [["lin", "Linear INT4"], ["f32", "FP32"], ["gt", "Ground Truth"]];
   var NAME = {}; NETS.forEach(function (n) { NAME[n[0]] = n[1]; });
   var st = { s: 1, n: "nibble", left: "lin" };
 
@@ -674,7 +676,7 @@ Pick a scene and a network from Fig. 3 of the paper and drag the slider. The rig
   function file(s, k) { return DIR + s.key + "_" + (k === "gt" || k === "input" ? k : st.n + "_" + k) + ".jpg"; }
   function epe(s, k) { return { f32: s.e[st.n][0], lin: s.e[st.n][1], sem: s.e[st.n][2] }[k]; }
   function lbl(s, k) {
-    var name = { sem: "SEM", lin: "Linear", f32: "FP32", gt: "Ground truth" }[k], e = epe(s, k);
+    var name = { sem: "SEM", lin: "Linear", f32: "FP32", gt: "Ground Truth" }[k], e = epe(s, k);
     return name + (e === undefined ? "" : " · " + e.toFixed(2) + " EPE");
   }
   var cache = {};
@@ -697,7 +699,7 @@ Pick a scene and a network from Fig. 3 of the paper and drag the slider. The rig
     var e = s.e[st.n];
     document.getElementById("nf-ex-epe").innerHTML =
       "<div><b>" + e[0].toFixed(2) + "</b><span>FP32 EPE</span></div>" +
-      "<div class=\"is-lin\"><b>" + e[1].toFixed(2) + "</b><span>INT4 EPE, linear output layer</span></div>" +
+      "<div class=\"is-lin\"><b>" + e[1].toFixed(2) + "</b><span>INT4 EPE, Linear Output Layer</span></div>" +
       "<div class=\"is-ours\"><b>" + e[2].toFixed(2) + "</b><span>INT4 EPE, SEM</span></div>";
     document.getElementById("nf-ex-note").innerHTML = "On this pair, SEM lowers the INT4 error of " + NAME[st.n].replace(" (Ours)", "") + " " +
       (e[1] / e[2]).toFixed(1) + "\u00D7, from " + e[1].toFixed(2) + " to " + e[2].toFixed(2) + " EPE.";
@@ -710,9 +712,9 @@ Pick a scene and a network from Fig. 3 of the paper and drag the slider. The rig
 
 <div id="results"></div>
 
-## Results
+## Quantitative Results
 
-### SEM in existing networks
+### SEM in Existing Networks
 
 We replace only the output layer of three iterative networks with SEM and train both versions identically on FlyingChairs.
 
@@ -747,10 +749,10 @@ RAFT-small iterates a GRU at a single scale, RAPIDFlow refines from coarse to fi
 
 <figure class="tf-widget" id="nf-sem-widget">
 <div class="tf-controls">
-<div class="tf-group"><span class="tf-group-label">Precision</span><button class="tf-chip" type="button" data-sprec="F32" aria-pressed="false">FP32</button><button class="tf-chip" type="button" data-sprec="INT4" aria-pressed="true">INT4: linear vs SEM</button></div>
+<div class="tf-group"><span class="tf-group-label">Precision</span><button class="tf-chip" type="button" data-sprec="F32" aria-pressed="false">FP32</button><button class="tf-chip" type="button" data-sprec="INT4" aria-pressed="true">INT4: Linear vs SEM</button></div>
 <div class="tf-group"><span class="tf-group-label">Metric</span><button class="tf-chip" type="button" data-smetric="0" aria-pressed="true">Sintel Clean</button><button class="tf-chip" type="button" data-smetric="1" aria-pressed="false">Sintel Final</button><button class="tf-chip" type="button" data-smetric="2" aria-pressed="false">FlyingChairs</button></div>
 </div>
-<div class="tf-legend" id="nf-sem-legend"><span style="--sw:var(--rb-lin-bottom)">INT4, linear</span><span style="--sw:var(--sem)">INT4, SEM</span><span style="--sw:var(--tf-ref)">FP32 (tick)</span></div>
+<div class="tf-legend" id="nf-sem-legend"><span style="--sw:var(--rb-lin-bottom)">INT4, Linear</span><span style="--sw:var(--sem)">INT4, SEM</span><span style="--sw:var(--tf-ref)">FP32 (Tick)</span></div>
 <svg class="tf-svg" id="nf-sem-svg" viewBox="0 0 640 220" role="img" aria-label="EPE of four iterative networks with the linear output layer and with SEM"></svg>
 <figcaption id="nf-sem-cap"></figcaption>
 </figure>
@@ -862,7 +864,7 @@ RAFT-small iterates a GRU at a single scale, RAPIDFlow refines from coarse to fi
 })();
 </script>
 
-### Comparison with edge optical flow networks
+### Comparison with Edge Optical Flow Networks
 
 {# Table, hidden for now: the chart below shows the same numbers.
 | Network | Params | GMACs | Sintel clean | Sintel final | Chairs | Hailo-8 FPS |
@@ -1008,7 +1010,7 @@ With 86% of its weights in 4 bits, NibbleFlow loses less than one pixel of EPE a
 #}
 
 {#
-### A controlled test of the update alone
+### A Controlled Test of the Update Alone
 
 | Update | Clean | Final | Clean, last 50 | Final, last 50 | Range (oct.) | Max step |
 |---|:---:|:---:|:---:|:---:|:---:|:---:|
@@ -1018,7 +1020,7 @@ With 86% of its weights in 4 bits, NibbleFlow loses less than one pixel of EPE a
 <p class="table-note">Sintel EPE of the same network, trained on FlyingChairs only with the same seed, changing only the output of the update block; last 50: mean ± std over the last 50 epochs. The range and the largest step are measured at the first update of the 1/32 level.</p>
 #}
 
-## Downstream: visual odometry
+## Downstream: Visual Odometry
 
 INT4 flow into the same pose estimator, no depth. NibbleFlow has the lowest ATE on **7 of 11** sequences.
 
@@ -1047,7 +1049,7 @@ Dense flow on a small robot is rarely the end product, so we test whether the ra
 <p class="table-note">Absolute trajectory error after SE(3) alignment, unweighted mean over the sequences. NibbleFlow has the lowest ATE on seven of the eleven sequences, EdgeFlowNet on four and NanoFlowNet on none.</p>
 #}
 
-## Beyond optical flow
+## Beyond Optical Flow
 
 We believe that the same principle applies to **any iterative regressor that must run in fixed point arithmetic**, such as depth or disparity refinement. We will release our code and trained checkpoints upon acceptance.
 
