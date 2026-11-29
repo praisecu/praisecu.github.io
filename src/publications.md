@@ -44,6 +44,9 @@ publications:
       - label: PDF
         type: pdf
         url: "/research/NibbleFlow/static/NibbleFlow.pdf"
+      - label: Video
+        type: video
+        url: "https://www.youtube.com/watch?v=bh8htAmPzB4"
     bibtex: |
       @misc{song2026nibbleflow,
         title  = {NibbleFlow: Sign-Exponent-Mantissa Refinement for 4-Bit Optical Flow},
@@ -67,6 +70,9 @@ publications:
       - label: PDF
         type: pdf
         url: "https://arxiv.org/abs/2610.33338"
+      - label: Video
+        type: video
+        url: "https://www.youtube.com/watch?v=WbBBy93YdgQ"
 
   - title: "Fold-to-Fit: Propeller Interaction and Control of a Coaxial-Bicopter Quadrotor"
     date: "IROS Workshop · Oct 2026"
