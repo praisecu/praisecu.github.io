@@ -15,6 +15,7 @@
   --uf-event-soft: rgba(44, 95, 184, 0.10);
   --uf-frame: #8a6d1c;
   --uf-frame-soft: rgba(207, 184, 124, 0.24);
+  --uf-pos: #d1352b;                /* positive events */
   --uf-base: #8b8b84;               /* other methods */
   --uf-base-soft: rgba(110, 110, 104, 0.14);
   --uf-warn: #b2452b;
@@ -27,6 +28,7 @@
   --uf-event-soft: rgba(141, 180, 255, 0.13);
   --uf-frame: #d6bd72;
   --uf-frame-soft: rgba(214, 189, 114, 0.16);
+  --uf-pos: #ff7a70;
   --uf-base: #9a9a92;
   --uf-base-soft: rgba(170, 169, 162, 0.16);
   --uf-warn: #f0906f;
@@ -446,6 +448,7 @@
 .uf-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
 @media (max-width: 640px) {
   .uf-scroll svg { min-width: 33rem; }
+  .uf-scroll .uf-arch svg { min-width: 0; }   /* the timeline and event line keep their tile's width */
 }
 .uf-chart .uf-grid { stroke: var(--pp-border); stroke-width: 1; }
 .uf-chart .uf-axis { stroke: var(--pp-muted); stroke-width: 1; }
@@ -950,6 +953,29 @@
   color: var(--pp-ink);
 }
 .uf-arch-tile span i { margin-right: 0.15rem; color: var(--pp-muted); }
+/* Under the input tiles, as in the paper banner: the frame timeline (t0, +50 ms, t1) and the
+   event stream (negative blue, positive red). */
+.uf-arch-tile .uf-arch-time,
+.uf-arch-tile .uf-arch-evline { display: block; margin: 0.1rem 0 0.1rem; }
+.uf-arch-time svg,
+.uf-arch-evline svg { display: block; width: 100%; overflow: visible; }
+.uf-arch-time svg { height: 8px; }
+.uf-arch-evline svg { height: 15px; }
+.uf-arch-time path { fill: none; vector-effect: non-scaling-stroke; stroke: var(--uf-frame); }
+.uf-arch-time .is-line { stroke-width: 1.5; }
+.uf-arch-time .is-tick { stroke-width: 7; stroke-linecap: square; }
+.uf-arch-time b {
+  display: inline-block;
+  width: 33.33%;
+  margin-top: 0.1rem;
+  font: 600 0.72rem/1 var(--pp-font-body, inherit);
+  color: var(--pp-muted);
+}
+.uf-arch-time b:nth-of-type(1) { text-align: left; }
+.uf-arch-time b:nth-of-type(3) { text-align: right; }
+.uf-arch-time sub { font-size: 0.75em; }
+.uf-arch-evline .is-neg { fill: var(--uf-event); }
+.uf-arch-evline .is-pos { fill: var(--uf-pos); }
 .uf-arch-tile.is-small span { font-size: 0.86rem; }
 .uf-arch-tile em {
   margin-top: -0.15rem;
@@ -1074,3 +1100,170 @@
 /* Every section and subsection title centered, as the section titles of the template. */
 .content.page-content h3 { text-align: center; }
 #BibTeX h2 { text-align: center; }
+
+/* ---- Detailed architecture (the paper's figure), opened from the diagram ---- */
+.uf-arch[data-detail] { cursor: zoom-in; }
+/* On a phone, as on the NibbleFlow page: the paper's figure at the screen width instead of the
+   wide diagram, and a tap opens the zoom viewer. */
+.content .uf-arch-paper { display: none; }
+@media (max-width: 640px) {
+  .uf-arch-scroll { display: none; }
+  .content .uf-arch-paper {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    height: auto;
+    padding: 6px;
+    border: 1px solid var(--pp-border);
+    border-radius: var(--pp-radius-lg);
+    background: #ffffff;
+    box-shadow: 0 12px 34px var(--pp-shadow);
+    cursor: zoom-in;
+  }
+}
+.uf-arch[data-detail]:focus-visible { outline: 2px solid var(--uf-frame); outline-offset: 4px; border-radius: 12px; }
+.uf-arch-open {
+  display: inline;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: 700;
+  color: var(--pp-gold-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.uf-arch-open:hover { color: var(--pp-ink); }
+.uf-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(12, 12, 10, 0.9);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  font-family: var(--pp-font-heading);
+}
+.uf-lb-stage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  touch-action: none;
+  cursor: zoom-out;
+}
+.uf-lb-stage img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  max-width: none;
+  height: auto;
+  padding: 1%;
+  box-sizing: border-box;
+  border-radius: 14px;
+  background: #ffffff;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55);
+  cursor: grab;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.uf-lightbox.is-dragging .uf-lb-stage,
+.uf-lightbox.is-dragging .uf-lb-stage img { cursor: grabbing; }
+.uf-lb-stage img.is-anim { transition: transform 0.22s ease, width 0.22s ease; }
+.uf-lb-close {
+  position: absolute;
+  top: 16px;
+  right: 18px;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.94);
+  color: #1d1e00;
+  font-size: 26px;
+  line-height: 44px;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+.uf-lb-bar {
+  position: absolute;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.4rem 0.5rem 0.4rem 0.45rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.94);
+  color: #1d1e00;
+  font-size: 0.85rem;
+  font-weight: 700;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+.uf-lb-btn,
+.uf-lb-fit {
+  height: 32px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(29, 30, 0, 0.08);
+  color: #1d1e00;
+  font: inherit;
+  cursor: pointer;
+}
+.uf-lb-btn { width: 32px; font-size: 1.2rem; line-height: 1; }
+.uf-lb-fit { padding: 0 0.9rem; }
+.uf-lb-btn:hover,
+.uf-lb-fit:hover { background: rgba(29, 30, 0, 0.16); }
+.uf-lb-bar input { width: min(34vw, 220px); accent-color: #8a6d1c; cursor: pointer; }
+.uf-lb-bar output { min-width: 2.9rem; text-align: right; font-variant-numeric: tabular-nums; }
+.uf-lb-mm {
+  position: absolute;
+  right: 18px;
+  bottom: 18px;
+  width: min(220px, 30vw);
+  padding: 4px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+  cursor: crosshair;
+  touch-action: none;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+.uf-lightbox.is-zoomed .uf-lb-mm { opacity: 1; pointer-events: auto; }
+.uf-lb-mm img { display: block; width: 100%; height: auto; border-radius: 6px; user-select: none; }
+.uf-lb-mm-wrap { position: relative; }
+.uf-lb-mm-view {
+  position: absolute;
+  border: 2px solid #8a6d1c;
+  border-radius: 4px;
+  background: rgba(138, 109, 28, 0.14);
+  box-sizing: border-box;
+  pointer-events: none;
+}
+.uf-lb-hint {
+  position: absolute;
+  top: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.6);
+  color: #f3f1e8;
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: none;
+  transition: opacity 0.6s ease;
+}
+.uf-lb-hint.is-gone { opacity: 0; }
+@media (max-width: 640px) {
+  .uf-lb-bar input { display: none; }
+  .uf-lb-mm { width: 38vw; bottom: 76px; }
+  .uf-lb-hint { white-space: normal; text-align: center; width: 86vw; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .uf-lb-stage img.is-anim { transition: none; }
+}
