@@ -71,7 +71,7 @@ bibtex: |
 </div>
 <div class="uf-fact">
 <span class="uf-fact-kicker">Visual Odometry</span>
-<span class="uf-fact-num">20.5<small>% drift</small></span>
+<span class="uf-fact-num">Less<small>drift</small></span>
 <span class="uf-fact-viz" aria-hidden="true">
 <span class="uf-fbar" style="--w: 100%"><span>Spike-FlowNet</span><span>31.2%</span><i></i></span>
 <span class="uf-fbar" style="--w: 89.4%"><span>E-RAFT</span><span>27.9%</span><i></i></span>
@@ -141,9 +141,9 @@ A frozen frame-based flow model, the <span class="uf-frame"><strong>guide</stron
 ## Method
 
 <figure class="media-figure">
-<div class="uf-scroll">
-<div class="uf-arch" role="img" aria-label="Architecture. Frame branch: two RGB frames go into a frozen, off-the-shelf RGB optical flow model (FlowSeek-T), which gives a guide flow, a gate of trusted pixels and a round-trip residual. Event branch: events go into encoders with a frozen event depth model (Depth AnyEvent), then into trained recurrent refinement, which outputs the optical flow. The guide outputs enter the refinement as inputs and as its starting flow.">
-<div class="uf-arch-tile" style="grid-area: 1 / 1"><img src="UltimateFlow/static/images/arch/frames.webp" alt="" loading="lazy"><span><i class="fas fa-camera" aria-hidden="true"></i> RGB Frames</span></div>
+<div class="uf-scroll uf-arch-scroll">
+<div class="uf-arch" data-detail="UltimateFlow/static/images/arch/architecture.svg" tabindex="0" title="Open the detailed architecture" role="img" aria-label="Architecture. Frame branch: two RGB frames go into a frozen, off-the-shelf RGB optical flow model (FlowSeek-T), which gives a guide flow, a gate of trusted pixels and a round-trip residual. Event branch: events go into encoders with a frozen event depth model (Depth AnyEvent), then into trained recurrent refinement, which outputs the optical flow. The guide outputs enter the refinement as inputs and as its starting flow.">
+<div class="uf-arch-tile" style="grid-area: 1 / 1"><img src="UltimateFlow/static/images/arch/frames.webp" alt="" loading="lazy"><span class="uf-arch-time" aria-hidden="true"><svg viewBox="0 0 200 8" preserveAspectRatio="none"><path class="is-line" d="M4 4H196"/><path class="is-tick" d="M4 4h0M100 4h0M196 4h0"/></svg><b>t<sub>0</sub></b><b>+50 ms</b><b>t<sub>1</sub></b></span><span>RGB Frames</span></div>
 <div class="uf-arch-arrow" style="grid-area: 1 / 2"></div>
 <div class="uf-arch-box is-frame" style="grid-area: 1 / 3"><span class="uf-arch-kicker"><i class="fas fa-snowflake" aria-hidden="true"></i> Frozen Depth and Flow Prior</span><b>Frame Guide</b><small>An RGB optical flow model (FlowSeek-T), checked forward and backward</small></div>
 <div class="uf-arch-arrow" style="grid-area: 1 / 4"></div>
@@ -153,15 +153,17 @@ A frozen frame-based flow model, the <span class="uf-frame"><strong>guide</stron
 <div class="uf-arch-tile is-small"><img src="UltimateFlow/static/images/arch/residual.webp" alt="" loading="lazy"><span>Residual</span><em>round-trip error</em></div>
 </div>
 <div class="uf-arch-down" style="grid-area: 2 / 5"><span>Inputs and starting flow</span></div>
-<div class="uf-arch-tile" style="grid-area: 3 / 1"><img src="UltimateFlow/static/images/arch/events.webp" alt="" loading="lazy"><span><i class="fas fa-bolt" aria-hidden="true"></i> Events</span></div>
+<div class="uf-arch-tile" style="grid-area: 3 / 1"><img src="UltimateFlow/static/images/arch/events.webp" alt="" loading="lazy"><span class="uf-arch-evline" aria-hidden="true"><svg viewBox="0 0 200 14" preserveAspectRatio="none"><path class="is-neg" d="M2.3 0v6h1.0v-6zM4.6 0v6h0.6v-6zM6.5 0v6h1.0v-6zM8.0 0v6h0.45v-6zM8.9 0v6h0.45v-6zM11.4 0v6h0.45v-6zM12.7 0v6h1.0v-6zM15.0 0v6h0.6v-6zM16.9 0v6h0.45v-6zM17.9 0v6h0.6v-6zM19.4 0v6h0.8v-6zM20.7 0v6h1.3v-6zM22.7 0v6h1.0v-6zM24.0 0v6h1.0v-6zM27.6 0v6h0.8v-6zM28.9 0v6h1.3v-6zM30.5 0v6h1.3v-6zM32.7 0v6h0.45v-6zM36.5 0v6h0.45v-6zM37.3 0v6h1.0v-6zM40.3 0v6h1.0v-6zM42.6 0v6h0.6v-6zM43.9 0v6h0.8v-6zM46.2 0v6h0.6v-6zM47.2 0v6h0.45v-6zM48.5 0v6h0.6v-6zM49.6 0v6h1.0v-6zM52.6 0v6h0.6v-6zM54.1 0v6h0.45v-6zM55.1 0v6h0.45v-6zM58.0 0v6h0.6v-6zM59.9 0v6h1.3v-6zM61.7 0v6h0.6v-6zM62.6 0v6h1.3v-6zM64.6 0v6h1.0v-6zM66.0 0v6h0.6v-6zM67.1 0v6h0.45v-6zM68.2 0v6h1.3v-6zM70.8 0v6h1.0v-6zM72.3 0v6h1.0v-6zM75.9 0v6h0.6v-6zM77.0 0v6h1.3v-6zM79.2 0v6h1.0v-6zM81.1 0v6h0.45v-6zM83.7 0v6h1.0v-6zM86.0 0v6h1.0v-6zM87.5 0v6h0.45v-6zM88.9 0v6h1.3v-6zM91.5 0v6h1.3v-6zM93.3 0v6h0.6v-6zM94.2 0v6h0.8v-6zM95.5 0v6h0.45v-6zM96.7 0v6h0.8v-6zM98.0 0v6h0.45v-6zM99.3 0v6h0.8v-6zM102.1 0v6h1.3v-6zM103.9 0v6h1.3v-6zM109.7 0v6h1.3v-6zM111.9 0v6h0.45v-6zM114.0 0v6h1.0v-6zM119.5 0v6h0.6v-6zM120.8 0v6h0.8v-6zM125.6 0v6h0.45v-6zM126.9 0v6h1.0v-6zM129.2 0v6h0.45v-6zM133.0 0v6h0.8v-6zM135.8 0v6h1.3v-6zM138.0 0v6h1.3v-6zM140.6 0v6h0.45v-6zM141.4 0v6h1.0v-6zM144.4 0v6h0.45v-6zM146.2 0v6h1.0v-6zM147.5 0v6h0.8v-6zM150.3 0v6h1.3v-6zM152.1 0v6h0.8v-6zM155.5 0v6h1.0v-6zM157.0 0v6h1.0v-6zM158.5 0v6h0.6v-6zM160.4 0v6h0.8v-6zM161.7 0v6h1.0v-6zM164.2 0v6h0.6v-6zM167.4 0v6h1.0v-6zM169.3 0v6h0.8v-6zM171.4 0v6h1.0v-6zM173.9 0v6h0.8v-6zM175.4 0v6h1.3v-6zM177.2 0v6h1.0v-6zM178.6 0v6h0.8v-6zM180.7 0v6h1.0v-6zM185.8 0v6h0.6v-6zM187.3 0v6h0.8v-6zM188.5 0v6h1.0v-6zM189.8 0v6h0.6v-6zM191.1 0v6h1.3v-6zM193.7 0v6h1.3v-6zM195.5 0v6h1.0v-6zM198.5 0v6h0.6v-6z"/><path class="is-pos" d="M0.4 8v6h1.0v-6zM2.3 8v6h0.6v-6zM3.2 8v6h1.0v-6zM6.2 8v6h1.3v-6zM8.2 8v6h1.0v-6zM9.8 8v6h0.45v-6zM12.2 8v6h0.45v-6zM15.3 8v6h0.8v-6zM18.1 8v6h0.45v-6zM18.9 8v6h0.45v-6zM20.6 8v6h1.0v-6zM22.5 8v6h0.45v-6zM23.3 8v6h1.0v-6zM24.8 8v6h1.3v-6zM26.6 8v6h1.0v-6zM28.9 8v6h1.3v-6zM35.8 8v6h0.6v-6zM37.7 8v6h0.8v-6zM39.8 8v6h0.6v-6zM41.7 8v6h0.8v-6zM43.4 8v6h1.3v-6zM45.2 8v6h1.3v-6zM47.8 8v6h1.0v-6zM50.1 8v6h0.45v-6zM51.8 8v6h1.0v-6zM55.8 8v6h1.3v-6zM57.4 8v6h0.6v-6zM59.3 8v6h1.0v-6zM61.2 8v6h0.8v-6zM62.9 8v6h0.6v-6zM64.4 8v6h1.3v-6zM66.2 8v6h1.0v-6zM67.9 8v6h0.6v-6zM68.9 8v6h0.45v-6zM69.8 8v6h0.45v-6zM71.0 8v6h0.8v-6zM72.7 8v6h0.45v-6zM74.5 8v6h0.45v-6zM76.2 8v6h0.8v-6zM80.7 8v6h1.0v-6zM83.0 8v6h1.3v-6zM84.8 8v6h1.3v-6zM87.3 8v6h0.6v-6zM89.2 8v6h1.3v-6zM92.5 8v6h1.3v-6zM94.3 8v6h0.6v-6zM95.4 8v6h0.45v-6zM96.4 8v6h0.6v-6zM97.7 8v6h1.0v-6zM99.6 8v6h1.3v-6zM101.4 8v6h0.6v-6zM104.0 8v6h0.45v-6zM107.2 8v6h0.45v-6zM109.7 8v6h0.8v-6zM112.5 8v6h0.6v-6zM114.0 8v6h0.45v-6zM115.7 8v6h1.3v-6zM118.3 8v6h1.0v-6zM119.8 8v6h0.45v-6zM121.9 8v6h1.3v-6zM125.2 8v6h1.0v-6zM126.6 8v6h0.8v-6zM128.3 8v6h1.3v-6zM130.1 8v6h1.3v-6zM133.4 8v6h0.45v-6zM134.3 8v6h1.0v-6zM137.3 8v6h0.8v-6zM138.7 8v6h1.3v-6zM141.2 8v6h0.45v-6zM142.1 8v6h1.0v-6zM143.6 8v6h1.3v-6zM145.6 8v6h0.8v-6zM146.7 8v6h0.6v-6zM150.1 8v6h0.8v-6zM151.4 8v6h1.0v-6zM152.9 8v6h0.45v-6zM154.1 8v6h1.0v-6zM155.8 8v6h1.3v-6zM157.8 8v6h0.8v-6zM160.6 8v6h1.0v-6zM162.9 8v6h0.45v-6zM164.2 8v6h0.6v-6zM165.7 8v6h1.3v-6zM168.3 8v6h0.45v-6zM169.5 8v6h1.0v-6zM170.8 8v6h0.6v-6zM171.8 8v6h0.45v-6zM172.9 8v6h0.8v-6zM177.3 8v6h0.45v-6zM179.8 8v6h0.45v-6zM182.2 8v6h0.45v-6zM183.2 8v6h1.0v-6zM184.7 8v6h1.0v-6zM187.0 8v6h0.45v-6zM188.3 8v6h1.0v-6zM190.2 8v6h1.3v-6zM192.8 8v6h0.8v-6zM197.6 8v6h0.8v-6zM198.9 8v6h1.3v-6z"/></svg></span><span>Events</span></div>
 <div class="uf-arch-arrow" style="grid-area: 3 / 2"></div>
 <div class="uf-arch-box is-event" style="grid-area: 3 / 3"><span class="uf-arch-kicker"><i class="fas fa-snowflake" aria-hidden="true"></i> Frozen Depth Prior</span><b>Event Features</b><small>Encoders with an event depth model (Depth AnyEvent)</small></div>
 <div class="uf-arch-arrow" style="grid-area: 3 / 4"></div>
 <div class="uf-arch-box is-ours" style="grid-area: 3 / 5"><span class="uf-arch-kicker"><i class="fas fa-graduation-cap" aria-hidden="true"></i> Trained</span><b>Recurrent Refinement</b><small>Refines the flow step by step, deciding per pixel how much to trust the guide</small></div>
 <div class="uf-arch-arrow" style="grid-area: 3 / 6"></div>
-<div class="uf-arch-tile is-out" style="grid-area: 3 / 7"><img src="UltimateFlow/static/images/arch/ours.webp" alt="" loading="lazy"><span><i class="fas fa-wind" aria-hidden="true"></i> UltimateFlow (E+I)</span></div>
+<div class="uf-arch-tile is-out" style="grid-area: 3 / 7"><img src="UltimateFlow/static/images/arch/ours.webp" alt="" loading="lazy"><span>UltimateFlow (E+I)</span></div>
 </div>
-<figcaption><strong>Architecture.</strong> The frozen guide's flow, gate and residual enter the event-based estimator as inputs and as its starting point.</figcaption>
+</div>
+<img class="uf-arch-paper" src="UltimateFlow/static/images/arch/architecture.svg" alt="Detailed architecture of UltimateFlow from the paper: a frozen frame branch gives the guide flow, gate and residual, which enter the trained event branch as inputs and as its starting flow" title="Open the detailed architecture" loading="lazy">
+<figcaption><strong>Architecture.</strong> The frozen guide's flow, gate and residual enter the event-based estimator as inputs and as its starting point. <button type="button" class="uf-arch-open">Click for the detailed architecture.</button></figcaption>
 </figure>
 
 <div id="results"></div>
@@ -202,7 +204,7 @@ Fine-tuned on MVSEC, UltimateFlow has a lower EPE than EV-FlowNet, E-RAFT, TMA a
 
 ### Visual Odometry
 
-{% figure src="static/videos/vo_trajectories.mp4", poster="static/videos/vo_trajectories.jpg", alt="Animation of the visual odometry trajectories of UltimateFlow, E-RAFT and Spike-FlowNet drawn against the ground truth on three 40 s windows of MVSEC outdoor_day1, with the camera frame of each moment", caption="**Trajectories from flow** on MVSEC outdoor_day1, drawn as the drive progresses, against the ground truth (dashed). ATE per method, best in bold." %}
+{% figure src="static/videos/vo_trajectories.mp4", poster="static/videos/vo_trajectories.jpg", alt="Animation of the visual odometry trajectories of UltimateFlow, E-RAFT and Spike-FlowNet drawn against the ground truth on three 40 s windows of MVSEC outdoor_day1, with the camera frame of each moment", caption="**Trajectories from flow** on MVSEC outdoor_day1, drawn as the drive progresses, against the ground truth (dashed). ATE per method." %}
 
 Poses chained from an essential matrix fitted to each flow. UltimateFlow has the lowest translation drift (20.5%, against 27.9% for E-RAFT and 31.2% for Spike-FlowNet). Indoors it trails Spike-FlowNet on the translation direction.
 

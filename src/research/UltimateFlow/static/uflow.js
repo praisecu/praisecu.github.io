@@ -691,3 +691,170 @@
     });
   })();
 })();
+
+/* Architecture: a click on the diagram (or its caption button) opens the paper's detailed figure
+   in a viewer: drag to move, scroll or pinch to zoom where the pointer is, double-click to zoom in,
+   the slider and the - / + / Fit buttons, and a minimap that shows and moves the visible part.
+   The figure is a vector image, resized (not scaled) so it stays sharp at every zoom.
+   Keys: + and - zoom, the arrows move, 0 fits, Escape closes. */
+(function () {
+  var arch = document.querySelector(".uf-arch[data-detail]");
+  if (!arch) return;
+  var src = arch.getAttribute("data-detail");
+  var MIN = 1, MAX = 6;
+  function el(tag, attrs, kids) {
+    var n = document.createElement(tag);
+    Object.keys(attrs || {}).forEach(function (k) { n.setAttribute(k, attrs[k]); });
+    (kids || []).forEach(function (c) { n.appendChild(typeof c === "string" ? document.createTextNode(c) : c); });
+    return n;
+  }
+  function open() {
+    var img = el("img", { src: src, draggable: "false", alt: "Detailed architecture of UltimateFlow from the paper: the frame branch (FlowSeek-T, forward-backward check, rotation-only warp into the event view) gives the guide flow, gate and residual; the event branch (encoders, Depth AnyEvent, correlation, motion bases, guidance encoder, ConvNeXt update, convex upsampling, epipolar projection) outputs the optical flow" });
+    var stage = el("div", { class: "uf-lb-stage" }, [img]);
+    var close = el("button", { class: "uf-lb-close", type: "button", "aria-label": "Close" }, ["×"]);
+    var minus = el("button", { class: "uf-lb-btn", type: "button", "aria-label": "Zoom out" }, ["−"]);
+    var plus = el("button", { class: "uf-lb-btn", type: "button", "aria-label": "Zoom in" }, ["+"]);
+    var range = el("input", { type: "range", min: "100", max: String(MAX * 100), step: "5", value: "100", "aria-label": "Zoom" });
+    var pct = el("output", {}, ["100%"]);
+    var fit = el("button", { class: "uf-lb-fit", type: "button" }, ["Fit"]);
+    var bar = el("div", { class: "uf-lb-bar" }, [minus, range, plus, pct, fit]);
+    var mmImg = el("img", { src: src, alt: "", draggable: "false" });
+    var mmView = el("span", { class: "uf-lb-mm-view" });
+    var mm = el("div", { class: "uf-lb-mm", "aria-hidden": "true" }, [el("div", { class: "uf-lb-mm-wrap" }, [mmImg, mmView])]);
+    var hint = el("div", { class: "uf-lb-hint" }, ["Drag to move · Scroll or pinch to zoom · Double-click to zoom in"]);
+    var box = el("div", { class: "uf-lightbox", role: "dialog", "aria-modal": "true", "aria-label": "Detailed architecture of UltimateFlow, from the paper" }, [stage, close, bar, mm, hint]);
+    document.body.appendChild(box);
+    var over = document.documentElement.style.overflow; document.documentElement.style.overflow = "hidden";
+
+    var ratio = 173.49 / 492.95, s = 1, tx = 0, ty = 0, baseW = 0;
+    function dims() { var r = stage.getBoundingClientRect(); return { w: r.width, h: r.height }; }
+    function base() {
+      var d = dims();
+      baseW = Math.min(d.w * 0.94, (d.h * 0.8) / ratio, 2400);
+    }
+    function clamp() {
+      var d = dims(), W = baseW * s, H = W * ratio, m = 24;
+      tx = W + 2 * m <= d.w ? (d.w - W) / 2 : Math.min(m, Math.max(d.w - W - m, tx));
+      ty = H + 2 * m <= d.h ? (d.h - H) / 2 : Math.min(m, Math.max(d.h - H - m, ty));
+    }
+    function draw(anim) {
+      clamp();
+      var W = baseW * s, H = W * ratio, d = dims();
+      img.classList.toggle("is-anim", !!anim);
+      img.style.width = W + "px";
+      img.style.transform = "translate(" + tx + "px," + ty + "px)";
+      range.value = Math.round(s * 100);
+      pct.textContent = Math.round(s * 100) + "%";
+      box.classList.toggle("is-zoomed", s > 1.001);
+      mmView.style.left = Math.max(0, -tx / W) * 100 + "%";
+      mmView.style.top = Math.max(0, -ty / H) * 100 + "%";
+      mmView.style.width = Math.min(1, d.w / W) * 100 + "%";
+      mmView.style.height = Math.min(1, d.h / H) * 100 + "%";
+    }
+    function zoomAt(ns, px, py, anim) {
+      ns = Math.min(MAX, Math.max(MIN, ns));
+      var ix = (px - tx) / s, iy = (py - ty) / s;
+      tx = px - ix * ns; ty = py - iy * ns; s = ns;
+      draw(anim);
+    }
+    function center() { var d = dims(); return [d.w / 2, d.h / 2]; }
+    function local(e) { var r = stage.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }
+
+    base(); draw();
+    setTimeout(function () { hint.classList.add("is-gone"); }, 3500);
+
+    /* wheel: zoom where the pointer is (a trackpad pinch arrives as a wheel with ctrlKey);
+       a sideways trackpad swipe moves the view */
+    stage.addEventListener("wheel", function (e) {
+      e.preventDefault();
+      var p = local(e);
+      if (!e.ctrlKey && Math.abs(e.deltaX) > Math.abs(e.deltaY)) { tx -= e.deltaX; draw(); return; }
+      zoomAt(s * Math.exp(-e.deltaY * (e.ctrlKey ? 0.01 : 0.0018)), p[0], p[1]);
+    }, { passive: false });
+
+    /* pointers: one drags, two pinch */
+    var pts = {}, pinch = null, moved = 0;
+    stage.addEventListener("pointerdown", function (e) {
+      stage.setPointerCapture(e.pointerId);
+      pts[e.pointerId] = local(e); moved = 0;
+      box.classList.add("is-dragging");
+    });
+    stage.addEventListener("pointermove", function (e) {
+      if (!pts[e.pointerId]) return;
+      var p = local(e), prev = pts[e.pointerId]; pts[e.pointerId] = p;
+      var ids = Object.keys(pts);
+      if (ids.length === 1) {
+        tx += p[0] - prev[0]; ty += p[1] - prev[1];
+        moved += Math.abs(p[0] - prev[0]) + Math.abs(p[1] - prev[1]);
+        draw();
+      } else if (ids.length === 2) {
+        var a = pts[ids[0]], b = pts[ids[1]];
+        var dist = Math.hypot(a[0] - b[0], a[1] - b[1]), mid = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+        if (pinch) {
+          tx += mid[0] - pinch.mid[0]; ty += mid[1] - pinch.mid[1];
+          zoomAt(s * dist / pinch.dist, mid[0], mid[1]);
+        }
+        pinch = { dist: dist, mid: mid }; moved = 99;
+      }
+    });
+    function up(e) {
+      delete pts[e.pointerId]; pinch = null;
+      if (!Object.keys(pts).length) box.classList.remove("is-dragging");
+    }
+    stage.addEventListener("pointerup", up);
+    stage.addEventListener("pointercancel", up);
+    stage.addEventListener("dblclick", function (e) {
+      var p = local(e);
+      zoomAt(s >= MAX - 0.01 ? 1 : s * 2, p[0], p[1], true);
+    });
+    /* a click on the dark area (not a drag, not on the figure) closes */
+    stage.addEventListener("click", function (e) { if (moved < 4 && e.target === stage) shut(); });
+
+    /* minimap: click or drag to move the view there */
+    function mmGo(e) {
+      var r = mmImg.getBoundingClientRect(), d = dims(), W = baseW * s, H = W * ratio;
+      var fx = (e.clientX - r.left) / r.width, fy = (e.clientY - r.top) / r.height;
+      tx = d.w / 2 - fx * W; ty = d.h / 2 - fy * H; draw();
+    }
+    var mmDown = false;
+    mm.addEventListener("pointerdown", function (e) { mmDown = true; mm.setPointerCapture(e.pointerId); mmGo(e); });
+    mm.addEventListener("pointermove", function (e) { if (mmDown) mmGo(e); });
+    mm.addEventListener("pointerup", function () { mmDown = false; });
+
+    range.addEventListener("input", function () { var c = center(); zoomAt(range.value / 100, c[0], c[1]); });
+    minus.addEventListener("click", function () { var c = center(); zoomAt(s / 1.4, c[0], c[1], true); });
+    plus.addEventListener("click", function () { var c = center(); zoomAt(s * 1.4, c[0], c[1], true); });
+    fit.addEventListener("click", function () { s = 1; draw(true); });
+
+    function key(e) {
+      var c = center(), step = 80;
+      if (e.key === "Escape") shut();
+      else if (e.key === "+" || e.key === "=") zoomAt(s * 1.4, c[0], c[1], true);
+      else if (e.key === "-" || e.key === "_") zoomAt(s / 1.4, c[0], c[1], true);
+      else if (e.key === "0") { s = 1; draw(true); }
+      else if (e.target === range) return;
+      else if (e.key === "ArrowLeft") { tx += step; draw(true); }
+      else if (e.key === "ArrowRight") { tx -= step; draw(true); }
+      else if (e.key === "ArrowUp") { ty += step; draw(true); }
+      else if (e.key === "ArrowDown") { ty -= step; draw(true); }
+      else return;
+      e.preventDefault();
+    }
+    function resize() { base(); draw(); }
+    function shut() {
+      box.remove(); document.documentElement.style.overflow = over;
+      document.removeEventListener("keydown", key); window.removeEventListener("resize", resize);
+      arch.focus({ preventScroll: true });
+    }
+    close.addEventListener("click", shut);
+    document.addEventListener("keydown", key);
+    window.addEventListener("resize", resize);
+    close.focus();
+  }
+  arch.addEventListener("click", open);
+  arch.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } });
+  var btn = document.querySelector(".uf-arch-open");
+  if (btn) btn.addEventListener("click", open);
+  var paper = document.querySelector(".uf-arch-paper");
+  if (paper) paper.addEventListener("click", open);
+})();
