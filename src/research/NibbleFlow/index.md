@@ -60,7 +60,37 @@ We introduce <strong class="sem">SEM</strong>, an output layer that instead pred
 
 ## Motivation
 
+<style>
+.nf-mot{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:stretch;gap:.5rem;margin:1.2rem 0 1rem}
+.nf-mot-card{padding:.9rem 1rem;border:1px solid var(--pp-border);border-radius:12px;background:var(--pp-surface)}
+.nf-mot-k{display:block;font-size:.7rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--pp-muted);margin-bottom:.3rem}
+.nf-mot-h{display:block;font-weight:800;font-size:1.05rem;line-height:1.3;margin-bottom:.35rem}
+.nf-mot-card p{margin:0;font-size:.92rem;line-height:1.5}
+.nf-mot-arrow{align-self:center;font-size:1.4rem;color:var(--pp-muted)}
+.nf-mot-goal{padding:.85rem 1.1rem;font-size:1.15rem;border:2px solid var(--sem);border-radius:12px;font-weight:700;text-align:center}
+@media (max-width:760px){.nf-mot{grid-template-columns:1fr}.nf-mot-arrow{transform:rotate(90deg);justify-self:center}}
+</style>
+
+{# Optical flow underpins visual odometry, tracking and navigation, and its accuracy comes from **iterative refinement**. #}
+
+<div class="nf-mot">
+<div class="nf-mot-card"><span class="nf-mot-k">The method</span><span class="nf-mot-h">Iterative refinement</span><p>Gives the most accurate optical flow, for odometry, tracking and navigation.</p></div>
+<div class="nf-mot-arrow" aria-hidden="true">→</div>
+<div class="nf-mot-card"><span class="nf-mot-k">The hardware</span><span class="nf-mot-h">Edge AI accelerators</span><p>Small robots use chips such as the Hailo-8: a static integer graph, with all weights on chip, often at 4 bits.</p></div>
+{# Separate hardware and constraint cards, hidden for now.
+<div class="nf-mot-card"><span class="nf-mot-k">The hardware</span><span class="nf-mot-h">Edge AI accelerators</span><p>Small robots use chips such as the Hailo-8, which run only a static integer graph.</p></div>
+<div class="nf-mot-arrow" aria-hidden="true">→</div>
+<div class="nf-mot-card"><span class="nf-mot-k">The constraint</span><span class="nf-mot-h">4-bit weights</span><p>All weights must fit in the small on-chip memory, often at 4 bits.</p></div>
+#}
+<div class="nf-mot-arrow" aria-hidden="true">→</div>
+<div class="nf-mot-card"><span class="nf-mot-k">The gap</span><span class="nf-mot-h">Accuracy lost at 4 bits</span><p>Iterative networks degrade sharply at 4 bits, and current edge networks offer no accurate alternative.</p></div>
+</div>
+
+<div class="nf-mot-goal">Our goal: <span style="color:var(--sem)">accurate iterative optical flow with 4-bit weights</span>.</div>
+
+{# Paragraph version, hidden for now. Remove this comment wrapper to show it again.
 Optical flow underpins visual odometry, tracking and navigation, and its accuracy today comes from iterative refinement. Small robots, however, run on edge AI accelerators such as the Hailo-8, which execute only a static integer graph. These chips keep all weights in their limited on-chip memory, so the weights often have to be quantized to **4 bits**. At 4 bits, iterative flow networks lose much of their accuracy, while the networks designed for these chips are far less accurate to begin with. **Our goal is a refinement method that is robust to 4-bit quantization, so that accurate and efficient iterative flow networks can be deployed on these chips.**
+#}
 
 {# Previous text, hidden for now. Remove this comment wrapper to show it again.
 Optical flow underpins visual odometry, structure from motion, tracking and navigation, and its accuracy today is driven by iterative refinement, in which an update block repeatedly corrects the current estimate. These methods run in floating point on desktop GPUs, whereas small robots and other battery-powered devices rely on edge AI accelerators such as the Hailo-8 and the Coral Edge TPU, which deliver several TOPS within a few watts.
