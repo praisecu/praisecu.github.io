@@ -191,6 +191,40 @@ body {
 .site-nav .theme-toggle-item {
   margin-left: auto;
 }
+/* "More Research" sits in the middle of the bar. */
+.site-nav .navbar-brand {
+  position: relative;
+}
+.site-nav .navbar-item.site-more {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  padding: 0.4rem 1rem;
+  border: 1px solid rgba(207, 184, 124, 0.55);
+  color: var(--pp-gold);
+  font-size: 0.92rem;
+  white-space: nowrap;
+}
+@media (max-width: 600px) {
+  .site-nav .navbar-item.site-more {
+    position: static;
+    transform: none;
+    margin-left: auto;
+    align-self: center;
+    line-height: 1.2;
+    padding: 0.35rem 0.75rem;
+    font-size: 0.82rem;
+  }
+  .site-nav .navbar-item.site-more + .theme-toggle-item {
+    margin-left: 0;
+  }
+}
+.site-nav .navbar-item.site-more:hover,
+.site-nav .navbar-item.site-more:focus-visible {
+  background-color: var(--pp-gold) !important;
+  color: #111 !important;
+}
 .site-nav .theme-toggle-item:hover {
   background-color: transparent !important;
 }
