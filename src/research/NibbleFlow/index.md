@@ -1045,7 +1045,7 @@ With 86% of its weights in 4 bits, NibbleFlow loses less than one pixel of EPE a
 INT4 flow into the same pose estimator, no depth. NibbleFlow has the lowest ATE on **7 of 11** sequences.
 
 <div class="nf-paper">
-{% figure src="static/videos/vo_trajectories.mp4", poster="static/videos/vo_trajectories.jpg", alt="Animation of the estimated visual odometry trajectories of NibbleFlow, EdgeFlowNet and NanoFlowNet being drawn against the ground truth on two UZH-FPV flights and two TartanAir trajectories, next to the input frames", caption="Trajectories drawn as each sequence progresses, against the ground truth (black)." %}
+{% figure src="static/videos/vo_trajectories.mp4", poster="static/videos/vo_trajectories.jpg", alt="Animation of the estimated visual odometry trajectories of NibbleFlow, EdgeFlowNet and NanoFlowNet being drawn against the ground truth on two UZH-FPV flights and two TartanAir trajectories, next to the input frames", caption="Trajectories drawn as each sequence progresses, against the ground truth (dashed)." %}
 </div>
 
 {# Static trajectory figure, hidden for now. Remove this comment wrapper to show it again.
