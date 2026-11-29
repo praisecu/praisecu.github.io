@@ -29,8 +29,8 @@ links:
 
 teaser:
   image: static/images/teaser.png
-  alt: "Sintel flow from RAFT-small, RAPIDFlow and NibbleFlow in FP32, with 4-bit weights and a linear output layer, and with 4-bit weights and SEM, next to a bar chart of Sintel clean EPE for each network"
-  caption: "**Sign-Exponent-Mantissa refinement for 4-bit optical flow.** Each network is shown in FP32 and with 4-bit weights, with its linear output layer or with **SEM**. The 4-bit results use post-training quantization to 4-bit weights and 8-bit activations, except NibbleFlow with SEM, which runs as INT4 on the Hailo-8. Left, one Sintel clean pair (ambush_7) with the EPE and parameter count in each panel; the FP32 panels of RAFT-small and RAPIDFlow use SEM. Right, Sintel clean EPE. **SEM significantly reduces the 4-bit error of every network.**"
+  alt: "A Sintel clean input frame goes into NibbleFlow with 4-bit weights; with a linear output layer its flow has 6.51 EPE, with SEM 1.41 EPE, shown next to the ground truth flow"
+  caption: "**The same 4-bit network, two output layers.** NibbleFlow in INT4 on a Sintel clean pair from Fig. 3 of the paper, with the EPE of each output."
 
 math: true
 
@@ -257,7 +257,21 @@ This efficiency comes at a price, since these accelerators execute only a **stat
 ## NibbleFlow
 
 {# Previous caption: **(a)** No warp: each level correlates along fixed directions, and the flow is refined coarse to fine from zero. **(b)** One SEM update block, shared across the levels except its first layer. #}
+<div class="nf-paper">
 {% figure src="static/images/architecture.png", alt="NibbleFlow architecture: features at 1/8, 1/16 and 1/32 are correlated along fixed directions without warping, and one shared SEM update block refines the flow coarse to fine", caption="**(a)** No warp: fixed-direction correlation, coarse to fine from zero. **(b)** Shared SEM update block across levels, except its first layer." %}
+</div>
+
+<style>
+.content .nf-paper .media-figure img,
+.content .nf-paper .media-figure video {
+  box-sizing: border-box;
+  padding: clamp(6px, 1.5vw, 16px);
+  background: #ffffff;
+  border: 1px solid var(--pp-border);
+  border-radius: var(--pp-radius-lg);
+  box-shadow: 0 12px 34px var(--pp-shadow);
+}
+</style>
 
 {# Hidden for now.
 NibbleFlow compiles to **a single static graph** and runs on a Hailo-8 with **86% of its weights in 4 bits**.
@@ -327,6 +341,170 @@ $$
 Because the step is a product, the outputs set its **logarithm**, so an error in them is a **relative** error: a step of $$2^{-6}$$ pixels and one of $$2^{2}$$ pixels are equally precise.
 #}
 
+<figure class="tf-widget nf-step" id="nf-step-widget">
+<div class="nf-step-head"><label for="nf-step-range">Drag the step the update needs</label><output id="nf-step-out">0.010 px</output></div>
+<svg class="tf-svg" id="nf-step-svg" viewBox="0 0 640 236" role="img" aria-label="Measured range of one step for the linear output layer and for SEM on a log scale of step size, with the needed step as a draggable marker"></svg>
+<input class="nf-step-range" type="range" id="nf-step-range" min="-8" max="2" step="0.02" value="-6.64" aria-label="Needed step, log2 of pixels">
+<div class="tf-readout nf-step-read" id="nf-step-read"></div>
+<figcaption>Bars: <strong>measured range of one step</strong> at the first step of the 1/32 level. Bands: an illustration of a constant absolute error for the linear layer and a constant relative error for SEM.</figcaption>
+</figure>
+
+<style>
+.nf-step-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: 0.2rem; }
+.nf-step-head label { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--pp-muted); }
+.nf-step-head output { white-space: nowrap; font: 800 1.35rem/1 var(--pp-font-heading); font-variant-numeric: tabular-nums; color: var(--pp-ink); }
+#nf-step-svg { touch-action: none; cursor: ew-resize; user-select: none; -webkit-user-select: none; }
+.nf-step-range { display: block; width: 100%; margin: 0.1rem 0 0; accent-color: var(--sem); }
+.nf-step-read { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.nf-step-read div { border-width: 2px; }
+.nf-step-read .is-ok { border-color: var(--sem); }
+.nf-step-read .is-bad { border-color: var(--rb-lin-bottom); }
+.nf-step-read b { font-size: 1.05rem; }
+.nf-step-read .is-ok b { color: var(--rb-sem-text); }
+.nf-step-read .is-bad b { color: var(--rb-lin-text); }
+@media (max-width: 520px) { .nf-step-read { grid-template-columns: minmax(0, 1fr); } }
+</style>
+
+<script>
+(function () {
+  "use strict";
+  var NS = "http://www.w3.org/2000/svg";
+  var svg = document.getElementById("nf-step-svg"); if (!svg) return;
+  var range = document.getElementById("nf-step-range"), out = document.getElementById("nf-step-out"), read = document.getElementById("nf-step-read");
+  /* Measured range of one step at the first step of the 1/32 level (paper, Sec. IV-C), in pixels */
+  var LIN = { lo: 0.013, hi: 0.66, k: [-6.3, -0.6] }, SEM = { lo: 0.008, hi: 1.07, k: [-6.9, 0.1] };
+  var K0 = -8, K1 = 2;                       /* axis: 2^-8 to 2^2 px */
+  var NEED = [-6, 1];                        /* steps refinement needs: 2^-6 to 2^1 px (paper) */
+  /* Illustration only: the linear layer has a constant absolute error, here half its smallest accurate
+     step; SEM has a constant relative error, here a factor 2^0.35, and cannot leave its measured range. */
+  var ABS = LIN.lo / 2, REL = Math.pow(2, 0.35);
+  var k = +range.value, geo = null, els = {};
+
+  function el(tag, attrs, parent, text) {
+    var e = document.createElementNS(NS, tag);
+    for (var a in attrs) e.setAttribute(a, attrs[a]);
+    if (text !== undefined) e.textContent = text;
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  function fmt(v) { return v >= 1 ? v.toFixed(2) : v >= 0.1 ? v.toFixed(2) : v >= 0.01 ? v.toFixed(3) : v.toFixed(4); }
+  function lg(v) { return Math.log(v) / Math.LN2; }
+
+  function build() {
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    var narrow = (svg.clientWidth || svg.parentNode.clientWidth || 640) < 520;
+    var W = narrow ? 380 : 640, L = narrow ? 62 : 104, R = narrow ? 14 : 22, H = 236;
+    var yL = 84, yS = 150, bh = narrow ? 24 : 28, ax = 196;
+    svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+    var sx = function (kk) { return L + (W - L - R) * (kk - K0) / (K1 - K0); };
+    geo = { W: W, L: L, R: R, sx: sx, yL: yL, yS: yS, bh: bh };
+    var defs = el("defs", {}, svg);
+    [["nfgl", "var(--rb-lin-top)", "var(--rb-lin-bottom)"], ["nfgs", "var(--rb-sem-top)", "var(--rb-sem-bottom)"]].forEach(function (g) {
+      var lgd = el("linearGradient", { id: g[0], x1: 0, y1: 0, x2: 0, y2: 1 }, defs);
+      el("stop", { offset: "0", "stop-color": g[1] }, lgd); el("stop", { offset: "1", "stop-color": g[2] }, lgd);
+    });
+    /* band of the steps refinement needs */
+    el("rect", { x: sx(NEED[0]), y: 22, width: sx(NEED[1]) - sx(NEED[0]), height: ax - 22, rx: 8, fill: "var(--pp-gold-tint, rgba(207,184,124,.14))" }, svg);
+    el("text", { x: (sx(NEED[0]) + sx(NEED[1])) / 2, y: 38, "text-anchor": "middle", "font-size": narrow ? 10.5 : 12, class: "tf-muted" }, svg,
+       narrow ? "Steps refinement needs" : "Steps refinement needs, 2\u207B\u2076 to 2\u00B9 px");
+    /* axis */
+    for (var t = K0; t <= K1; t += 2) {
+      el("line", { x1: sx(t), x2: sx(t), y1: 48, y2: ax, class: "tf-gridline" }, svg);
+      var v = Math.pow(2, t);
+      el("text", { x: sx(t), y: ax + 16, "text-anchor": "middle", "font-size": 11, class: "tf-muted" }, svg, v >= 1 ? v.toFixed(0) : v >= 0.25 ? v.toFixed(2) : v.toFixed(3));
+    }
+    el("text", { x: (L + W - R) / 2, y: ax + 34, "text-anchor": "middle", "font-size": 11.5, class: "tf-muted" }, svg, "step size (pixels, log scale)");
+    /* the two measured ranges */
+    [[LIN, yL, "Linear", "nfgl", "49\u00D7 range"], [SEM, yS, narrow ? "SEM" : "SEM (Ours)", "nfgs", "128\u00D7 range"]].forEach(function (r) {
+      var m = r[0], y = r[1], x0 = sx(m.k[0]), x1 = sx(m.k[1]);
+      el("text", { x: L - 10, y: y + 4.5, "text-anchor": "end", "font-size": narrow ? 12 : 13.5, "font-weight": 700, style: "fill:" + (r[0] === SEM ? "var(--rb-sem-text)" : "var(--rb-lin-text)") }, svg, r[2]);
+      el("rect", { x: x0, y: y - bh / 2, width: x1 - x0, height: bh, rx: bh / 2, fill: "url(#" + r[3] + ")" }, svg);
+      el("text", { x: (x0 + x1) / 2, y: y + 4.5, "text-anchor": "middle", "font-size": narrow ? 11 : 12.5, "font-weight": 800, style: "fill:" + (r[0] === SEM ? "#ffffff" : "#3b2d05") }, svg, r[4]);
+      el("text", { x: x0, y: y + bh / 2 + 13, "text-anchor": "middle", "font-size": 10.5, class: "tf-muted" }, svg, m.lo + " px");
+      el("text", { x: x1, y: y + bh / 2 + 13, "text-anchor": "middle", "font-size": 10.5, class: "tf-muted" }, svg, m.hi + " px");
+    });
+    /* error bands and output dots, updated by draw() */
+    els.bandL = el("rect", { class: "nf-band", y: yL - 7, height: 14, rx: 7, fill: "var(--pp-ink)", "fill-opacity": 0.28 }, svg);
+    els.bandS = el("rect", { class: "nf-band", y: yS - 7, height: 14, rx: 7, fill: "var(--pp-ink)", "fill-opacity": 0.28 }, svg);
+    els.dotL = el("circle", { cy: yL, r: 6.5, fill: "var(--pp-surface)", stroke: "var(--pp-ink)", "stroke-width": 2.5 }, svg);
+    els.dotS = el("circle", { cy: yS, r: 6.5, fill: "var(--pp-surface)", stroke: "var(--pp-ink)", "stroke-width": 2.5 }, svg);
+    /* the needed step: marker and handle */
+    els.line = el("line", { y1: 48, y2: ax, stroke: "var(--pp-ink)", "stroke-width": 2, "stroke-dasharray": "5 4" }, svg);
+    els.knob = el("circle", { cy: ax, r: 9, fill: "var(--pp-gold)", stroke: "var(--pp-surface)", "stroke-width": 3 }, svg);
+    draw();
+  }
+
+  function status(m, s, isSem) {
+    if (s > m.hi * 1.0001) return { ok: false, t: "Cannot reach it", d: "the largest step is " + m.hi + " px" };
+    if (s < m.lo) return isSem ? { ok: false, t: "Below its range", d: "the smallest step is " + m.lo + " px" }
+                               : { ok: false, t: "Swamped by rounding", d: "the error is fixed in pixels, as large as the step" };
+    return { ok: true, t: "Accurate", d: isSem ? "the error scales with the step" : "the step is large enough for a fixed error" };
+  }
+
+  function draw() {
+    var g = geo, s = Math.pow(2, k), sx = g.sx, xm = sx(k);
+    els.line.setAttribute("x1", xm); els.line.setAttribute("x2", xm); els.knob.setAttribute("cx", xm);
+    /* linear: output clamps at its largest step, the error is absolute */
+    var oL = Math.min(s, LIN.hi), a = oL - ABS, b = oL + ABS;
+    var xa = a <= Math.pow(2, K0) ? g.L - 4 : sx(lg(a)), xb = sx(Math.min(lg(b), K1));
+    els.bandL.setAttribute("x", xa); els.bandL.setAttribute("width", Math.max(14, xb - xa));
+    els.dotL.setAttribute("cx", sx(lg(oL)));
+    /* SEM: output clamps at both ends of its range, the error is relative */
+    var oS = Math.min(Math.max(s, SEM.lo), SEM.hi), ka = lg(oS / REL), kb = lg(oS * REL);
+    els.bandS.setAttribute("x", sx(ka)); els.bandS.setAttribute("width", sx(kb) - sx(ka));
+    els.dotS.setAttribute("cx", sx(lg(oS)));
+    out.textContent = fmt(s) + " px";
+    range.value = k.toFixed(2);
+    var rows = [["Linear", status(LIN, s, false)], ["SEM", status(SEM, s, true)]];
+    read.innerHTML = rows.map(function (r) {
+      return "<div class=\"" + (r[1].ok ? "is-ok" : "is-bad") + "\"><b>" + r[0] + ": " + r[1].t + "</b><span>" + r[1].d + "</span></div>";
+    }).join("");
+  }
+
+  function fromPointer(ev) {
+    var box = svg.getBoundingClientRect(), x = (ev.clientX - box.left) * geo.W / box.width;
+    k = Math.max(K0, Math.min(K1, K0 + (K1 - K0) * (x - geo.L) / (geo.W - geo.L - geo.R)));
+    draw();
+  }
+  var dragging = false;
+  svg.addEventListener("pointerdown", function (ev) { dragging = true; svg.setPointerCapture(ev.pointerId); fromPointer(ev); stopIntro(); });
+  svg.addEventListener("pointermove", function (ev) { if (dragging) fromPointer(ev); });
+  svg.addEventListener("pointerup", function () { dragging = false; });
+  svg.addEventListener("pointercancel", function () { dragging = false; });
+  range.addEventListener("input", function () { k = +range.value; draw(); stopIntro(); });
+
+  /* one slow sweep up to 2^1.5 px, down to 2^-7.5 px and back when the chart first scrolls into view */
+  var intro = null;
+  function stopIntro() { if (intro) { cancelAnimationFrame(intro); intro = null; } }
+  function sweep() {
+    var t0 = null, k0 = k, dur = 5200;
+    function f(ts) {
+      if (t0 === null) t0 = ts;
+      var u = Math.min(1, (ts - t0) / dur), P = [[0, k0], [0.25, 1.5], [0.75, -7.5], [1, k0]], i = u < 0.25 ? 0 : u < 0.75 ? 1 : 2;
+      var ph = (u - P[i][0]) / (P[i + 1][0] - P[i][0]), e = ph < 0.5 ? 2 * ph * ph : 1 - Math.pow(-2 * ph + 2, 2) / 2;
+      k = P[i][1] + (P[i + 1][1] - P[i][1]) * e;
+      draw();
+      intro = u < 1 ? requestAnimationFrame(f) : null;
+    }
+    intro = requestAnimationFrame(f);
+  }
+  build();
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!reduce && "IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (es) {
+      if (es[0].isIntersecting) { io.disconnect(); sweep(); }
+    }, { threshold: 0.6 });
+    io.observe(svg);
+  }
+  var narrowNow = window.innerWidth < 600, rt;
+  window.addEventListener("resize", function () {
+    clearTimeout(rt);
+    rt = setTimeout(function () { var n = window.innerWidth < 600; if (n !== narrowNow) { narrowNow = n; build(); } }, 150);
+  });
+})();
+</script>
+
+{# Static range bars, replaced by the widget above. Remove this comment wrapper to show them again.
 <figure class="media-figure range-figure">
 <div class="range-bars" role="img" aria-label="Measured range of one step. Linear update, 0.013 to 0.66 pixels, a 49 times range. SEM, 0.008 to 1.07 pixels, a 128 times range.">
 <div class="rb-name">Linear</div>
@@ -335,8 +513,9 @@ Because the step is a product, the outputs set its **logarithm**, so an error in
 <div class="rb-track rb-sem" style="--lo:-6.9;--hi:0.1"><span class="rb-end rb-end-a">0.008 px</span><div class="rb-bar"><span>128× Range</span></div><span class="rb-end rb-end-b">1.07 px</span></div>
 </div>
 <figcaption><strong>Measured range of one step</strong> at the first step of the 1/32 level.</figcaption>
-{# Previous caption: <figcaption><strong>Measured dynamic range of one step.</strong> At the first step of the 1/32 level, the linear update saturates below one pixel and covers only 5.6 octaves, a 49× range of step sizes, whereas SEM follows the needed step from 2<sup>−6.9</sup> to 2<sup>0.1</sup> pixels, 7.0 octaves or a 128× range, which matches the span of its exponents.</figcaption> #}
+{ # Previous caption: <figcaption><strong>Measured dynamic range of one step.</strong> At the first step of the 1/32 level, the linear update saturates below one pixel and covers only 5.6 octaves, a 49× range of step sizes, whereas SEM follows the needed step from 2<sup>−6.9</sup> to 2<sup>0.1</sup> pixels, 7.0 octaves or a 128× range, which matches the span of its exponents.</figcaption> # }
 </figure>
+#}
 
 {# Longer text, hidden for now.
 Taking the logarithm turns the product into a sum, so the network's outputs set the **logarithm** of the step. An error in them becomes a **relative** error of the step, and a step of $$2^{-6}$$ pixels and a step of $$2^{2}$$ pixels are taken with the same relative precision.
@@ -358,19 +537,100 @@ SEM drops into **any network that refines its flow by increments**: swap its lin
 
 ## See the difference
 
-Drag the slider. Both sides are the same network in INT4, with its linear output layer or with SEM, on one Sintel clean pair from Fig. 3 of the paper, with the EPE of the pair.
+Pick a scene and a network from Fig. 3 of the paper and drag the slider. The right side is the network in INT4 with SEM; the left side is the same network in INT4 with its linear output layer, in FP32, or the ground truth.
 
-{% grid items="static/images/panel_input.jpg, static/images/panel_gt.jpg", captions="Input frame (Sintel clean) | Ground truth flow", columns=2 %}
+<figure class="tf-widget tf-explorer" id="nf-explorer">
+<div class="tf-controls">
+<div class="tf-group" id="nf-ex-scenes"><span class="tf-group-label">Scene</span></div>
+</div>
+<div class="tf-controls">
+<div class="tf-group" id="nf-ex-nets"><span class="tf-group-label">Network</span></div>
+<div class="tf-group" id="nf-ex-left"><span class="tf-group-label">Left side</span></div>
+</div>
+<div class="tf-ex-pair"><figure class="media-figure compare-figure"><div class="compare" id="nf-ex-compare"><img class="compare-after" id="nf-ex-after" src="/research/NibbleFlow/static/images/explorer/clean1_nibble_sem.jpg" alt="NibbleFlow, INT4 with SEM"><img class="compare-before" id="nf-ex-before" src="/research/NibbleFlow/static/images/explorer/clean1_nibble_lin.jpg" alt="NibbleFlow, INT4 with the linear output layer"><div class="compare-handle" aria-hidden="true"></div><span class="compare-label compare-label-before" id="nf-ex-lbl-before">Linear · 6.51 EPE</span><span class="compare-label compare-label-after" id="nf-ex-lbl-after">SEM · 1.41 EPE</span><input class="compare-range" type="range" min="0" max="100" value="50" aria-label="Comparison slider"></div></figure><figure class="tf-ex-in"><img id="nf-ex-input" src="/research/NibbleFlow/static/images/explorer/clean1_input.jpg" alt="Input frame"><figcaption id="nf-ex-input-cap">Input, Sintel Clean</figcaption></figure></div>
+<div class="tf-ex-rest" id="nf-ex-rest"></div>
+<div class="tf-readout" id="nf-ex-epe"></div>
+<figcaption id="nf-ex-note"></figcaption>
+</figure>
 
-### RAPIDFlow with 4-bit weights
+<style>
+#nf-explorer .compare-label-after { background: var(--rb-sem-bottom); color: #fff; }
+#nf-explorer .tf-ex-pair { grid-template-columns: minmax(0, 1fr); }
+#nf-explorer .tf-ex-in { display: none; }
+#nf-explorer .tf-ex-rest { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 600px) { #nf-explorer .tf-ex-rest { grid-template-columns: repeat(2, minmax(0, 1fr)); } #nf-explorer .tf-ex-rest figure:first-child { grid-column: 1 / -1; } }
+#nf-ex-epe .is-ours { border: 2px solid var(--sem); }
+#nf-ex-epe .is-ours b { color: var(--rb-sem-text); }
+#nf-ex-epe .is-lin b { color: var(--rb-lin-text); }
+</style>
 
-{% compare before="static/images/panel_rapid_linear.jpg", after="static/images/panel_rapid_sem.jpg", before_label="Linear · 3.65 EPE", after_label="SEM · 1.24 EPE" %}
+<script>
+(function () {
+  "use strict";
+  var root = document.getElementById("nf-explorer"); if (!root) return;
+  var DIR = "/research/NibbleFlow/static/images/explorer/";
+  /* Per-pair EPE of Fig. 3 of the paper: FP32, INT4 with the linear output layer, INT4 with SEM */
+  var SC = [
+    { key: "clean1", label: "Sintel Clean 1", e: { nibble: [0.81, 6.51, 1.41], rapid: [0.61, 3.65, 1.24], raft: [0.68, 15.05, 3.50], irr: [0.62, 1.79, 1.72] } },
+    { key: "clean2", label: "Sintel Clean 2", e: { nibble: [2.77, 35.02, 3.78], rapid: [1.50, 6.84, 2.63], raft: [1.74, 17.60, 8.07], irr: [1.65, 7.78, 4.43] } },
+    { key: "final", label: "Sintel Final", e: { nibble: [0.97, 8.46, 1.59], rapid: [0.69, 5.99, 1.28], raft: [0.97, 13.71, 3.30], irr: [0.71, 2.06, 1.58] } },
+    { key: "chairs", label: "FlyingChairs", e: { nibble: [1.64, 13.06, 2.11], rapid: [0.52, 4.80, 1.14], raft: [0.76, 7.67, 3.39], irr: [0.81, 2.94, 1.65] } }
+  ];
+  var NETS = [["nibble", "NibbleFlow (Ours)"], ["rapid", "RAPIDFlow"], ["raft", "RAFT-small"], ["irr", "IRR-PWC"]];
+  var LEFT = [["lin", "Linear INT4"], ["f32", "FP32"], ["gt", "Ground truth"]];
+  var NAME = {}; NETS.forEach(function (n) { NAME[n[0]] = n[1]; });
+  var st = { s: 0, n: "nibble", left: "lin" };
 
-### NibbleFlow with 4-bit weights
+  function press(group, b) { group.forEach(function (o) { o.setAttribute("aria-pressed", o === b ? "true" : "false"); }); }
+  function chips(holder, items, cur, onPick) {
+    var bs = items.map(function (it) {
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "tf-chip"; b.textContent = it[1];
+      b.setAttribute("aria-pressed", it[0] === cur ? "true" : "false");
+      b.addEventListener("click", function () { press(bs, b); onPick(it[0]); });
+      holder.appendChild(b); return b;
+    });
+  }
+  chips(document.getElementById("nf-ex-scenes"), SC.map(function (s, i) { return [i, s.label]; }), 0, function (v) { st.s = v; draw(); });
+  chips(document.getElementById("nf-ex-nets"), NETS, st.n, function (v) { st.n = v; draw(); });
+  chips(document.getElementById("nf-ex-left"), LEFT, st.left, function (v) { st.left = v; draw(); });
 
-{% compare before="static/images/panel_nibble_linear.jpg", after="static/images/panel_nibble_sem.jpg", before_label="Linear · 6.51 EPE", after_label="SEM · 1.41 EPE" %}
+  function file(s, k) { return DIR + s.key + "_" + (k === "gt" || k === "input" ? k : st.n + "_" + k) + ".jpg"; }
+  function epe(s, k) { return { f32: s.e[st.n][0], lin: s.e[st.n][1], sem: s.e[st.n][2] }[k]; }
+  function lbl(s, k) {
+    var name = { sem: "SEM", lin: "Linear", f32: "FP32", gt: "Ground truth" }[k], e = epe(s, k);
+    return name + (e === undefined ? "" : " · " + e.toFixed(2) + " EPE");
+  }
+  var cache = {};
+  function preload(s) { ["f32", "lin", "sem", "gt", "input"].forEach(function (k) { var u = file(s, k); if (!cache[u]) { cache[u] = new Image(); cache[u].src = u; } }); }
 
-{% figure src="static/images/qualitative.jpg", alt="Grid of flow fields from RAPIDFlow, RAFT-small, IRR-PWC and NibbleFlow on Sintel clean, Sintel final and FlyingChairs, each in FP32, linear INT4 and SEM INT4", caption="**The linear output layer and SEM in four iterative flow networks.** Each network is shown in FP32 and in INT4, with its linear output layer or with SEM, and the EPE of the pair is given in each panel. With the linear layer, every network loses much of the flow in INT4, whereas with SEM the flow stays close to FP32." %}
+  function draw() {
+    var s = SC[st.s], before = document.getElementById("nf-ex-before"), after = document.getElementById("nf-ex-after");
+    before.src = file(s, st.left); before.alt = NAME[st.n] + ", " + lbl(s, st.left);
+    after.src = file(s, "sem"); after.alt = NAME[st.n] + ", INT4 with SEM";
+    document.getElementById("nf-ex-lbl-before").textContent = lbl(s, st.left);
+    document.getElementById("nf-ex-lbl-after").textContent = lbl(s, "sem");
+    document.getElementById("nf-ex-input").src = file(s, "input");
+    document.getElementById("nf-ex-input-cap").textContent = "Input, " + s.label.replace(/ \d$/, "");
+    /* the input frame and the two views the slider is not showing */
+    document.getElementById("nf-ex-rest").innerHTML = [["input", "Input, " + s.label.replace(/ \d$/, "")]].concat(LEFT.filter(function (l) { return l[0] !== st.left; })).map(function (l) {
+      var e = epe(s, l[0]);
+      return "<figure><img src=\"" + file(s, l[0]) + "\" alt=\"" + l[1] + "\"><figcaption><span>" + (l[0] === "gt" || l[0] === "input" ? l[1] : NAME[st.n] + ", " + l[1]) + "</span>" +
+        (e === undefined ? "" : "<b>" + e.toFixed(2) + " EPE</b>") + "</figcaption></figure>";
+    }).join("");
+    var e = s.e[st.n];
+    document.getElementById("nf-ex-epe").innerHTML =
+      "<div><b>" + e[0].toFixed(2) + "</b><span>FP32 EPE</span></div>" +
+      "<div class=\"is-lin\"><b>" + e[1].toFixed(2) + "</b><span>INT4 EPE, linear output layer</span></div>" +
+      "<div class=\"is-ours\"><b>" + e[2].toFixed(2) + "</b><span>INT4 EPE, SEM</span></div>";
+    document.getElementById("nf-ex-note").innerHTML = "On this pair, SEM lowers the INT4 error of " + NAME[st.n].replace(" (Ours)", "") + " " +
+      (e[1] / e[2]).toFixed(1) + "\u00D7, from " + e[1].toFixed(2) + " to " + e[2].toFixed(2) + " EPE.";
+    preload(s);
+  }
+  draw();
+  SC.forEach(function (s, i) { if (i) setTimeout(function () { preload(s); }, 1500 + 400 * i); });
+})();
+</script>
 
 <div id="results"></div>
 
@@ -682,7 +942,9 @@ With 86% of its weights in 4 bits, NibbleFlow loses less than one pixel of EPE a
 
 INT4 flow into the same pose estimator, no depth. NibbleFlow has the lowest ATE on **7 of 11** sequences.
 
+<div class="nf-paper">
 {% figure src="static/videos/vo_trajectories.mp4", poster="static/videos/vo_trajectories.jpg", alt="Animation of the estimated visual odometry trajectories of NibbleFlow, EdgeFlowNet and NanoFlowNet being drawn against the ground truth on two UZH-FPV flights and two TartanAir trajectories, next to the input frames", caption="Trajectories drawn as each sequence progresses, against the ground truth (black)." %}
+</div>
 
 {# Static trajectory figure, hidden for now. Remove this comment wrapper to show it again.
 {% figure src="static/images/vo_traj.png", alt="Estimated trajectories of NibbleFlow, EdgeFlowNet and NanoFlowNet against the ground truth on two UZH-FPV flights and two TartanAir trajectories", caption="**Visual odometry trajectories from optical flow alone with the INT4 models.** Estimated paths of NibbleFlow (orange), EdgeFlowNet (blue) and NanoFlowNet (purple) against the ground truth (black) for two UZH-FPV flights (a, b) and two TartanAir trajectories (c, d). NibbleFlow has the lowest ATE on all four and keeps the shape of the loops and of the turns, EdgeFlowNet keeps the shape but drifts further from the ground truth path, and the path of NanoFlowNet jitters and leaves it." %}
