@@ -66,6 +66,8 @@ bibtex: |
 
 /* tighter space above the section headings on this page */
 .content.page-content h2:not(:first-child) { margin-top: 2.25rem; }
+/* subsection headings and their one-line intros, centred like the section headings */
+.content.page-content h3, .content.page-content h3 + p { text-align: center; }
 
 /* ---- Four results under the teaser --------------------------------------- */
 .content.page-content .nf-facts {
@@ -222,10 +224,10 @@ bibtex: |
       var nm = el("text", { x: L - 12, y: y + 4.5, "text-anchor": "end", "font-size": narrow ? 12 : 13.5, "font-weight": 800, style: ours ? "fill:var(--rb-sem-text)" : "" }, svg, d[0]);
       if (d[1].indexOf("iter") >= 0) el("tspan", { "font-weight": 400, class: "tf-muted" }, nm, narrow ? "-" + d[1].split(" ")[0] : " (" + d[1].split(",")[0] + ")");
       /* the arrow: a wide translucent band from linear to SEM, a line and an explicit head touching the SEM dot */
-      var hx = sx(m) + 8, room = (sx(a) - 7) - hx, hl = Math.min(narrow ? 9 : 12, room), hw = 0.62 * hl;
-      el("line", { x1: sx(a), x2: sx(m), y1: y, y2: y, style: "stroke:var(--sem)", "stroke-opacity": 0.18, "stroke-width": narrow ? 10 : 13, "stroke-linecap": "round" }, svg);
-      if (room > hl + 2) el("line", { x1: sx(a) - 7, x2: hx + hl - 1, y1: y, y2: y, style: "stroke:var(--sem)", "stroke-width": 3 }, svg);
-      if (hl >= 6) el("polygon", { points: hx + "," + y + " " + (hx + hl) + "," + (y - hw) + " " + (hx + hl) + "," + (y + hw), style: "fill:var(--sem)" }, svg);
+      var hx = sx(m) + 8, room = (sx(a) - 7) - hx, hl = Math.min(narrow ? 7 : 8, room), hw = 0.6 * hl;
+      el("line", { x1: sx(a), x2: sx(m), y1: y, y2: y, style: "stroke:var(--sem)", "stroke-opacity": 0.16, "stroke-width": narrow ? 7 : 8, "stroke-linecap": "round" }, svg);
+      if (room > hl + 2) el("line", { x1: sx(a) - 7, x2: hx + hl - 1, y1: y, y2: y, style: "stroke:var(--sem)", "stroke-width": 2 }, svg);
+      if (hl >= 5) el("polygon", { points: hx + "," + y + " " + (hx + hl) + "," + (y - hw) + " " + (hx + hl) + "," + (y + hw), style: "fill:var(--sem)" }, svg);
       var c0 = el("circle", { cx: sx(f), cy: y, r: 5.5, style: "fill:var(--nf-f32)" }, svg); el("title", {}, c0, d[0] + " FP32: " + f.toFixed(2));
       var c1 = el("circle", { cx: sx(a), cy: y, r: 6, style: "fill:var(--rb-lin-bottom)" }, svg); el("title", {}, c1, d[0] + " 4-bit, linear: " + a.toFixed(2));
       var c2 = el("circle", { cx: sx(m), cy: y, r: 6.5, style: "fill:var(--sem)", stroke: "var(--pp-surface)", "stroke-width": 1.5 }, svg); el("title", {}, c2, d[0] + " 4-bit, SEM: " + m.toFixed(2));
@@ -854,10 +856,10 @@ RAFT-small iterates a GRU at a single scale, RAPIDFlow refines from coarse to fi
       cuts.push(100 * (a - s) / a);
       el("text", { x: L - 10, y: y + 4.5, "text-anchor": "end", "font-size": 13 }, svg, n);
       /* arrow from the linear version to SEM: a light band, a line and a head touching the SEM dot */
-      var hx = sx(s) + 8, room = (sx(a) - 8) - hx, hl = Math.min(12, room), hw = 0.62 * hl;
-      el("line", { x1: sx(a), x2: sx(s), y1: y, y2: y, style: "stroke:var(--sem)", "stroke-opacity": 0.18, "stroke-width": 13, "stroke-linecap": "round" }, svg);
-      if (room > hl + 2) el("line", { x1: sx(a) - 8, x2: hx + hl - 1, y1: y, y2: y, style: "stroke:var(--sem)", "stroke-width": 3 }, svg);
-      if (hl >= 7) el("polygon", { points: hx + "," + y + " " + (hx + hl) + "," + (y - hw) + " " + (hx + hl) + "," + (y + hw), style: "fill:var(--sem)" }, svg);
+      var hx = sx(s) + 8, room = (sx(a) - 8) - hx, hl = Math.min(8, room), hw = 0.6 * hl;
+      el("line", { x1: sx(a), x2: sx(s), y1: y, y2: y, style: "stroke:var(--sem)", "stroke-opacity": 0.16, "stroke-width": 8, "stroke-linecap": "round" }, svg);
+      if (room > hl + 2) el("line", { x1: sx(a) - 8, x2: hx + hl - 1, y1: y, y2: y, style: "stroke:var(--sem)", "stroke-width": 2 }, svg);
+      if (hl >= 6) el("polygon", { points: hx + "," + y + " " + (hx + hl) + "," + (y - hw) + " " + (hx + hl) + "," + (y + hw), style: "fill:var(--sem)" }, svg);
       var tk = el("line", { x1: sx(f), x2: sx(f), y1: y - 9, y2: y + 9, stroke: "var(--tf-ref)", "stroke-width": 2.5, "stroke-linecap": "round" }, svg);
       el("title", {}, tk, n + " FP32: " + f.toFixed(2));
       var c1 = el("circle", { cx: sx(a), cy: y, r: 6.5, fill: "var(--rb-lin-bottom)" }, svg); el("title", {}, c1, n + " INT4, linear: " + a.toFixed(2));
