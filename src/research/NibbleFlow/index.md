@@ -342,7 +342,7 @@ This efficiency comes at a price, since these accelerators execute only a **stat
 
 {# Previous caption: **(a)** No warp: each level correlates along fixed directions, and the flow is refined coarse to fine from zero. **(b)** One SEM update block, shared across the levels except its first layer. #}
 <div class="nf-paper">
-{% figure src="static/images/architecture.png", alt="NibbleFlow architecture: features at 1/8, 1/16 and 1/32 are correlated along fixed directions without warping, and one shared SEM update block refines the flow coarse to fine", caption="**(a)** No warp: fixed-direction correlation, coarse to fine from zero. **(b)** Shared SEM update block across levels, except its first layer." %}
+{% figure src="static/images/architecture.svg", alt="NibbleFlow architecture: features at 1/8, 1/16 and 1/32 are correlated along fixed directions without warping, and one shared SEM update block refines the flow coarse to fine", caption="**(a)** No warp: fixed-direction correlation, coarse to fine from zero. **(b)** Shared SEM update block across levels, except its first layer. Click to enlarge." %}
 </div>
 
 <style>
@@ -355,7 +355,16 @@ This efficiency comes at a price, since these accelerators execute only a **stat
   border-radius: var(--pp-radius-lg);
   box-shadow: 0 12px 34px var(--pp-shadow);
 }
+.content .nf-paper img[src$=".svg"] { cursor: zoom-in; }
 </style>
+
+<script>
+/* the architecture figure is a vector image: a click opens it full size in a new tab */
+document.querySelectorAll('.nf-paper img[src$=".svg"]').forEach(function (img) {
+  img.title = "Open full size";
+  img.addEventListener("click", function () { window.open(img.src, "_blank", "noopener"); });
+});
+</script>
 
 {# Hidden for now.
 NibbleFlow compiles to **a single static graph** and runs on a Hailo-8 with **86% of its weights in 4 bits**.
