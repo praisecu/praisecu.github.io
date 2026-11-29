@@ -29,8 +29,8 @@ links:
 
 teaser:
   image: static/images/teaser.png
-  alt: "Flow of RAFT-small, RAPIDFlow and NibbleFlow on a Sintel clean pair in FP32, with 4-bit weights and a linear output layer, and with 4-bit weights and SEM, next to a chart of Sintel clean EPE for five networks"
-  caption: "**SEM improves every network with 4-bit weights.** One Sintel clean pair (ambush_7) in FP32, 4-bit linear and 4-bit SEM. The 4-bit results use 4-bit weights and 8-bit activations; NibbleFlow with SEM runs as INT4 on the Hailo-8. The FP32 panels of RAFT-small and RAPIDFlow use SEM."
+  alt: "Flow of RAFT-small, RAPIDFlow and NibbleFlow on a Sintel clean pair in FP32, with 4-bit weights and a linear output layer, and with 4-bit weights and SEM, with FP32 marked as running on a PC and the 4-bit columns on the Hailo-8"
+  caption: "**Swap one layer, keep the flow.** With 4-bit weights, the linear output layer degrades every network. SEM recovers most of the FP32 accuracy, and NibbleFlow with SEM runs on the Hailo-8."
 
 math: true
 
