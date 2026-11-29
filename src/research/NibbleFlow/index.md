@@ -17,15 +17,21 @@ affiliations:
   - Perception, Robotics, AI and Sensing (PRAISe) Lab, University of Colorado Boulder
 
 links:
-  - text: Paper
-    url: static/NibbleFlow.pdf
-    icon: fas fa-file-pdf
-  - text: Interactive
-    url: "#compare"
-    icon: fas fa-sliders
+  - text: arXiv (Coming Soon)
+    url: "#coming-soon"
+    icon: ai ai-arxiv
   - text: Results
     url: "#results"
     icon: fas fa-chart-line
+  - text: BibTeX
+    url: "#BibTeX"
+    icon: fas fa-quote-right
+  - text: Code (Coming Soon)
+    url: "#coming-soon"
+    icon: fab fa-github
+  - text: Video (Coming Soon)
+    url: "#coming-soon"
+    icon: fab fa-youtube
 
 teaser:
   image: static/images/teaser.png
@@ -297,7 +303,7 @@ Accurate optical flow relies on iterative refinement, yet the edge accelerators 
 .nf-mot-k{display:block;font-size:.7rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--pp-muted);margin-bottom:.3rem}
 .nf-mot-h{display:block;font-weight:800;font-size:1.05rem;line-height:1.3;margin-bottom:.35rem}
 .nf-mot-card p{margin:0;font-size:.92rem;line-height:1.5}
-.nf-mot-arrow{align-self:center;font-size:1.4rem;color:var(--pp-muted)}
+.nf-mot-arrow{align-self:center;display:flex;align-items:center;justify-content:center;color:var(--pp-gold)}.nf-mot-arrow svg{display:block;width:34px;height:20px}
 .nf-mot-goal{padding:.85rem 1.1rem;font-size:1.15rem;border:2px solid var(--pp-gold);border-radius:12px;background:var(--pp-gold-tint);color:var(--pp-ink);font-weight:700;text-align:center}
 @media (max-width:760px){.nf-mot{grid-template-columns:1fr}.nf-mot-arrow{transform:rotate(90deg);justify-self:center}}
 </style>
@@ -306,14 +312,14 @@ Accurate optical flow relies on iterative refinement, yet the edge accelerators 
 
 <div class="nf-mot">
 <div class="nf-mot-card"><span class="nf-mot-k">The method</span><span class="nf-mot-h">Iterative Refinement</span><p>Gives the most accurate optical flow, for odometry, tracking and navigation.</p></div>
-<div class="nf-mot-arrow" aria-hidden="true">→</div>
+<div class="nf-mot-arrow" aria-hidden="true"><svg viewBox="0 0 34 20"><path d="M2 10H24" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/><path d="M21 3.5 32 10 21 16.5Z" fill="currentColor"/></svg></div>
 <div class="nf-mot-card"><span class="nf-mot-k">The hardware</span><span class="nf-mot-h">Edge AI Accelerators</span><p>Small robots use chips such as the Hailo-8: a static integer graph, with all weights on chip, often at 4 bits.</p></div>
 {# Separate hardware and constraint cards, hidden for now.
 <div class="nf-mot-card"><span class="nf-mot-k">The hardware</span><span class="nf-mot-h">Edge AI Accelerators</span><p>Small robots use chips such as the Hailo-8, which run only a static integer graph.</p></div>
-<div class="nf-mot-arrow" aria-hidden="true">→</div>
+<div class="nf-mot-arrow" aria-hidden="true"><svg viewBox="0 0 34 20"><path d="M2 10H24" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/><path d="M21 3.5 32 10 21 16.5Z" fill="currentColor"/></svg></div>
 <div class="nf-mot-card"><span class="nf-mot-k">The constraint</span><span class="nf-mot-h">4-Bit Weights</span><p>All weights must fit in the small on-chip memory, often at 4 bits.</p></div>
 #}
-<div class="nf-mot-arrow" aria-hidden="true">→</div>
+<div class="nf-mot-arrow" aria-hidden="true"><svg viewBox="0 0 34 20"><path d="M2 10H24" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/><path d="M21 3.5 32 10 21 16.5Z" fill="currentColor"/></svg></div>
 <div class="nf-mot-card"><span class="nf-mot-k">The gap</span><span class="nf-mot-h">Accuracy Lost at 4 Bits</span><p>Iterative networks degrade sharply at 4 bits, and current edge networks offer no accurate alternative.</p></div>
 </div>
 
