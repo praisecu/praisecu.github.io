@@ -364,6 +364,19 @@ SEM drops into **any network that refines its flow by increments**: swap its lin
 
 ## See the difference
 
+Drag the slider. Both sides are the same network in INT4, with its linear output layer or with SEM, on one Sintel final pair from Fig. 3 of the paper, with the EPE of the pair.
+
+{% grid items="static/images/panel_cave2_input.jpg, static/images/panel_cave2_gt.jpg", captions="Input frame (Sintel final) | Ground truth flow", columns=2 %}
+
+### RAPIDFlow with 4-bit weights
+
+{% compare before="static/images/panel_cave2_rapid_linear.jpg", after="static/images/panel_cave2_rapid_sem.jpg", before_label="Linear · 5.99 EPE", after_label="SEM · 1.28 EPE" %}
+
+### NibbleFlow with 4-bit weights
+
+{% compare before="static/images/panel_cave2_nibble_linear.jpg", after="static/images/panel_cave2_nibble_sem.jpg", before_label="Linear · 8.46 EPE", after_label="SEM · 1.59 EPE" %}
+
+{# Previous example (Sintel clean temple_2 frame_0040), hidden for now. Remove this comment wrapper to show it again.
 Drag the slider. Both sides are the same network in INT4, with its linear output layer or with SEM, on one Sintel clean pair from Fig. 3 of the paper, with the EPE of the pair.
 
 {% grid items="static/images/panel_input.jpg, static/images/panel_gt.jpg", captions="Input frame (Sintel clean) | Ground truth flow", columns=2 %}
@@ -375,6 +388,7 @@ Drag the slider. Both sides are the same network in INT4, with its linear output
 ### NibbleFlow with 4-bit weights
 
 {% compare before="static/images/panel_nibble_linear.jpg", after="static/images/panel_nibble_sem.jpg", before_label="Linear · 6.51 EPE", after_label="SEM · 1.41 EPE" %}
+#}
 
 {% figure src="static/images/qualitative.jpg", alt="Grid of flow fields from RAPIDFlow, RAFT-small, IRR-PWC and NibbleFlow on Sintel clean, Sintel final and FlyingChairs, each in FP32, linear INT4 and SEM INT4", caption="**The linear output layer and SEM in four iterative flow networks.** Each network is shown in FP32 and in INT4, with its linear output layer or with SEM, and the EPE of the pair is given in each panel. With the linear layer, every network loses much of the flow in INT4, whereas with SEM the flow stays close to FP32." %}
 
