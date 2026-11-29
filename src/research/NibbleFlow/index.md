@@ -98,32 +98,65 @@ Optical flow underpins visual odometry, structure from motion, tracking and navi
 This efficiency comes at a price, since these accelerators execute only a **static graph with integer weights** and keep all weights in the memory on the chip, which often leaves **only 4 bits per weight**. Under such quantization, iterative flow networks lose much of their accuracy, while the networks that were designed for these chips are far less accurate to begin with. As a result, accurate optical flow has remained out of reach on the very hardware that needs it.
 #}
 
-## The problem lives in one layer
+## NibbleFlow
 
+{# Previous caption: **(a)** No warp: each level correlates along fixed directions, and the flow is refined coarse to fine from zero. **(b)** One SEM update block, shared across the levels except its first layer. #}
+{% figure src="static/images/architecture.png", alt="NibbleFlow architecture: features at 1/8, 1/16 and 1/32 are correlated along fixed directions without warping, and one shared SEM update block refines the flow coarse to fine", caption="**(a)** No warp: fixed-direction correlation, coarse to fine from zero. **(b)** Shared SEM update block across levels, except its first layer." %}
+
+NibbleFlow compiles to **a single static graph** and runs on a Hailo-8 with **86% of its weights in 4 bits**.
+
+{# Longer text, hidden for now.
+NibbleFlow compiles to **a single static graph** and runs on a Hailo-8 with **0.51M parameters** and **86% of its weights in 4 bits**. It is quantized with the Hailo compiler and its quantization-aware fine-tuning, which uses no Sintel data.
+#}
+
+{# Previous caption and text, hidden for now. Remove this comment wrapper to show them again.
+{% figure src="static/images/architecture.png", alt="NibbleFlow architecture: features at 1/8, 1/16 and 1/32 are correlated along fixed directions without warping, and one shared SEM update block refines the flow coarse to fine", caption="**(a)** Features at 1/8, 1/16 and 1/32 are correlated along fixed directions, so nothing is warped, and the flow is refined coarse to fine from zero. **(b)** The SEM update block predicts each step as the product of a sign, an exponent and a mantissa." %}
+
+We build a network around SEM that an edge accelerator can run as **a single static graph**. Without a warp, each level correlates the two frames only along a few directions through each pixel, eight directions at 1/32, six at 1/16 and four at 1/8, and all three levels use **a single SEM update block** of width 96. NibbleFlow has **0.51M parameters** and runs on a Hailo-8 with **86% of its weights in 4 bits**. It is quantized with the Hailo compiler and its quantization-aware fine-tuning, which uses no Sintel data.
+#}
+
+{# Previous heading: The problem lives in one layer #}
+## <span class="sem">SEM</span>: a floating point step
+
+<style>
+.nf-duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:1.3rem 0}
+.nf-duo-card{padding:1rem 1.15rem;border:1px solid var(--pp-border);border-radius:12px;background:rgba(207,170,70,.12)}
+.nf-duo-card.is-ours{border:2px solid var(--sem);background:rgba(34,112,47,.07)}
+.nf-duo-k{display:block;font-size:.7rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--pp-muted)}
+.nf-duo-h{display:block;font-weight:800;font-size:1.1rem;margin:.15rem 0 .4rem}
+.nf-duo-card.is-ours .nf-duo-h{color:var(--sem)}
+.nf-duo-eq{display:block;margin:.1rem 0 .55rem;padding:.15rem 0;overflow-x:auto;overflow-y:hidden}
+.nf-duo-card p{margin:0;font-size:.95rem;line-height:1.55}
+@media (max-width:768px){.nf-duo{grid-template-columns:1fr}}
+</style>
+
+Refinement needs steps of very different sizes: at the first step of our coarsest level alone, they span **seven octaves**, from $$2^{-6}$$ to $$2^{1}$$ pixels.
+
+<div class="nf-duo">
+<div class="nf-duo-card"><span class="nf-duo-k">Linear output layer</span><span class="nf-duo-h">Fixed point step</span><span class="nf-duo-eq">$$\Delta = g$$</span><p>Its error is absolute, so the smallest accurate step and the largest output fix a range of constant width. <strong>At 4 bits, rounding swamps the small steps, and the error accumulates over the iterations.</strong></p></div>
+<div class="nf-duo-card is-ours"><span class="nf-duo-k">SEM (Ours)</span><span class="nf-duo-h">Floating point step</span><span class="nf-duo-eq">$$\Delta = \tanh(a)\cdot E\cdot 2\sigma(b)$$<br>$$E=\textstyle\sum_k \pi_k 2^{k},\quad \boldsymbol{\pi}=\mathrm{softmax}(\boldsymbol{\ell})$$</span><p>The exponent $$E$$ mixes powers of two, so an error is relative: steps of $$2^{-6}$$ and $$2^{1}$$ pixels are equally precise. <strong>This makes the step robust to 4-bit quantization: rounding perturbs each step only in proportion to its size.</strong></p></div>
+</div>
+
+{# Paragraph version, hidden for now.
 Refinement needs steps of very different sizes: the first iterations cover most of the motion, the last ones only polish it. At the first step of our coarsest level alone, they span **seven octaves**, from $$2^{-6}$$ to $$2^{1}$$ pixels.
+#}
 
 {# Longer text, hidden for now.
 Refinement asks one output layer for steps of very different sizes. The first iterations must cover most of the motion, while the last ones only polish it. At the first step of our coarsest level alone, the needed steps span **seven octaves**, from $$2^{-6}$$ to $$2^{1}$$ pixels.
 #}
 
+{# Paragraph version, hidden for now.
 A linear output layer represents a step the way a **fixed point** number represents a value: its absolute error sets the smallest step it can output accurately, and its largest output sets the largest step, so the range of accurate steps has a fixed width.
+#}
 
 {# Longer text, hidden for now.
 A standard linear output head represents a step the way a **fixed point** number represents a value. Its error is absolute, so this error decides the smallest step the head can take accurately, while the largest value of the last layer decides the largest one. The window of accurate steps therefore has a fixed width.
 #}
 
-<figure class="media-figure range-figure">
-<div class="range-bars" role="img" aria-label="Measured range of one step. Linear update, 0.013 to 0.66 pixels, a 49 times range. SEM, 0.008 to 1.07 pixels, a 128 times range.">
-<div class="rb-name">Linear</div>
-<div class="rb-track rb-linear" style="--lo:-6.3;--hi:-0.6"><span class="rb-end rb-end-a">0.013 px</span><div class="rb-bar"><span>49× Range</span></div><span class="rb-end rb-end-b">0.66 px</span></div>
-<div class="rb-name rb-name-sem">SEM (Ours)</div>
-<div class="rb-track rb-sem" style="--lo:-6.9;--hi:0.1"><span class="rb-end rb-end-a">0.008 px</span><div class="rb-bar"><span>128× Range</span></div><span class="rb-end rb-end-b">1.07 px</span></div>
-</div>
-<figcaption><strong>Measured dynamic range of one step.</strong> At the first step of the 1/32 level, the linear update saturates below one pixel and covers only 5.6 octaves, a 49× range of step sizes, whereas SEM follows the needed step from 2<sup>−6.9</sup> to 2<sup>0.1</sup> pixels, 7.0 octaves or a 128× range, which matches the span of its exponents.</figcaption>
-</figure>
 
-## <span class="sem">SEM</span>: a floating point step
+{# Previous heading: SEM: a floating point step (now merged into the section above) #}
 
+{# Paragraph version, hidden for now.
 A floating point number escapes this limit because it stores the order of magnitude separately from the significant digits. SEM lets the update block do the same. For each flow component, it predicts a sign logit $$a$$, exponent logits $$\boldsymbol{\ell}$$ over powers of two, and a mantissa logit $$b$$, and the step is their product:
 
 $$
@@ -134,6 +167,18 @@ E = \sum_{k=k_{\min}}^{k_{\max}} \pi_k\, 2^{k}, \qquad \boldsymbol{\pi} = \mathr
 $$
 
 Because the step is a product, the outputs set its **logarithm**, so an error in them is a **relative** error: a step of $$2^{-6}$$ pixels and one of $$2^{2}$$ pixels are equally precise.
+#}
+
+<figure class="media-figure range-figure">
+<div class="range-bars" role="img" aria-label="Measured range of one step. Linear update, 0.013 to 0.66 pixels, a 49 times range. SEM, 0.008 to 1.07 pixels, a 128 times range.">
+<div class="rb-name">Linear</div>
+<div class="rb-track rb-linear" style="--lo:-6.3;--hi:-0.6"><span class="rb-end rb-end-a">0.013 px</span><div class="rb-bar"><span>49× Range</span></div><span class="rb-end rb-end-b">0.66 px</span></div>
+<div class="rb-name rb-name-sem">SEM (Ours)</div>
+<div class="rb-track rb-sem" style="--lo:-6.9;--hi:0.1"><span class="rb-end rb-end-a">0.008 px</span><div class="rb-bar"><span>128× Range</span></div><span class="rb-end rb-end-b">1.07 px</span></div>
+</div>
+<figcaption><strong>Measured range of one step</strong> at the first step of the 1/32 level.</figcaption>
+{# Previous caption: <figcaption><strong>Measured dynamic range of one step.</strong> At the first step of the 1/32 level, the linear update saturates below one pixel and covers only 5.6 octaves, a 49× range of step sizes, whereas SEM follows the needed step from 2<sup>−6.9</sup> to 2<sup>0.1</sup> pixels, 7.0 octaves or a 128× range, which matches the span of its exponents.</figcaption> #}
+</figure>
 
 {# Longer text, hidden for now.
 Taking the logarithm turns the product into a sum, so the network's outputs set the **logarithm** of the step. An error in them becomes a **relative** error of the step, and a step of $$2^{-6}$$ pixels and a step of $$2^{2}$$ pixels are taken with the same relative precision.
@@ -149,22 +194,6 @@ Taking the logarithm turns the product into a sum, so the network's outputs set 
 
 {# Hidden for now: the SEM-in-existing-networks section shows this.
 SEM drops into **any network that refines its flow by increments**: swap its linear output layer, then train as usual.
-#}
-
-## NibbleFlow
-
-{% figure src="static/images/architecture.png", alt="NibbleFlow architecture: features at 1/8, 1/16 and 1/32 are correlated along fixed directions without warping, and one shared SEM update block refines the flow coarse to fine", caption="**(a)** No warp: each level correlates along fixed directions, and the flow is refined coarse to fine from zero. **(b)** One SEM update block, shared across the levels except its first layer." %}
-
-NibbleFlow compiles to **a single static graph** and runs on a Hailo-8 with **86% of its weights in 4 bits**.
-
-{# Longer text, hidden for now.
-NibbleFlow compiles to **a single static graph** and runs on a Hailo-8 with **0.51M parameters** and **86% of its weights in 4 bits**. It is quantized with the Hailo compiler and its quantization-aware fine-tuning, which uses no Sintel data.
-#}
-
-{# Previous caption and text, hidden for now. Remove this comment wrapper to show them again.
-{% figure src="static/images/architecture.png", alt="NibbleFlow architecture: features at 1/8, 1/16 and 1/32 are correlated along fixed directions without warping, and one shared SEM update block refines the flow coarse to fine", caption="**(a)** Features at 1/8, 1/16 and 1/32 are correlated along fixed directions, so nothing is warped, and the flow is refined coarse to fine from zero. **(b)** The SEM update block predicts each step as the product of a sign, an exponent and a mantissa." %}
-
-We build a network around SEM that an edge accelerator can run as **a single static graph**. Without a warp, each level correlates the two frames only along a few directions through each pixel, eight directions at 1/32, six at 1/16 and four at 1/8, and all three levels use **a single SEM update block** of width 96. NibbleFlow has **0.51M parameters** and runs on a Hailo-8 with **86% of its weights in 4 bits**. It is quantized with the Hailo compiler and its quantization-aware fine-tuning, which uses no Sintel data.
 #}
 
 <div id="compare"></div>
