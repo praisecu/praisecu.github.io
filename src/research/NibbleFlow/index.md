@@ -1067,8 +1067,10 @@ Dense flow on a small robot is rarely the end product, so we test whether the ra
 <p class="table-note">Absolute trajectory error after SE(3) alignment, unweighted mean over the sequences. NibbleFlow has the lowest ATE on seven of the eleven sequences, EdgeFlowNet on four and NanoFlowNet on none.</p>
 #}
 
+{# Beyond Optical Flow, hidden for now.
 ## Beyond Optical Flow
 
 We believe that the same principle applies to **any iterative regressor that must run in fixed point arithmetic**, such as depth or disparity refinement. We will release our code and trained checkpoints upon acceptance.
+#}
 
 Contact: [xiaoao.song@colorado.edu](mailto:xiaoao.song@colorado.edu), [chahat.singh@colorado.edu](mailto:chahat.singh@colorado.edu)
