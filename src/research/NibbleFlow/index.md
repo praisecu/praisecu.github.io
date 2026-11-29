@@ -64,6 +64,9 @@ bibtex: |
   --nf-base: #9a9a92;
 }
 
+/* tighter space above the section headings on this page */
+.content.page-content h2:not(:first-child) { margin-top: 2.25rem; }
+
 /* ---- Four results under the teaser --------------------------------------- */
 .content.page-content .nf-facts {
   display: grid;
