@@ -372,7 +372,7 @@ We build a network around SEM that an edge accelerator can run as **a single sta
 #}
 
 {# Previous heading: The problem lives in one layer #}
-## <span class="sem">SEM</span>: A Floating Point Step
+## <span class="sem">SEM</span>: <span class="sem">S</span>ign-<span class="sem">E</span>xponent-<span class="sem">M</span>antissa Refinement
 
 <style>
 .nf-duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:1.3rem 0}
