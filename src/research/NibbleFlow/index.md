@@ -42,10 +42,13 @@ math: true
 
 bibtex: |
   @misc{song2026nibbleflow,
-    title  = {NibbleFlow: Sign-Exponent-Mantissa Refinement for 4-Bit Optical Flow},
-    author = {Song, Xiao'ao and Singh, Chahat Deep},
-    year   = {2026},
-    url    = {https://www.praisecu.com/research/NibbleFlow}
+    title         = {NibbleFlow: Sign-Exponent-Mantissa Refinement for 4-Bit Optical Flow},
+    author        = {Song, Xiao'ao and Singh, Chahat Deep},
+    year          = {2026},
+    eprint        = {2611.35978},
+    archivePrefix = {arXiv},
+    primaryClass  = {cs.CV},
+    url           = {https://arxiv.org/abs/2611.35978}
   }
 ---
 
