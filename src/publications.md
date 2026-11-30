@@ -13,21 +13,27 @@ publications:
     year: 2026
     image: "/research/UltimateFlow/static/images/card.jpg"
     primary_url: "/research/UltimateFlow"
-    venue: "Preprint | arXiv coming soon"
+    venue: "Preprint"
     authors: "Chahat Deep Singh"
     links:
       - label: Project
         type: project
         url: "/research/UltimateFlow"
+      - label: PDF
+        type: pdf
+        url: "https://arxiv.org/abs/2611.36861"
       - label: Video
         type: video
         url: "/research/UltimateFlow#video"
     bibtex: |
       @misc{singh2026ultimateflow,
-        title  = {UltimateFlow: Frame-Guided Event Optical Flow with Depth Foundation Priors},
-        author = {Singh, Chahat Deep},
-        year   = {2026},
-        url    = {https://www.praisecu.com/research/UltimateFlow}
+        title         = {UltimateFlow: Frame-Guided Event Optical Flow with Depth Foundation Priors},
+        author        = {Singh, Chahat Deep},
+        year          = {2026},
+        eprint        = {2611.36861},
+        archivePrefix = {arXiv},
+        primaryClass  = {cs.CV},
+        url           = {https://arxiv.org/abs/2611.36861}
       }
 
   - title: "NibbleFlow: Sign-Exponent-Mantissa Refinement for 4-Bit Optical Flow"

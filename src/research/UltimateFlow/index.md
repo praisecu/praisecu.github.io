@@ -15,8 +15,8 @@ affiliations:
 affiliations_html: '<a href="/"><b>P</b>erception, <b>R</b>obotics, <b>AI</b> and <b>S</b>ensing (<b>PRAISe</b>) Lab</a><br><a href="https://www.colorado.edu/" target="_blank" rel="noopener">University of Colorado Boulder</a>'
 
 links:
-  - text: arXiv (Coming Soon)
-    url: "#coming-soon"
+  - text: arXiv
+    url: https://arxiv.org/pdf/2611.36861
     icon: ai ai-arxiv
   - text: Results
     url: "#results"
@@ -37,10 +37,13 @@ extra_js: [static/uflow.js]
 
 bibtex: |
   @misc{singh2026ultimateflow,
-    title  = {UltimateFlow: Frame-Guided Event Optical Flow with Depth Foundation Priors},
-    author = {Singh, Chahat Deep},
-    year   = {2026},
-    url    = {https://www.praisecu.com/research/UltimateFlow}
+    title         = {UltimateFlow: Frame-Guided Event Optical Flow with Depth Foundation Priors},
+    author        = {Singh, Chahat Deep},
+    year          = {2026},
+    eprint        = {2611.36861},
+    archivePrefix = {arXiv},
+    primaryClass  = {cs.CV},
+    url           = {https://arxiv.org/abs/2611.36861}
   }
 ---
 
