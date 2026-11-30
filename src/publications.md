@@ -43,7 +43,7 @@ publications:
         url: "/research/NibbleFlow"
       - label: PDF
         type: pdf
-        url: "/research/NibbleFlow/static/NibbleFlow.pdf"
+        url: "https://arxiv.org/abs/2611.35978"
       - label: Video
         type: video
         url: "https://www.youtube.com/watch?v=bh8htAmPzB4"
