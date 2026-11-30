@@ -37,11 +37,11 @@ publications:
       }
 
   - title: "NibbleFlow: Sign-Exponent-Mantissa Refinement for 4-Bit Optical Flow"
-    date: "Preprint · Nov 2026"
+    date: "arXiv · Nov 2026"
     year: 2026
     image: "/research/NibbleFlow/static/images/card.jpg"
     primary_url: "/research/NibbleFlow"
-    venue: "Preprint"
+    venue: "arXiv preprint arXiv:2611.35978"
     authors: "Xiao'ao Song, Chahat Deep Singh"
     links:
       - label: Project
