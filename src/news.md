@@ -18,13 +18,13 @@ news:
     description: "The UltimateFlow preprint, which guides an event camera optical flow network with RGB frames and depth foundation priors, is now available on arXiv."
 
   - title: "NibbleFlow: 4-Bit Optical Flow | Preprint Available"
-    date: Nov 24, 2026
-    date_iso: 2026-11-24
+    date: Nov 26, 2026
+    date_iso: 2026-11-26
     image: /research/NibbleFlow/static/images/card-home.jpg
     image_alt: A Sintel frame beside NibbleFlow's 4-bit optical flow with a linear output layer and with SEM
     url: /research/NibbleFlow
     external: false
-    description: "The NibbleFlow preprint, whose sign-exponent-mantissa refinement keeps optical flow accurate with 4-bit weights, is now available on arXiv."
+    description: "The NibbleFlow preprint, whose sign-exponent-mantissa refinement keeps optical flow accurate with 4-bit weights, is now available on arXiv (2611.35978)."
 
   - title: "TinyFlow: Warp-Free Edge Optical Flow | Preprint Available"
     date: Oct 23, 2026

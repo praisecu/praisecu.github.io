@@ -18,7 +18,7 @@ affiliations:
 
 links:
   - text: arXiv
-    url: https://arxiv.org/pdf/2611.35978
+    url: https://arxiv.org/abs/2611.35978
     icon: ai ai-arxiv
   - text: Results
     url: "#results"
