@@ -201,11 +201,11 @@ The lab's cards split the image with white diagonals into the input and the resu
 
 ```yaml
   - title: "YourMethod: Full Paper Title"
-    date: "Preprint · Nov 2026"
+    date: "arXiv · Nov 2026"
     year: 2026
     image: "/research/YourMethod/static/images/card.jpg"
     primary_url: "/research/YourMethod"
-    venue: "Preprint"
+    venue: "arXiv:<id>"
     authors: "First Author, Second Author"
     links:
       - label: Project
@@ -216,17 +216,17 @@ The lab's cards split the image with white diagonals into the input and the resu
         url: "https://arxiv.org/abs/<id>"
 ```
 
-**News item** (in `src/news.md`): the title names the method and what it does in three or four words, then what happened, e.g. `"TinyFlow: Warp-Free Edge Optical Flow | Preprint Available"`. The description has no author names, and the item links to the project page.
+**News item** (in `src/news.md`): the title names the method and what it does in three or four words, then what happened, e.g. `"TinyFlow: Warp-Free Edge Optical Flow | Now on arXiv"`. The description has no author names, and the item links to the project page.
 
 ```yaml
-  - title: "YourMethod: Three-Word Topic | Preprint Available"
+  - title: "YourMethod: Three-Word Topic | Now on arXiv"
     date: Nov 24, 2026
     date_iso: 2026-11-24
     image: /research/YourMethod/static/images/card-home.jpg
     image_alt: What the image shows
     url: /research/YourMethod
     external: false
-    description: "The YourMethod preprint, which does X, is now available on arXiv."
+    description: "The YourMethod paper, which does X, is now available on arXiv (<id>)."
 ```
 
 ---
