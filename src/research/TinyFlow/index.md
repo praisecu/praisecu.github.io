@@ -42,12 +42,14 @@ teaser:
 math: true
 
 bibtex: |
-  @article{song2026tinyflow,
-    title   = {TinyFlow: Breaking the Warping Bottleneck for Edge Optical Flow},
-    author  = {Song, Xiao'ao and Singh, Chahat Deep},
-    journal = {arXiv preprint arXiv:2610.33338},
-    year    = {2026},
-    url     = {https://arxiv.org/abs/2610.33338}
+  @misc{song2026tinyflow,
+    title         = {TinyFlow: Breaking the Warping Bottleneck for Edge Optical Flow},
+    author        = {Song, Xiao'ao and Singh, Chahat Deep},
+    year          = {2026},
+    eprint        = {2610.33338},
+    archivePrefix = {arXiv},
+    primaryClass  = {cs.CV},
+    url           = {https://arxiv.org/abs/2610.33338}
   }
 ---
 

@@ -16,7 +16,7 @@ affiliations_html: '<a href="/"><b>P</b>erception, <b>R</b>obotics, <b>AI</b> an
 
 links:
   - text: arXiv
-    url: https://arxiv.org/pdf/2611.36861
+    url: https://arxiv.org/abs/2611.36861
     icon: ai ai-arxiv
   - text: Results
     url: "#results"

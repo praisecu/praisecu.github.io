@@ -9,11 +9,11 @@ permalink: /publications.html
 
 publications:
   - title: "UltimateFlow: Frame-Guided Event Optical Flow with Depth Foundation Priors"
-    date: "Preprint · Nov 2026"
+    date: "arXiv · Nov 2026"
     year: 2026
     image: "/research/UltimateFlow/static/images/card.jpg"
     primary_url: "/research/UltimateFlow"
-    venue: "Preprint"
+    venue: "arXiv:2611.36861"
     authors: "Chahat Deep Singh"
     links:
       - label: Project
@@ -41,7 +41,7 @@ publications:
     year: 2026
     image: "/research/NibbleFlow/static/images/card.jpg"
     primary_url: "/research/NibbleFlow"
-    venue: "arXiv preprint arXiv:2611.35978"
+    venue: "arXiv:2611.35978"
     authors: "Xiao'ao Song, Chahat Deep Singh"
     links:
       - label: Project
@@ -69,8 +69,7 @@ publications:
     year: 2026
     image: "/research/TinyFlow/static/images/card.jpg"
     primary_url: "https://arxiv.org/abs/2610.33338"
-    venue: "arXiv preprint arXiv:2610.33338"
-    bibtex_type: misc
+    venue: "arXiv:2610.33338"
     authors: "Xiao'ao Song, Chahat Deep Singh"
     links:
       - label: Project
@@ -82,6 +81,16 @@ publications:
       - label: Video
         type: video
         url: "https://www.youtube.com/watch?v=WbBBy93YdgQ"
+    bibtex: |
+      @misc{song2026tinyflow,
+        title         = {TinyFlow: Breaking the Warping Bottleneck for Edge Optical Flow},
+        author        = {Song, Xiao'ao and Singh, Chahat Deep},
+        year          = {2026},
+        eprint        = {2610.33338},
+        archivePrefix = {arXiv},
+        primaryClass  = {cs.CV},
+        url           = {https://arxiv.org/abs/2610.33338}
+      }
 
   - title: "Fold-to-Fit: Propeller Interaction and Control of a Coaxial-Bicopter Quadrotor"
     date: "IROS Workshop · Oct 2026"

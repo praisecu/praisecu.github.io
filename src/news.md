@@ -8,31 +8,31 @@ tags:
 
 news:
 
-  - title: "UltimateFlow: Frame-Guided Event Optical Flow | Preprint Available"
-    date: Nov 29, 2026
-    date_iso: 2026-11-29
+  - title: "UltimateFlow: Frame-Guided Event Optical Flow | Now on arXiv"
+    date: Nov 27, 2026
+    date_iso: 2026-11-27
     image: /research/UltimateFlow/static/images/card-home.jpg
     image_alt: A road after a tunnel exit, its events and the UltimateFlow optical flow estimate
     url: /research/UltimateFlow
     external: false
-    description: "The UltimateFlow preprint, which guides an event camera optical flow network with RGB frames and depth foundation priors, is now available on arXiv."
+    description: "The UltimateFlow paper, which guides an event camera optical flow network with RGB frames and depth foundation priors, is now available on arXiv (2611.36861)."
 
-  - title: "NibbleFlow: 4-Bit Optical Flow | Preprint Available"
+  - title: "NibbleFlow: 4-Bit Optical Flow | Now on arXiv"
     date: Nov 26, 2026
     date_iso: 2026-11-26
     image: /research/NibbleFlow/static/images/card-home.jpg
     image_alt: A Sintel frame beside NibbleFlow's 4-bit optical flow with a linear output layer and with SEM
     url: /research/NibbleFlow
     external: false
-    description: "The NibbleFlow preprint, whose sign-exponent-mantissa refinement keeps optical flow accurate with 4-bit weights, is now available on arXiv (2611.35978)."
+    description: "The NibbleFlow paper, whose sign-exponent-mantissa refinement keeps optical flow accurate with 4-bit weights, is now available on arXiv (2611.35978)."
 
-  - title: "TinyFlow: Warp-Free Edge Optical Flow | Preprint Available"
+  - title: "TinyFlow: Warp-Free Edge Optical Flow | Now on arXiv"
     date: Oct 23, 2026
     date_iso: 2026-10-23
     image: /research/TinyFlow/static/images/card-home.jpg
     image_alt: A runner beside her TinyFlow optical flow, with the Hailo-8 INT8 accelerator chip
     url: /research/TinyFlow
-    description: "The TinyFlow preprint, a 1.26M-parameter warp-free optical flow network for edge accelerators, is now available on arXiv (2610.33338)."
+    description: "The TinyFlow paper, a 1.26M-parameter warp-free optical flow network for edge accelerators, is now available on arXiv (2610.33338)."
     external: false
 
   - title: Paper Presented in IROS 2026 (Workshop) | Fold-to-Fit
