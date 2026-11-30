@@ -17,8 +17,8 @@ affiliations:
   - Perception, Robotics, AI and Sensing (PRAISe) Lab, University of Colorado Boulder
 
 links:
-  - text: arXiv (Coming Soon)
-    url: "#coming-soon"
+  - text: arXiv
+    url: https://arxiv.org/pdf/2611.35978
     icon: ai ai-arxiv
   - text: Results
     url: "#results"
