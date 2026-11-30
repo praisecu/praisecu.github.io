@@ -33,6 +33,9 @@ current_students:
       - label: GitHub
         type: github
         url: https://github.com/lineojcd
+      - label: LinkedIn
+        type: linkedin
+        url: https://www.linkedin.com/in/xiaoaos/
 
   - name: Pravesh Rana
     role: Graduate Student
