@@ -57,7 +57,7 @@ announcements:
   - date: November 2, 2026
     date_iso: 2026-11-02
     type: assignment
-    text: "P3: Blob the Builder Part 1 is released. P3 is due Thursday, December 10, 2026."
+    text: "P3: Blob The Builder is released on Nov 2."
 
   - date: October 30, 2026
     date_iso: 2026-10-30
