@@ -6341,3 +6341,42 @@ main.course-page:not(#_):not(#__) .course-content__body td:last-child:not(.col-s
       border-top-color: rgba(255, 255, 255, 0.08);
   }
 }
+
+/* Final Project weights: plain bold numbers, no dark block behind them. */
+html:not(#_) main.course-page .course-content-section:has(> #ai-final-project) tbody td:nth-child(2) {
+    background: transparent !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    color: #7a6418 !important;
+    font-weight: 700 !important;
+}
+
+html:not(#_)[data-theme="dark"] main.course-page .course-content-section:has(> #ai-final-project) tbody td:nth-child(2) {
+    color: #ffe59a !important;
+}
+
+/* Link tags sitting side by side ("Part A", "Part B"): text centred
+   vertically inside each tag (the cell's font-size is 0 to hide the "|"). */
+main.course-page:not(#_):not(#__) .course-content__body td:last-child:not(.col-short):has(> a + a) > a {
+    vertical-align: middle !important;
+    line-height: 1.45 !important;
+}
+
+/* Grading tables span the card, every column centred. */
+main.course-page:not(#_):not(#__) .course-content__body h3[id$="grading"] + table {
+    width: 100% !important;
+}
+
+main.course-page:not(#_):not(#__) .course-content__body h3[id$="grading"] + table th,
+main.course-page:not(#_):not(#__) .course-content__body h3[id$="grading"] + table td {
+    text-align: center !important;
+}
+
+/* Link tags: label always centred vertically inside the tag. */
+main.course-page:not(#_):not(#__) .course-content__body tbody td.col-short > a,
+main.course-page:not(#_):not(#__) .course-content__body tbody td:last-child:not(.col-short):has(> a) > a {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    vertical-align: middle !important;
+}
