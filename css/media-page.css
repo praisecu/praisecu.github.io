@@ -1314,3 +1314,15 @@ html.header-compact .media-page .media-page-jump {
       left: -6px;
   }
 }
+
+/* Narrowest phones: a little tighter still so the bar never overflows. */
+@media (max-width: 380px) {
+    html:not(#_) .media-page .media-page-jump a {
+      gap: 5px !important;
+      padding: 6px 8px !important;
+  }
+
+    html:not(#_) .media-page .media-page-jump span.jump-label {
+      font-size: 12px;
+  }
+}
