@@ -150,6 +150,7 @@
 </nav>
   </div>
 </header>
+<div class="modern-header-spacer" aria-hidden="true"></div>
 
 <nav
   class="mobile-bottom-nav"
@@ -314,9 +315,7 @@
       else if (compact && y < 8) root.classList.remove("header-compact");
       ticking = false;
     }
-    window.addEventListener("scroll", function () {
-      if (!ticking) { ticking = true; requestAnimationFrame(update); }
-    }, { passive: true });
+    window.addEventListener("scroll", update, { passive: true });
     update();
   })();
 </script>

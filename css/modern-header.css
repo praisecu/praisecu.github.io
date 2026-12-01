@@ -1255,3 +1255,27 @@ html.header-compact .modern-header__name {
       gap: 5px;
   }
 }
+
+/* =========================================================
+   Header overlays the page (fixed) with a spacer of its full
+   height underneath, so shrinking it never moves the content.
+   A sticky header changed the page height when it shrank,
+   which made the scroll position jump ("bounce") near the top.
+   ========================================================= */
+
+.modern-header {
+    position: fixed !important;
+    top: 0;
+    left: 0;
+    right: 0;
+}
+
+.modern-header-spacer {
+    height: 75px;
+}
+
+@media (max-width: 900px) {
+    .modern-header-spacer {
+      height: 59px;
+  }
+}
