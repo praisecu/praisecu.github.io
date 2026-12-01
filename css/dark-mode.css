@@ -340,7 +340,7 @@ html[data-theme="dark"] .research-page-intro,
 html[data-theme="dark"] .team-join,
 html[data-theme="dark"] .team-lead,
 html[data-theme="dark"] .team-card,
-html[data-theme="dark"] .team-alumni,
+html[data-theme="dark"] .team-alumni__item,
 html[data-theme="dark"] .teaching-course,
 html[data-theme="dark"] .teaching-archive,
 html[data-theme="dark"] .home-news .news-entry__link,
@@ -358,7 +358,6 @@ html[data-theme="dark"] .course-quick__surface {
 
 html[data-theme="dark"] .research-card,
 html[data-theme="dark"] .media-item,
-html[data-theme="dark"] .team-alumni__item,
 html[data-theme="dark"] .teaching-course__media {
   border-color: #34362f !important;
 }

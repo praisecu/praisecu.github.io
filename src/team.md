@@ -73,11 +73,13 @@ current_students:
 
 alumni:
   - name: Akash Chinthamanipeta
+    image: /img/team/akash.png
     destination: Automation & Robotics Engineer @ Algae Barn
 
   - name: Sarath Chandra V
     destination: Mechanical Engineer @ Figure AI Inc.
 
   - name: Mohammad Qazim Bhat
+    image: /img/team/qazim.jpg
     destination: M.S. CS @ CU Boulder
 ---

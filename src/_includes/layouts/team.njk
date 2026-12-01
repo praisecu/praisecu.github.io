@@ -282,14 +282,23 @@
 
         <ul class="team-alumni">
           {% for alumnus in alumni %}
+            {% set dest = alumnus.destination %}
+            {% set academic = ("M.S." in dest) or ("Ph.D" in dest) or ("PhD" in dest) or ("Professor" in dest) %}
             <li class="team-alumni__item">
-              <strong class="team-alumni__name">
-                {{ alumnus.name }}
-              </strong>
-
-              <span class="team-alumni__destination">
-                {{ alumnus.destination }}
-              </span>
+              {% if alumnus.image %}
+                <img class="team-alumni__avatar" src="{{ alumnus.image }}" alt="" loading="lazy">
+              {% else %}
+                <span class="team-alumni__avatar team-alumni__avatar--initials" aria-hidden="true">
+                  {{- alumnus.name | first }}{{ (alumnus.name.split(" ") | last) | first -}}
+                </span>
+              {% endif %}
+              <div class="team-alumni__text">
+                <strong class="team-alumni__name">{{ alumnus.name }}</strong>
+                <span class="team-alumni__destination">
+                  <i class="fa-solid {{ 'fa-graduation-cap' if academic else 'fa-briefcase' }}" aria-hidden="true"></i>
+                  {{ dest }}
+                </span>
+              </div>
             </li>
           {% endfor %}
         </ul>
