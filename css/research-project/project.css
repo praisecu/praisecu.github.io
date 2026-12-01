@@ -153,6 +153,21 @@ body {
   box-shadow: 0 8px 30px var(--pp-shadow);
   font-family: var(--pp-font-heading);
 }
+/* Mask the gap above the sticky pill so content does not peek through it.
+   Same glow and background as body, so it is invisible at the top of the page. */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 0.75rem;
+  z-index: 29;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 70% 520px at 50% -80px, var(--pp-glow), transparent 75%) no-repeat,
+    var(--pp-bg);
+}
 .site-nav > .container {
   min-height: 3.25rem;
 }
