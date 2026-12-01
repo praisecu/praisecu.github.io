@@ -116,6 +116,23 @@ let suppressClick = false;
     });
   });
 
+  // Left/right arrow keys anywhere on the page move the slideshow while
+  // it is on screen (not while typing in a field or using a modifier).
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    if (carousel.contains(event.target)) return; // handled below
+    const target = event.target;
+    if (target && (target.isContentEditable ||
+        /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName))) return;
+    const box = carousel.getBoundingClientRect();
+    if (box.bottom <= 0 || box.top >= window.innerHeight) return;
+    event.preventDefault();
+    if (event.key === "ArrowLeft") showPreviousSlide();
+    else showNextSlide();
+    startAutomaticRotation();
+  });
+
   carousel.addEventListener("keydown", (event) => {
     if (event.key === "ArrowLeft") {
       event.preventDefault();

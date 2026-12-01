@@ -40,6 +40,10 @@ current_students:
   - name: Pravesh Rana
     role: Graduate Student
     image: /img/team/pravesh_cropped.jpg
+    links:
+      - label: LinkedIn
+        type: linkedin
+        url: https://www.linkedin.com/in/praveshranav/
 
   - name: Tam (Jimmy) Tran
     role: Graduate Student
@@ -73,17 +77,23 @@ current_students:
 
 alumni:
   - name: Akash Chintamanipeta
-    image: /img/team/akash.png
-    destination: Senior Automation Engineer @ Syngenta
+    image: /img/team/akash-2026.jpg
+    role: Senior Automation Engineer
+    company: Syngenta
+    logo: /img/team/logos/syngenta.png
     linkedin: https://www.linkedin.com/in/akashchin/
 
   - name: Sarath Chandra V
     image: /img/team/sarath.jpg
-    destination: Mechanical Engineer @ Figure AI
+    role: Mechanical Engineer
+    company: Figure AI
+    logo: /img/team/logos/figure.png
     linkedin: https://www.linkedin.com/in/sarathchandra-v/
 
   - name: Mohammad Qazim Bhat
     image: /img/team/qazim.jpg
-    destination: System Software Engineer @ NVIDIA
+    role: System Software Engineer
+    company: NVIDIA
+    logo: /img/team/logos/nvidia.png
     linkedin: https://www.linkedin.com/in/mqazim/
 ---

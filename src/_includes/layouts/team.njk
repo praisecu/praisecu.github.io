@@ -77,6 +77,7 @@
   {% include "components/seo.njk" %}
 
   {% include "components/analytics.njk" %}
+  {% include "components/motion.njk" %}
 
   {% include "components/pwa-head.njk" %}
 </head>
@@ -84,8 +85,8 @@
 <body>
 {% include "components/modern-header.njk" %}
   <main class="modern-page team-page">
-  <section class="modern-page-hero">
-    <div class="modern-page-container">
+  <section class="modern-page-hero team-hero">
+    <div class="modern-page-container team-hero__row">
       <div class="modern-page-heading">
         {% if kicker %}
           <p class="modern-page-kicker">{{ kicker }}</p>
@@ -97,119 +98,31 @@
           <p class="modern-page-summary">{{ summary }}</p>
         {% endif %}
       </div>
+
+      <a class="team-hiring" href="/openings">
+        <span class="team-hiring__dot" aria-hidden="true"></span>
+        <span class="team-hiring__label">We're hiring</span>
+        <span class="team-hiring__cta">View openings <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+      </a>
     </div>
   </section>
 
   <section class="team-page-section">
     <div class="team-page-container">
-      <aside class="team-join" aria-labelledby="team-join-title">
-        <div>
-          <p class="team-join__eyebrow">Join PRAISe</p>
-
-          <h2 id="team-join-title" class="team-join__title">
-            Work with us
-          </h2>
-
-          <p class="team-join__text">
-            PRAISe Lab is currently hiring at the doctoral, master's,
-            and undergraduate levels.
-          </p>
-        </div>
-
-        <a class="team-join__button" href="/openings.html">
-          View Open Positions
-        </a>
-      </aside>
 
       <section
-        class="team-group team-group--lead"
-        aria-labelledby="team-lead-title"
+        class="team-group team-group--people"
+        aria-labelledby="current-researchers-title"
       >
-        <header class="team-section-heading">
-          <p class="team-section-heading__eyebrow">Leadership</p>
-
-          <h2 id="team-lead-title" class="team-section-heading__title">
-            Principal Investigator
-          </h2>
-        </header>
-
-        <article class="team-lead">
-          <img
-            class="team-lead__photo"
-            src="{{ principal_investigator.image }}"
-            alt="{{ principal_investigator.name }}"
-          >
-
-          <div class="team-lead__content">
-            <h3 class="team-lead__name">
-              {{ principal_investigator.name }}
-            </h3>
-
-            <p class="team-lead__role">
-              {{ principal_investigator.role }}
-            </p>
-
-            {% if principal_investigator.links %}
-              <div
-                class="team-socials"
-                aria-label="{{ principal_investigator.name }} links"
-              >
-                {% for link in principal_investigator.links %}
-                  <a
-                    href="{{ link.url }}"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="{{ link.label }}"
-                    title="{{ link.label }}"
-                  >
-                    {% if link.type == "x" %}
-                      <i
-                        class="fa-brands fa-x-twitter"
-                        aria-hidden="true"
-                      ></i>
-                    {% elif link.type == "linkedin" %}
-                      <i
-                        class="fa-brands fa-linkedin"
-                        aria-hidden="true"
-                      ></i>
-                    {% elif link.type == "scholar" %}
-                      <i
-                        class="fa-brands fa-google-scholar"
-                        aria-hidden="true"
-                      ></i>
-                    {% elif link.type == "github" %}
-                      <i
-                        class="fa-brands fa-github"
-                        aria-hidden="true"
-                      ></i>
-                    {% else %}
-                      <i class="fa fa-globe" aria-hidden="true"></i>
-                    {% endif %}
-                  </a>
-                {% endfor %}
-              </div>
-            {% endif %}
-          </div>
-        </article>
-      </section>
-
-      <section
-        class="team-group"
-        aria-labelledby="current-students-title"
-      >
-        <header class="team-section-heading">
-          <p class="team-section-heading__eyebrow">Researchers</p>
-
-          <h2
-            id="current-students-title"
-            class="team-section-heading__title"
-          >
-            Current Students
+        <header class="team-section-heading team-section-heading--center">
+          <h2 id="current-researchers-title" class="team-section-heading__title">
+            Current Researchers
           </h2>
         </header>
 
         <div class="team-grid">
-          {% for member in current_students %}
+          {% set people = [principal_investigator].concat(current_students) %}
+          {% for member in people %}
             <article class="team-card">
               <img
                 class="team-card__photo"
@@ -240,7 +153,12 @@
                         aria-label="{{ link.label }}"
                         title="{{ link.label }}"
                       >
-                        {% if link.type == "linkedin" %}
+                        {% if link.type == "x" %}
+                          <i
+                            class="fa-brands fa-x-twitter"
+                            aria-hidden="true"
+                          ></i>
+                        {% elif link.type == "linkedin" %}
                           <i
                             class="fa-brands fa-linkedin"
                             aria-hidden="true"
@@ -272,8 +190,7 @@
         class="team-group team-group--alumni"
         aria-labelledby="alumni-title"
       >
-        <header class="team-section-heading">
-          <p class="team-section-heading__eyebrow">Former Members</p>
+        <header class="team-section-heading team-section-heading--center">
 
           <h2 id="alumni-title" class="team-section-heading__title">
             Alumni
@@ -282,8 +199,6 @@
 
         <ul class="team-alumni">
           {% for alumnus in alumni %}
-            {% set dest = alumnus.destination %}
-            {% set academic = ("M.S." in dest) or ("Ph.D" in dest) or ("PhD" in dest) or ("Professor" in dest) %}
             <li class="team-alumni__item">
               {% if alumnus.image %}
                 <img class="team-alumni__avatar" src="{{ alumnus.image }}" alt="" loading="lazy">
@@ -294,9 +209,10 @@
               {% endif %}
               <div class="team-alumni__text">
                 <strong class="team-alumni__name">{{ alumnus.name }}</strong>
-                <span class="team-alumni__destination">
-                  <i class="fa-solid {{ 'fa-graduation-cap' if academic else 'fa-briefcase' }}" aria-hidden="true"></i>
-                  {{ dest }}
+                <span class="team-alumni__role">{{ alumnus.role }}</span>
+                <span class="team-alumni__company">
+                  {% if alumnus.logo %}<img class="team-alumni__logo" src="{{ alumnus.logo }}" alt="" loading="lazy">{% endif %}
+                  {{ alumnus.company }}
                 </span>
               </div>
               {% if alumnus.linkedin %}
@@ -312,7 +228,6 @@
   </section>
 </main>
 
-{% include "components/edit-page.njk" %}
 
   {% include "components/modern-footer.njk" %}
   <script src="/js/jquery.js"></script>

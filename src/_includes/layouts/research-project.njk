@@ -104,6 +104,7 @@
   {%- endif %}
 
   {% include "components/analytics.njk" %}
+  {% include "components/motion.njk" %}
 </head>
 <body>
 
@@ -111,7 +112,7 @@
   <div class="container is-max-desktop">
     <div class="navbar-brand">
       <a class="navbar-item site-brand" href="/"><span>PRAISe Lab</span></a>
-      <a class="navbar-item site-more" href="/publications.html">More Research</a>
+      <a class="navbar-item site-more" href="/publications">More Research</a>
       {%- if dark_enabled %}
       <div class="navbar-item theme-toggle-item">
         <button class="theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">

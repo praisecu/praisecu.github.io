@@ -350,3 +350,594 @@
   color: #ffffff;
 }
 
+
+/* =========================================================
+   Modern publications: compact hero, toolbar, year groups, cards
+   ========================================================= */
+
+.publications-page .modern-page-hero {
+  padding: 26px 24px 24px;
+}
+
+.publications-page .modern-page-kicker {
+  margin-bottom: 10px;
+}
+
+.publications-page .modern-page-title {
+  font-size: clamp(32px, 3.6vw, 44px);
+}
+
+.publications-page .modern-page-summary {
+  margin-top: 8px;
+  font-size: 15px;
+}
+
+.publications-page .publications-page-section {
+  padding: 18px 24px 64px;
+  background: #fafafa;
+}
+
+.pub-toolbar {
+  position: sticky;
+  top: 72px;
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  width: min(1120px, calc(100% - 48px));
+  margin: 0 auto 6px;
+  padding: 8px;
+  border: 1px solid #e5e5e1;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.86);
+  -webkit-backdrop-filter: saturate(160%) blur(12px);
+  backdrop-filter: saturate(160%) blur(12px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
+}
+
+.pub-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1 1 240px;
+  margin: 0;
+  padding: 7px 14px;
+  border: 1px solid #e3e1d8;
+  border-radius: 999px;
+  background: #ffffff;
+  font-weight: 400;
+}
+
+.pub-search i {
+  color: #a08a43;
+  font-size: 13px;
+}
+
+.pub-search input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #1d1e00;
+  font-family: "Open Sans", Arial, sans-serif;
+  font-size: 14px;
+}
+
+.pub-search:focus-within {
+  border-color: #cfb97d;
+  box-shadow: 0 0 0 3px rgba(207, 185, 125, 0.25);
+}
+
+.pub-years {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.pub-chip {
+  padding: 6px 13px;
+  border: 1px solid #dcdcd5;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #3c3c36;
+  font-family: "Nunito Sans", "Nunito", sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.pub-chip b {
+  margin-left: 3px;
+  opacity: 0.6;
+  font-weight: 800;
+}
+
+.pub-chip:hover {
+  border-color: #cfb97d;
+}
+
+.pub-chip.is-active {
+  border-color: #1d1e00;
+  background: #1d1e00;
+  color: #cfb97d;
+}
+
+.publications-page .publications-list {
+  gap: 12px;
+  border-top: 0;
+}
+
+.pub-year {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 22px 0 2px;
+  color: #8a7330;
+  font-family: "Nunito Sans", "Nunito", sans-serif;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+}
+
+.pub-year::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: #e3e1d8;
+}
+
+.pub-empty {
+  margin: 30px 0;
+  color: #777777;
+  text-align: center;
+}
+
+.publications-page .publication-item {
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: 22px;
+  align-items: center;
+  padding: 14px;
+  border: 1px solid #e5e5e1;
+  border-radius: 18px;
+  background: #ffffff;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.publications-page .publication-item:hover {
+  border-color: rgba(207, 185, 125, 0.8);
+  box-shadow: 0 16px 34px rgba(0, 0, 0, 0.07);
+  transform: translateY(-2px);
+}
+
+.publications-page .publication-item[hidden],
+.pub-year[hidden] {
+  display: none;
+}
+
+.publications-page .publication-item__media {
+  border: 0;
+  border-radius: 12px;
+}
+
+.publications-page .publication-item:hover .publication-item__media img {
+  transform: scale(1.04);
+}
+
+.publications-page .publication-item__title {
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.28;
+}
+
+.publications-page .publication-item__venue {
+  margin: 6px 0 4px;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.publications-page .publication-item__authors {
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+
+.publications-page .publication-item__links {
+  margin-top: 12px;
+  gap: 6px;
+}
+
+/* Dark mode */
+
+html[data-theme="dark"] .publications-page .publications-page-section {
+  background: #11120f;
+}
+
+html[data-theme="dark"] .pub-toolbar {
+  border-color: #373a32;
+  background: rgba(25, 27, 23, 0.86);
+}
+
+html[data-theme="dark"] .pub-search {
+  border-color: #3a3d35;
+  background: #141511;
+}
+
+html[data-theme="dark"] .pub-search input {
+  color: #f2efe6;
+}
+
+html[data-theme="dark"] .pub-chip {
+  border-color: #45483e;
+  background: #191b17;
+  color: #e0dccf;
+}
+
+html[data-theme="dark"] .pub-chip.is-active {
+  border-color: #cfb97d;
+  background: #cfb97d;
+  color: #11120d;
+}
+
+html[data-theme="dark"] .pub-year {
+  color: #d6bd72;
+}
+
+html[data-theme="dark"] .pub-year::after {
+  background: #34362f;
+}
+
+html[data-theme="dark"] .publications-page .publication-item {
+  border-color: #373a32;
+  background: #191b17;
+}
+
+html[data-theme="dark"] .publications-page .publication-item:hover {
+  border-color: rgba(207, 185, 125, 0.7);
+}
+
+@media (max-width: 760px) {
+  .pub-toolbar {
+    position: static;
+    border-radius: 18px;
+  }
+
+  .publications-page .publication-item {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+}
+
+@media (max-width: 600px) {
+  .publications-page .modern-page-hero {
+    padding: 20px 16px 18px;
+  }
+
+  .publications-page .publications-page-section {
+    padding: 14px 12px 48px;
+  }
+
+  .pub-toolbar,
+  .publications-page .publications-list {
+    width: 100%;
+  }
+}
+
+/* Clean rounded corners on videos. */
+.publications-page .publication-item__media {
+  isolation: isolate;
+  -webkit-mask-image: -webkit-radial-gradient(white, black);
+  mask-image: radial-gradient(white, black);
+}
+
+.publications-page .publication-item__media img,
+.publications-page .publication-item__media video {
+  border-radius: inherit;
+  backface-visibility: hidden;
+}
+
+/* Phones: tighter publication cards. The date pill and venue share one
+   line, and spacing between parts is reduced. */
+@media (max-width: 760px) {
+  .publications-page .publication-item {
+    gap: 10px;
+    padding: 10px;
+  }
+
+  .publications-page .publication-item__body {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 4px 8px;
+    padding-top: 0;
+  }
+
+  .publications-page .publication-item__heading {
+    display: contents;
+  }
+
+  .publications-page .publication-item__title {
+    order: 1;
+    flex-basis: 100%;
+    font-size: 17px;
+  }
+
+  .publications-page .publication-item__date {
+    order: 2;
+    margin: 0;
+  }
+
+  .publications-page .publication-item__venue {
+    order: 2;
+    margin: 0;
+    font-size: 13px;
+  }
+
+  .publications-page .publication-item__authors {
+    order: 3;
+    flex-basis: 100%;
+    margin: 0;
+    font-size: 13px;
+  }
+
+  .publications-page .publication-item__note {
+    order: 4;
+    flex-basis: 100%;
+    margin: 0;
+  }
+
+  .publications-page .publication-item__links {
+    order: 5;
+    flex-basis: 100%;
+    justify-content: center;
+    margin-top: 6px;
+  }
+
+  html .publications-page .publication-item__links a,
+  html .publications-page .publication-item__cite {
+    padding: 5px 11px !important;
+    font-size: 12.5px !important;
+  }
+}
+
+/* The whole card opens the project page (or the paper when there is
+   no project page); the buttons and Cite keep their own actions. */
+.publications-page .publication-item {
+  position: relative;
+  cursor: pointer;
+}
+
+.publications-page a.publication-item__card-link {
+  color: inherit !important;
+  text-decoration: none !important;
+}
+
+.publications-page a.publication-item__card-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+}
+
+.publications-page .publication-item__media,
+.publications-page .publication-item__links,
+.publications-page .publication-item__cite {
+  position: relative;
+  z-index: 2;
+}
+
+.publications-page .publication-item:hover a.publication-item__card-link {
+  color: #6f5d1b !important;
+}
+
+html[data-theme="dark"] .publications-page .publication-item:hover a.publication-item__card-link {
+  color: #e4cc80 !important;
+}
+
+/* =========================================================
+   Publications toolbar, refined: one slim bar, borderless search,
+   year chips as a segmented control.
+   ========================================================= */
+
+.pub-toolbar {
+  gap: 8px;
+  padding: 6px;
+  border-color: #e7e5dc;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.06);
+}
+
+.pub-search {
+  flex: 1 1 260px;
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: #f4f3ee;
+  transition: background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.pub-search:focus-within {
+  background: #ffffff;
+  box-shadow: 0 0 0 2px #cfb97d;
+}
+
+.pub-search i {
+  color: #a08a43;
+}
+
+.pub-search input::placeholder {
+  color: #9a988f;
+}
+
+.pub-years {
+  gap: 2px;
+  padding: 3px;
+  border-radius: 999px;
+  background: #f4f3ee;
+}
+
+.pub-chip {
+  padding: 6px 12px;
+  border: 0;
+  background: transparent;
+  color: #5a584f;
+  transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.pub-chip:hover {
+  background: rgba(207, 185, 125, 0.18);
+  color: #1d1e00;
+}
+
+.pub-chip.is-active {
+  background: #1d1e00;
+  color: #f2e6c2;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+.pub-chip.is-active b {
+  color: #cfb97d;
+  opacity: 1;
+}
+
+/* Dark mode */
+
+html[data-theme="dark"] .pub-toolbar {
+  border-color: #34362f;
+  background: rgba(20, 21, 17, 0.94);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+}
+
+html[data-theme="dark"] .pub-search,
+html[data-theme="dark"] .pub-years {
+  border: 0;
+  background: #22241f;
+}
+
+html[data-theme="dark"] .pub-search:focus-within {
+  background: #1a1c17;
+}
+
+html[data-theme="dark"] .pub-search i {
+  color: #cfb97d;
+}
+
+html[data-theme="dark"] .pub-search input::placeholder {
+  color: #8f8d84;
+}
+
+html[data-theme="dark"] .pub-chip {
+  border: 0;
+  background: transparent;
+  color: #d8d4c6;
+}
+
+html[data-theme="dark"] .pub-chip:hover {
+  background: rgba(207, 185, 125, 0.16);
+  color: #f2efe6;
+}
+
+html[data-theme="dark"] .pub-chip.is-active {
+  background: #cfb97d;
+  color: #11120d;
+}
+
+html[data-theme="dark"] .pub-chip.is-active b {
+  color: #11120d;
+  opacity: 0.7;
+}
+
+@media (max-width: 760px) {
+  .pub-years {
+    flex-wrap: wrap;
+    justify-content: center;
+    border-radius: 16px;
+  }
+}
+
+/* Light mode: stronger contrast in the toolbar. */
+html:not([data-theme="dark"]) .pub-toolbar {
+  border-color: #d9d3bd;
+  background: rgba(255, 255, 255, 0.97);
+  box-shadow: 0 10px 28px rgba(29, 30, 0, 0.1);
+}
+
+html:not([data-theme="dark"]) .pub-search {
+  background: #edeae0;
+}
+
+html:not([data-theme="dark"]) .pub-years {
+  background: #edeae0;
+}
+
+html:not([data-theme="dark"]) .pub-search input {
+  color: #1d1e00;
+}
+
+html:not([data-theme="dark"]) .pub-search input::placeholder {
+  color: #6f6c60;
+}
+
+html:not([data-theme="dark"]) .pub-search i {
+  color: #8a7330;
+}
+
+html:not([data-theme="dark"]) .pub-chip {
+  color: #2f2e27;
+}
+
+html:not([data-theme="dark"]) .pub-chip:hover {
+  background: #ddd4b5;
+  color: #1d1e00;
+}
+
+html:not([data-theme="dark"]) .pub-chip.is-active {
+  background: #1d1e00;
+  color: #ffffff;
+}
+
+html:not([data-theme="dark"]) .pub-chip.is-active b {
+  color: #e0c77f;
+}
+
+/* Sticky toolbar sits clear of the site header (75px tall). */
+.pub-toolbar {
+  top: 88px;
+}
+
+/* Dark mode: lift the toolbar off the dark cards with a lighter
+   surface, gold outline and deeper shadow. */
+html[data-theme="dark"] .pub-toolbar {
+  border-color: rgba(207, 185, 125, 0.5) !important;
+  background: rgba(40, 42, 35, 0.97) !important;
+  box-shadow:
+    0 14px 34px rgba(0, 0, 0, 0.6),
+    0 0 22px rgba(207, 185, 125, 0.14) !important;
+}
+
+html[data-theme="dark"] .pub-search,
+html[data-theme="dark"] .pub-years {
+  background: #171813 !important;
+}
+
+html[data-theme="dark"] .pub-search input {
+  color: #f2efe6;
+}
+
+html[data-theme="dark"] .pub-search input::placeholder {
+  color: #a9a79d;
+}
+
+html[data-theme="dark"] .pub-chip {
+  color: #ebe6d6;
+}
+
+/* Follow the shrunken header. */
+html.header-compact .pub-toolbar {
+  top: 64px;
+  transition: top 0.3s ease;
+}

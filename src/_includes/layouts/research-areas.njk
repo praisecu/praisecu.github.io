@@ -78,6 +78,7 @@
   {% include "components/seo.njk" %}
 
   {% include "components/analytics.njk" %}
+  {% include "components/motion.njk" %}
 
   {% include "components/pwa-head.njk" %}
 </head>
@@ -86,7 +87,7 @@
 {% include "components/modern-header.njk" %}
   <main class="modern-page research-page">
   <section class="modern-page-hero">
-    <div class="modern-page-container">
+    <div class="modern-page-container research-hero__row">
       <div class="modern-page-heading">
         {% if kicker %}
           <p class="modern-page-kicker">{{ kicker }}</p>
@@ -98,29 +99,19 @@
           <p class="modern-page-summary">{{ summary }}</p>
         {% endif %}
       </div>
+
+      <div class="research-hero__actions">
+        <a class="research-hero__btn research-hero__btn--primary" href="/publications">
+          Publications <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+        </a>
+        <a class="research-hero__btn" href="/openings">
+          <i class="research-hero__dot" aria-hidden="true"></i> Join us
+        </a>
+      </div>
     </div>
   </section>
 
   <section class="research-page-section">
-    <div class="research-page-intro">
-      <article class="research-page-intro__copy">
-        {{ content | safe }}
-      </article>
-
-      <div class="research-page-intro__actions">
-        <a class="research-page-button" href="/publications.html">
-          Recent Publications
-        </a>
-
-        <a
-          class="research-page-button research-page-button--secondary"
-          href="/openings.html"
-        >
-          Open Positions
-        </a>
-      </div>
-    </div>
-
     <div class="research-grid">
       {% for area in research_areas %}
         <article class="research-card">
@@ -160,7 +151,6 @@
     rel="noopener noreferrer"
   {% endif %}
 >
-  <i class="fa-solid fa-globe" aria-hidden="true"></i>
   <span>{{ link.label }}</span>
 </a>
                 {% endfor %}
@@ -173,7 +163,6 @@
   </section>
 </main>
 
-{% include "components/edit-page.njk" %}
 
   {% include "components/modern-footer.njk" %}
   <script src="/js/jquery.js"></script>

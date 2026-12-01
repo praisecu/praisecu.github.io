@@ -54,6 +54,11 @@
     href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700;800&display=swap"
   >
 
+  <link
+    rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap"
+  >
+
   <link rel="stylesheet" href="/css/team.css">
   <link rel="stylesheet" href="/css/bootstrap.min.css">
   <link rel="stylesheet" href="/fonts/flaticon/flaticon.css">
@@ -88,6 +93,7 @@
   {% include "components/seo.njk" %}
 
   {% include "components/analytics.njk" %}
+  {% include "components/motion.njk" %}
 
   {% include "components/pwa-head.njk" %}
 </head>
@@ -108,37 +114,50 @@
   <main class="course-page">
 
     <!-- Course hero -->
-    <section class="course-hero">
-      <div class="course-container course-hero__inner">
+    <section class="course-hero{% if banner %} course-hero--banner{% endif %}">
+      <div class="course-container course-hero__grid">
+      <div class="course-hero__inner">
 
-        {% if term %}
-          <p class="course-hero__term">
-            {{ term }}
-          </p>
-        {% endif %}
+        {% set tgroups = (collections.all | pageData("/teaching.html")).teaching_terms | courseGroups %}
+        {% set cgroup = tgroups | courseGroupFor(page.url) %}
+        {% set here = page.url | replace(".html", "") %}
+
+        <div class="course-hero__badges">
+          <a class="course-hero__back" href="/teaching" aria-label="Back to Teaching">
+            <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Teaching
+          </a>
+          {% if course_code %}
+            <span class="course-badge course-badge--code">{{ course_code }}</span>
+          {% endif %}
+          {% if term %}
+            <span class="course-badge">
+              <i class="fa-regular fa-calendar" aria-hidden="true"></i> {{ term }}
+            </span>
+          {% endif %}
+          {% if cgroup and cgroup.level %}
+            <span class="course-badge">
+              <i class="fa-solid {{ 'fa-screwdriver-wrench' if cgroup.level == 'Capstone' else 'fa-graduation-cap' }}" aria-hidden="true"></i>
+              {{ cgroup.level }}
+            </span>
+          {% endif %}
+        </div>
 
         <h1 class="course-hero__title">
-          {% if course_code %}
-            <span class="course-hero__code">
-              {{ course_code }}
-            </span>
-          {% endif %}
-
-          {% if course_name %}
-            <span class="course-hero__name">
-              {{ course_name }}
-            </span>
-          {% else %}
-            <span class="course-hero__name">
-              {{ title }}
-            </span>
-          {% endif %}
+          <span class="course-hero__name">{{ course_name or title }}</span>
         </h1>
 
         {% if subtitle %}
           <p class="course-hero__subtitle">
             {{ subtitle }}
           </p>
+        {% endif %}
+
+        {% if cgroup and cgroup.offerings | length > 1 %}
+          <nav class="course-hero__terms" aria-label="Other semesters">
+            {% for o in cgroup.offerings %}
+              <a class="course-term-pill{% if o.url == here %} is-current{% endif %}" href="{{ o.url }}"{% if o.url == here %} aria-current="page"{% endif %}>{{ o.name }}</a>
+            {% endfor %}
+          </nav>
         {% endif %}
 
         {% if course_links %}
@@ -171,6 +190,12 @@
         {% endif %}
 
       </div>
+      {% if banner %}
+        <figure class="course-hero__banner">
+          <img src="{{ banner }}" alt="{{ banner_alt | default('') }}">
+        </figure>
+      {% endif %}
+      </div>
     </section>
 
 
@@ -188,14 +213,17 @@
               id="course-updates-title"
               class="course-updates__title"
             >
+              <i class="fa-solid fa-bullhorn" aria-hidden="true"></i>
               Announcements
             </h2>
 
             <ol class="course-updates__list">
 
               {% for item in announcements | sortNewsNewest | take(5) %}
-                <li class="course-updates__item">
-
+                {% set icon = {'assignment':'fa-file-pen','lecture':'fa-chalkboard-user','schedule':'fa-calendar-days','setup':'fa-gear'}[item.type] or 'fa-circle-info' %}
+                <li class="course-updates__item{% if loop.first %} is-latest{% endif %}">
+                  <span class="course-updates__icon course-updates__icon--{{ item.type }}" aria-hidden="true"><i class="fa-solid {{ icon }}"></i></span>
+                  <div class="course-updates__content">
                   <div class="course-updates__meta">
 
                     <time
@@ -242,7 +270,7 @@
                       </a>
                     {% endif %}
                   </p>
-
+                  </div>
                 </li>
               {% endfor %}
 
@@ -263,161 +291,78 @@
       >
         <div class="course-container">
 
-          <div class="course-quick__layout">
-
-            <!-- Quick Information card -->
-            <div class="course-quick__surface">
-
-              <h2
-                id="course-quick-title"
-                class="course-quick__title"
-              >
-                Quick Information
-              </h2>
-
-              {% if quick_info.canvas_url or quick_info.piazza_url %}
-                <nav
-                  class="course-quick__links"
-                  aria-label="Course resources"
-                >
-
+          <div class="cq">
+            <div class="cq__main">
+              <div class="cq__head">
+                <h2 id="course-quick-title" class="cq__title">Quick Information</h2>
+                <div class="cq__actions">
                   {% if quick_info.canvas_url %}
-                    <a
-                      href="{{ quick_info.canvas_url }}"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      Course Canvas
-
-                      <span
-                        class="course-external-icon"
-                        aria-hidden="true"
-                      >
-                        &#8599;
-                      </span>
+                    <a class="cq__btn cq__btn--primary" href="{{ quick_info.canvas_url }}" target="_blank" rel="noopener noreferrer">
+                      <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> Canvas
                     </a>
                   {% endif %}
-
-                  {% if quick_info.canvas_url and quick_info.piazza_url %}
-                    <span
-                      class="course-quick__separator"
-                      aria-hidden="true"
-                    >
-                      |
-                    </span>
-                  {% endif %}
-
                   {% if quick_info.piazza_url %}
-                    <a
-                      href="{{ quick_info.piazza_url }}"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      Piazza
-
-                      <span
-                        class="course-external-icon"
-                        aria-hidden="true"
-                      >
-                        &#8599;
-                      </span>
+                    <a class="cq__btn" href="{{ quick_info.piazza_url }}" target="_blank" rel="noopener noreferrer">
+                      <i class="fa-solid fa-comments" aria-hidden="true"></i> Piazza
                     </a>
                   {% endif %}
+                  {% for row in quick_info.rows %}{% if row.label == "Syllabus" and row.url %}
+                    <a class="cq__btn" href="{{ row.url }}" target="_blank" rel="noopener noreferrer">
+                      <i class="fa-solid fa-file-pdf" aria-hidden="true"></i> Syllabus
+                    </a>
+                  {% endif %}{% endfor %}
+                </div>
+              </div>
 
-                </nav>
-              {% endif %}
-
-
-              <dl class="course-quick__details">
-
+              <dl class="cq__grid">
                 {% if quick_info.instructor %}
-                  <div class="course-quick__row">
-                    <dt>Instructor</dt>
-
-                    <dd>
-                      {{ quick_info.instructor }}
-                    </dd>
+                  {% set instructor_photo = quick_info.instructor_image or ("/img/team/chahat-avatar.jpg" if quick_info.instructor == "Chahat Deep Singh" else "") %}
+                  <div class="cq__item{% if instructor_photo %} cq__item--person{% endif %}">
+                    <dt>
+                      {% if instructor_photo %}<img class="cq__avatar" src="{{ instructor_photo }}" alt="" width="40" height="40">{% endif %}
+                      <i class="fa-solid fa-user" aria-hidden="true"></i> Instructor
+                    </dt>
+                    <dd>{{ quick_info.instructor }}</dd>
                   </div>
                 {% endif %}
-
-
                 {% if quick_info.class_hours %}
-                  <div class="course-quick__row">
-                    <dt>Class Hours</dt>
-
-                    <dd>
-                      {{ quick_info.class_hours }}
-
-                      {% if quick_info.location %}
-                        <span
-                          class="course-quick__detail-separator"
-                          aria-hidden="true"
-                        >
-                          |
-                        </span>
-
-                        {{ quick_info.location }}
-                      {% endif %}
-                    </dd>
+                  <div class="cq__item">
+                    <dt><i class="fa-regular fa-clock" aria-hidden="true"></i> Class hours</dt>
+                    <dd>{{ quick_info.class_hours }}</dd>
                   </div>
                 {% endif %}
-
-
+                {% if quick_info.location %}
+                  <div class="cq__item">
+                    <dt><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Location</dt>
+                    <dd>{{ quick_info.location }}</dd>
+                  </div>
+                {% endif %}
                 {% if quick_info.office_hours %}
-                  <div class="course-quick__row">
-                    <dt>Office Hours</dt>
-
-                    <dd>
-                      {{ quick_info.office_hours }}
-                    </dd>
+                  <div class="cq__item">
+                    <dt><i class="fa-solid fa-door-open" aria-hidden="true"></i> Office hours</dt>
+                    <dd>{{ quick_info.office_hours }}</dd>
                   </div>
                 {% endif %}
-
-
-                {% for row in quick_info.rows %}
-                  <div class="course-quick__row">
+                {% for row in quick_info.rows %}{% if row.label != "Syllabus" %}
+                  <div class="cq__item{% if not row.url and row.text | length > 40 %} cq__item--wide{% endif %}">
                     <dt>{{ row.label }}</dt>
-
                     <dd>
                       {% if row.url %}
-                        <a
-                          class="course-quick__row-link"
-                          href="{{ row.url }}"
-                          {% if row.external %}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                          {% endif %}
-                        >{{ row.text }}</a>
+                        <a href="{{ row.url }}"{% if row.external %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ row.text }} <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
                       {% else %}
                         {{ row.text }}
                       {% endif %}
+                      {% if row.note %}<span class="cq__note">{{ row.note }}</span>{% endif %}
                     </dd>
                   </div>
-                {% endfor %}
-
+                {% endif %}{% endfor %}
               </dl>
-
             </div>
 
-
-            <!-- Desktop QR code -->
-            <aside
-              class="course-quick__qr"
-              aria-label="Scan PRAISe Lab website QR code"
-            >
-              <img
-                class="course-quick__qr-image course-quick__qr-image--light"
-                src="/img/logo/cu-qr-code-white.png"
-                alt="QR code for PRAISe Lab"
-              >
-
-              <img
-                class="course-quick__qr-image course-quick__qr-image--dark"
-                src="/img/logo/cu-qr-code-black.png"
-                alt="QR code for PRAISe Lab"
-              >
+            <aside class="cq__qr" aria-label="Scan PRAISe Lab website QR code">
+              <img class="course-quick__qr-image course-quick__qr-image--light" src="/img/logo/cu-qr-code-white.png" alt="QR code for PRAISe Lab">
+              <img class="course-quick__qr-image course-quick__qr-image--dark" src="/img/logo/cu-qr-code-black.png" alt="QR code for PRAISe Lab">
             </aside>
-
           </div>
 
         </div>
@@ -426,7 +371,7 @@
 
 
     <!-- Course banner -->
-    {% if banner %}
+    {% if false %}
       <section
         class="course-banner"
         aria-label="{{ title }} course banner"
@@ -441,20 +386,27 @@
     {% endif %}
 
 
-    <!-- Course content -->
+    <!-- Course content (the "On this page" list is built from its h2s) -->
     <section class="course-content">
       <div class="course-container">
 
-        <article class="course-content__surface">
-          <div class="course-content__body">
-            {{ content | safe }}
-          </div>
-        </article>
+        <div class="course-content__layout">
+          <article class="course-content__surface">
+            <div class="course-content__body">
+              {{ content | safe }}
+            </div>
+          </article>
+
+          <aside class="course-toc" aria-labelledby="course-toc-title" hidden>
+            <p id="course-toc-title" class="course-toc__title">On this page</p>
+            <nav><ol class="course-toc__list"></ol></nav>
+          </aside>
+        </div>
 
 
         {% if show_back_link != false %}
           <p class="course-back-link">
-            <a href="../teaching.html">
+            <a href="/teaching">
               <span aria-hidden="true">
                 &#8592;
               </span>
@@ -470,7 +422,6 @@
   </main>
 
 
-  {% include "components/edit-page.njk" %}
 
   {% include "components/modern-footer.njk" %}
 
@@ -490,5 +441,67 @@
   <script src="/js/modern-header.js"></script>
   <script src="/js/teaching-course-sections.js"></script>
 
+<script>
+  // Mark table columns whose cells are all short (numbers, dates, weights,
+  // "Link") so CSS keeps just those on one line and as narrow as possible.
+  (function () {
+    document.querySelectorAll(".course-content__body table").forEach(function (table) {
+      var rows = table.querySelectorAll("tr");
+      if (!rows.length) return;
+      var cols = rows[0].children.length;
+      for (var c = 0; c < cols; c++) {
+        var short = true;
+        table.querySelectorAll("tbody tr").forEach(function (tr) {
+          var cell = tr.children[c];
+          if (cell && (cell.textContent.trim().length > 16 || cell.querySelector("br"))) short = false;
+        });
+        if (!short) continue;
+        rows.forEach(function (tr) {
+          if (tr.children[c]) tr.children[c].classList.add("col-short");
+        });
+      }
+    });
+  })();
+</script>
+<script>
+  (function () {
+    var toc = document.querySelector(".course-toc");
+    var heads = document.querySelectorAll(".course-content__body h2");
+    if (!toc || heads.length < 3) return;
+    var list = toc.querySelector(".course-toc__list");
+    var links = [];
+    heads.forEach(function (h, i) {
+      if (!h.id) h.id = "section-" + (i + 1);
+      var li = document.createElement("li");
+      var a = document.createElement("a");
+      a.href = "#" + h.id;
+      a.textContent = h.textContent.trim();
+      li.appendChild(a);
+      list.appendChild(li);
+      links.push(a);
+    });
+    toc.hidden = false;
+    document.querySelector(".course-content__layout").classList.add("has-toc");
+
+    // Highlight the section currently being read.
+    var current = null;
+    function mark(id) {
+      if (id === current) return;
+      current = id;
+      links.forEach(function (a) {
+        a.classList.toggle("is-active", a.getAttribute("href") === "#" + id);
+      });
+    }
+    function onScroll() {
+      var id = heads[0].id;
+      heads.forEach(function (h) {
+        if (h.getBoundingClientRect().top < 140) id = h.id;
+      });
+      mark(id);
+    }
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+  })();
+</script>
 </body>
 </html>

@@ -11,6 +11,8 @@ subtitle: Medtronic Navigation
 term: Spring 2025
 ---
 
+## Medtronic Navigation: Snapshot Registration
+
 <p class="senior-design-lead">Touchless camera-based registration aims to improve surgical accuracy by enabling single-snapshot, stereo-image-based patient registration using optical-target and geometry-based approaches.</p>
 
 <div class="image-gallery senior-design-gallery">

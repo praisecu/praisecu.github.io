@@ -992,3 +992,258 @@ header-component {
       line-height: 1.2;
   }
 }
+
+/* =========================================================
+   Modern desktop navigation: links sit in a soft pill track,
+   the current page is a solid gold pill.
+   ========================================================= */
+
+@media (min-width: 901px) {
+    .modern-header__navigation {
+      gap: 2px;
+      padding: 4px;
+      border: 1px solid rgba(207, 185, 125, 0.18);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04);
+  }
+
+    .modern-header__link {
+      min-height: 36px;
+      padding: 7px 15px;
+      border-radius: 999px;
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: 0.005em;
+  }
+
+    .modern-header__link:hover,
+    .modern-header__link:focus-visible,
+    .modern-header__dropdown:hover .modern-header__dropdown-button,
+    .modern-header__dropdown:focus-within .modern-header__dropdown-button,
+    .modern-header__dropdown.is-open .modern-header__dropdown-button {
+      background: rgba(207, 185, 125, 0.14);
+      transform: none;
+  }
+
+    .modern-header__link.is-active,
+    .modern-header__link.is-active:hover,
+    .modern-header__link.is-active:focus-visible {
+      background: #cfb97d;
+      color: #11120d !important;
+      font-weight: 700;
+  }
+
+    .modern-header__link.is-active::after {
+      display: none;
+  }
+
+    .modern-header__link.is-active .nav-badge {
+      background: #11120d;
+      color: #cfb97d !important;
+  }
+
+    .modern-header__dropdown-button i {
+      font-size: 11px;
+      opacity: 0.8;
+  }
+}
+
+/* =========================================================
+   Modern phone bottom bar: a floating rounded dock; the current
+   page is a gold pill.
+   ========================================================= */
+
+@media (max-width: 900px) {
+    .mobile-bottom-nav {
+      right: 10px;
+      bottom: calc(10px + env(safe-area-inset-bottom));
+      left: 10px;
+      min-height: 60px;
+      padding: 6px;
+      gap: 4px;
+      border: 1px solid rgba(207, 185, 125, 0.22);
+      border-radius: 22px;
+      background: rgba(12, 13, 9, 0.92);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.35);
+  }
+
+    .mobile-bottom-nav__item {
+      min-height: 48px;
+      border-radius: 16px;
+      color: rgba(255, 255, 255, 0.62) !important;
+      transition: background 0.2s ease, color 0.2s ease;
+  }
+
+    .mobile-bottom-nav__item i {
+      font-size: 16px;
+  }
+
+    .mobile-bottom-nav__item span {
+      font-size: 10.5px !important;
+      font-weight: 700;
+  }
+
+    .mobile-bottom-nav__item.is-active {
+      background: #cfb97d;
+      color: #11120d !important;
+  }
+
+    .mobile-bottom-nav__item.is-active::before {
+      display: none;
+  }
+
+    .mobile-bottom-nav__item.is-active .nav-badge-dot {
+      border-color: #cfb97d;
+      background: #11120d;
+  }
+
+    /* Keep page content clear of the floating dock. */
+    body {
+      padding-bottom: calc(84px + env(safe-area-inset-bottom)) !important;
+  }
+}
+
+/* "More" icon: a grid icon with the notification dot pinned to its corner. */
+.mobile-bottom-nav__item span.mbn-icon {
+    position: relative;
+    display: inline-flex;
+    overflow: visible;
+    max-width: none;
+    line-height: 1;
+}
+
+.mobile-bottom-nav__item span.mbn-icon .nav-badge-dot {
+    top: -3px;
+    right: -6px;
+    width: 8px;
+    height: 8px;
+    border: 2px solid #0c0d09;
+}
+
+.mobile-bottom-nav__item.is-active span.mbn-icon .nav-badge-dot {
+    border-color: #cfb97d;
+    background: #11120d;
+}
+
+/* Dock stands out from dark footers: lighter surface, gold outline,
+   deeper shadow. */
+@media (max-width: 900px) {
+    .mobile-bottom-nav {
+      border: 1px solid rgba(207, 185, 125, 0.55);
+      background: rgba(34, 36, 30, 0.96);
+      box-shadow:
+        0 16px 40px rgba(0, 0, 0, 0.55),
+        0 0 0 4px rgba(207, 185, 125, 0.08);
+  }
+
+    .mobile-bottom-nav__item {
+      color: rgba(255, 255, 255, 0.78) !important;
+  }
+}
+
+/* Stronger shadow around the dock, including above it, plus a soft
+   gold glow so it lifts off dark backgrounds too. */
+@media (max-width: 900px) {
+    .mobile-bottom-nav {
+      box-shadow:
+        0 -10px 30px rgba(0, 0, 0, 0.55),
+        0 16px 40px rgba(0, 0, 0, 0.6),
+        0 0 24px rgba(207, 185, 125, 0.22),
+        0 0 0 4px rgba(207, 185, 125, 0.08) !important;
+  }
+}
+
+/* Desktop nav track without the outer outline. */
+@media (min-width: 901px) {
+    .modern-header__navigation {
+      border-color: transparent;
+  }
+}
+
+/* =========================================================
+   Header shrinks by about 30% once the page is scrolled
+   (html.header-compact is set by the script in modern-header.njk).
+   ========================================================= */
+
+.modern-header__inner,
+.modern-header__logo,
+.modern-header__name,
+.modern-header__link,
+.modern-header__navigation,
+.modern-header .theme-toggle {
+    transition: min-height 0.3s ease, width 0.3s ease, height 0.3s ease,
+      font-size 0.3s ease, padding 0.3s ease, transform 0.3s ease,
+      background 0.2s ease, color 0.2s ease;
+}
+
+html.header-compact .modern-header__inner {
+    min-height: 52px;
+}
+
+html.header-compact .modern-header__logo {
+    width: 33px;
+    height: 33px;
+}
+
+html.header-compact .modern-header__name {
+    font-size: 24px !important;
+}
+
+@media (min-width: 901px) {
+    html.header-compact .modern-header__navigation {
+      padding: 3px;
+  }
+
+    html.header-compact .modern-header__link {
+      min-height: 28px;
+      padding: 4px 12px;
+      font-size: 14px;
+  }
+
+    html.header-compact .modern-header .theme-toggle {
+      transform: scale(0.85);
+  }
+}
+
+@media (max-width: 900px) {
+    html.header-compact .modern-header__inner {
+      min-height: 44px;
+  }
+
+    html.header-compact .modern-header__name {
+      font-size: 20px !important;
+  }
+
+    html.header-compact .modern-header .theme-toggle {
+      transform: scale(0.85);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .modern-header__inner,
+    .modern-header__logo,
+    .modern-header__name,
+    .modern-header__link,
+    .modern-header__navigation,
+    .modern-header .theme-toggle {
+      transition: none;
+  }
+}
+
+/* Phones: keep the theme switch vertically centred while it shrinks
+   (its base style centres it with translateY(-50%)). */
+@media (max-width: 900px) {
+    html.header-compact .modern-header .theme-toggle--mobile {
+      transform: translateY(-50%) scale(0.85);
+  }
+}
+
+/* Navbar shrink animation, twice as fast. */
+.modern-header__inner,
+.modern-header__logo,
+.modern-header__name,
+.modern-header__link,
+.modern-header__navigation,
+.modern-header .theme-toggle {
+    transition-duration: 0.15s;
+}

@@ -151,7 +151,7 @@ The Nerfies interpolation slider scrubs through a folder of numbered frames, whi
 
 ## Related Work
 
-Point readers to concurrent and related projects here. [Nerfies](https://nerfies.github.io) is the origin of this layout, and the lab's [Research Areas](/research-areas.html) page lists its other projects. Ordinary Markdown links are fine.
+Point readers to concurrent and related projects here. [Nerfies](https://nerfies.github.io) is the origin of this layout, and the lab's [Research Areas](/research-areas) page lists its other projects. Ordinary Markdown links are fine.
 
 ## Acknowledgments
 

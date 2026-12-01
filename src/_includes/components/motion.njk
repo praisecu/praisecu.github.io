@@ -1,0 +1,17 @@
+{#
+  Site-wide scroll reveal (css/motion.css, js/motion.js).
+  The inline script marks html.motion before first paint so content
+  below the fold starts hidden; a fallback reveals everything if the
+  script never runs.
+#}
+<link rel="stylesheet" href="/css/motion.css">
+<script>
+  (function (d) {
+    if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    d.classList.add("motion");
+    setTimeout(function () {
+      if (!d.classList.contains("motion-ready")) d.classList.remove("motion");
+    }, 3000);
+  })(document.documentElement);
+</script>
+<script src="/js/motion.js" defer></script>

@@ -285,7 +285,6 @@ html[data-theme="dark"] .media-item__speaker,
 html[data-theme="dark"] .team-join__text,
 html[data-theme="dark"] .team-lead__role,
 html[data-theme="dark"] .team-card__role,
-html[data-theme="dark"] .team-alumni__destination,
 html[data-theme="dark"] .teaching-course__description,
 html[data-theme="dark"] .teaching-archive__text,
 html[data-theme="dark"] .course-content__body,
@@ -1432,4 +1431,158 @@ html[data-theme="dark"] .course-quick__row-link:hover,
 html[data-theme="dark"] .course-quick__row-link:focus-visible {
   color: #ffffff !important;
   text-decoration-color: #f4d978 !important;
+}
+
+/* =========================================================
+   Link pills (publications, research areas, media):
+   brighter, bolder text for contrast in both themes
+   ========================================================= */
+
+html .publication-item__links a,
+html .research-card__links a,
+html .media-item__links a {
+  background: #1d1e00 !important;
+  border-color: #1d1e00 !important;
+  color: #f6ecc9 !important;
+  font-weight: 700 !important;
+}
+
+html .publication-item__links a i,
+html .research-card__links a i,
+html .media-item__links a i {
+  color: #d9c07a !important;
+}
+
+html .publication-item__links a:hover,
+html .publication-item__links a:focus-visible,
+html .research-card__links a:hover,
+html .research-card__links a:focus-visible,
+html .media-item__links a:hover,
+html .media-item__links a:focus-visible {
+  background: #cfb97d !important;
+  border-color: #cfb97d !important;
+  color: #11120d !important;
+}
+
+html .publication-item__links a:hover i,
+html .research-card__links a:hover i,
+html .media-item__links a:hover i {
+  color: #11120d !important;
+}
+
+html[data-theme="dark"] .publication-item__links a,
+html[data-theme="dark"] .research-card__links a,
+html[data-theme="dark"] .media-item__links a {
+  background: #cfb97d !important;
+  border-color: #cfb97d !important;
+  color: #11120d !important;
+}
+
+html[data-theme="dark"] .publication-item__links a i,
+html[data-theme="dark"] .research-card__links a i,
+html[data-theme="dark"] .media-item__links a i {
+  color: #11120d !important;
+}
+
+html[data-theme="dark"] .publication-item__links a:hover,
+html[data-theme="dark"] .publication-item__links a:focus-visible,
+html[data-theme="dark"] .research-card__links a:hover,
+html[data-theme="dark"] .research-card__links a:focus-visible,
+html[data-theme="dark"] .media-item__links a:hover,
+html[data-theme="dark"] .media-item__links a:focus-visible {
+  background: #f0e0b0 !important;
+  border-color: #f0e0b0 !important;
+}
+
+/* Pill polish: consistent size, icon spacing, gentle lift on hover. */
+html .publication-item__links a,
+html .media-item__links a,
+html .publication-item__cite {
+  gap: 7px !important;
+  padding: 7px 13px !important;
+  border-radius: 999px !important;
+  font-size: 13px !important;
+  line-height: 1.1 !important;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease,
+    box-shadow 0.2s ease !important;
+}
+
+html .publication-item__links a:hover,
+html .media-item__links a:hover,
+html .publication-item__cite:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12);
+}
+
+/* Research areas: project chips are light tags with an outbound arrow. */
+html .research-card__links a {
+  gap: 6px !important;
+  padding: 6px 12px !important;
+  border: 1px solid #ddd4b9 !important;
+  border-radius: 999px !important;
+  background: #fbfaf6 !important;
+  color: #1d1e00 !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+}
+
+html .research-card__links a i {
+  order: 2;
+  color: #b0912f !important;
+  font-size: 10px !important;
+}
+
+html .research-card__links a:hover,
+html .research-card__links a:focus-visible {
+  border-color: #1d1e00 !important;
+  background: #1d1e00 !important;
+  color: #f6ecc9 !important;
+}
+
+html .research-card__links a:hover i {
+  color: #cfb97d !important;
+}
+
+html[data-theme="dark"] .research-card__links a {
+  border-color: #45483e !important;
+  background: #22241f !important;
+  color: #e8e3d3 !important;
+}
+
+html[data-theme="dark"] .research-card__links a i {
+  color: #cfb97d !important;
+}
+
+html[data-theme="dark"] .research-card__links a:hover,
+html[data-theme="dark"] .research-card__links a:focus-visible {
+  border-color: #cfb97d !important;
+  background: #cfb97d !important;
+  color: #11120d !important;
+}
+
+html[data-theme="dark"] .research-card__links a:hover i {
+  color: #11120d !important;
+}
+
+/* Media link pills in dark mode: dark surface, bright text and a gold
+   outline, so outlet logos and labels both stand out. */
+html[data-theme="dark"] .media-page .media-item__links a {
+  border: 1px solid rgba(207, 185, 125, 0.45) !important;
+  background: #24261f !important;
+  color: #f4e9c8 !important;
+}
+
+html[data-theme="dark"] .media-page .media-item__links a i {
+  color: #d9c07a !important;
+}
+
+html[data-theme="dark"] .media-page .media-item__links a:hover,
+html[data-theme="dark"] .media-page .media-item__links a:focus-visible {
+  border-color: #cfb97d !important;
+  background: #cfb97d !important;
+  color: #11120d !important;
+}
+
+html[data-theme="dark"] .media-page .media-item__links a:hover i {
+  color: #11120d !important;
 }

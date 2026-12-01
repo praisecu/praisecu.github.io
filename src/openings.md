@@ -9,7 +9,7 @@ permalink: /openings.html
 social_image: https://www.praisecu.com/img/social/praise-card-hiring.png
 application_url: https://docs.google.com/forms/d/e/1FAIpQLSfA0xLpkuVtN-qBf3MbCOWhOdaIUAixtstRAHOpWJuliOD89g/viewform?usp=sf_link
 application_label: Submit an Application
-secondary_url: /research-areas.html
+secondary_url: /research-areas
 secondary_label: Explore Research Areas
 
 postings:

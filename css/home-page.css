@@ -3431,3 +3431,212 @@
     font-style: italic;
     line-height: 1.4;
 }
+
+/* =========================================================
+   Modern lab introduction: narrow centred column, lead line,
+   pill buttons
+   ========================================================= */
+
+.home-about {
+    padding: 40px 24px 44px;
+    background:
+      radial-gradient(ellipse 60% 120% at 50% 0%, rgba(207, 185, 125, 0.14), transparent 70%),
+      #fbfaf7;
+}
+
+.home-about__container {
+    width: min(820px, calc(100% - 48px));
+}
+
+.home-about__kicker {
+    display: inline-block;
+    margin: 0 0 12px;
+    padding: 6px 13px;
+    border: 1px solid #ddd4b9;
+    border-radius: 999px;
+    background: #ffffff;
+    color: #6f5d1b;
+    font-family: "Nunito Sans", "Nunito", sans-serif;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.home-about__title {
+    margin-bottom: 16px;
+    font-size: clamp(28px, 3.4vw, 40px);
+    font-weight: 800;
+}
+
+.home-about__copy {
+    max-width: 760px;
+    font-size: 16px;
+    line-height: 1.7;
+    text-align: center;
+}
+
+.home-about__copy p {
+    margin-bottom: 10px;
+}
+
+.home-about__copy p:first-child {
+    color: #2d2d28;
+    font-size: 18px;
+}
+
+.home-about__actions {
+    margin-top: 22px;
+    gap: 10px;
+}
+
+.home-about .home-button {
+    gap: 9px;
+    padding: 11px 20px;
+    border-radius: 999px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease,
+      border-color 0.2s ease, color 0.2s ease;
+}
+
+.home-about .home-button:hover,
+.home-about .home-button:focus-visible {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
+}
+
+.home-about .home-button i {
+    font-size: 12px;
+    transition: transform 0.2s ease;
+}
+
+.home-about .home-button:hover i {
+    transform: translateX(3px);
+}
+
+.home-about span.home-button__dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #2fb45a;
+    box-shadow: 0 0 0 0 rgba(47, 180, 90, 0.6);
+    animation: home-dot-pulse 2s infinite;
+}
+
+@keyframes home-dot-pulse {
+    70% { box-shadow: 0 0 0 7px rgba(47, 180, 90, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(47, 180, 90, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .home-about span.home-button__dot { animation: none; }
+}
+
+html[data-theme="dark"] .home-about {
+    background:
+      radial-gradient(ellipse 60% 120% at 50% 0%, rgba(207, 185, 125, 0.1), transparent 70%),
+      #12130f !important;
+}
+
+html[data-theme="dark"] .home-about__kicker {
+    border-color: #45483e;
+    background: #191b17;
+    color: #d6bd72;
+}
+
+html[data-theme="dark"] .home-about__copy p:first-child {
+    color: #e8e3d3;
+}
+
+@media (max-width: 600px) {
+    .home-about {
+      padding: 28px 16px 32px;
+  }
+
+    .home-about__container {
+      width: 100%;
+  }
+
+    .home-about__copy {
+      font-size: 15px;
+  }
+
+    .home-about__copy p:first-child {
+      font-size: 16px;
+  }
+}
+
+/* Keep the welcome line on one line on desktop. */
+@media (min-width: 1000px) {
+    .home-about__container {
+      width: min(960px, calc(100% - 48px));
+  }
+
+    .home-about__copy {
+      max-width: 900px;
+  }
+
+    .home-about__copy p:first-child {
+      font-size: 17px;
+      white-space: nowrap;
+  }
+}
+
+/* Justified body paragraphs; the last line of each stays centred. */
+.home-about__copy p:not(:first-child) {
+    text-align: justify;
+    text-align-last: center;
+    hyphens: manual;
+}
+
+/* News "open" icon: a clean arrow in a round button that slides on hover. */
+html:not(#_) .news-entry__arrow {
+    width: 30px !important;
+    height: 30px !important;
+    border-radius: 50% !important;
+    font-size: 12px !important;
+}
+
+html:not(#_) .news-entry__arrow i {
+    transition: transform 0.2s ease;
+}
+
+html:not(#_) .news-entry__link:hover .news-entry__arrow {
+    transform: none !important;
+}
+
+html:not(#_) .news-entry__link:hover .news-entry__arrow i {
+    transform: translateX(2px);
+}
+
+/* Dark mode: a visible hover highlight on news items. */
+html:not(#_)[data-theme="dark"] .news-feed a.news-entry__link:hover,
+html:not(#_)[data-theme="dark"] .news-feed a.news-entry__link:focus-visible {
+    background: #26281f !important;
+}
+
+html:not(#_)[data-theme="dark"] .news-feed a.news-entry__link:hover .news-entry__title {
+    color: #e4cc80 !important;
+}
+
+html:not(#_)[data-theme="dark"] .news-feed a.news-entry__link:hover .news-entry__arrow {
+    border-color: #cfb97d !important;
+    background: #cfb97d !important;
+    color: #11120d !important;
+}
+
+/* Light mode: matching soft highlight. */
+html:not(#_):not([data-theme="dark"]) .news-feed a.news-entry__link:hover {
+    background: #fbf8ee !important;
+}
+
+/* News hover accent: a short vertical gold bar on the left edge,
+   instead of a line along the top right. */
+html:not(#_) .news-feed .news-entry__link::after {
+    top: 18% !important;
+    bottom: 18% !important;
+    left: 0 !important;
+    right: auto !important;
+    width: 3px !important;
+    height: auto !important;
+    border-radius: 0 3px 3px 0 !important;
+}

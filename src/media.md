@@ -91,6 +91,7 @@ media_coverage:
 
   - title: "Are Robot Bees The Future? | Planet Fix"
     source: BBC Earth
+    logo: /img/media/logos/bbc.com.png
     date: April 2023
     image: https://chahatdeep.github.io/assets/img/research/RoboBeeHive2.jpg
     primary_url: https://www.youtube.com/watch?v=ed3jg-xQfPw
@@ -101,6 +102,7 @@ media_coverage:
     links:
       - label: BBC
         type: video
+        logo: /img/media/logos/bbc.com.png
         url: https://www.youtube.com/watch?v=ed3jg-xQfPw
       - label: UMD
         type: project

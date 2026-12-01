@@ -78,6 +78,7 @@
   {% include "components/seo.njk" %}
 
   {% include "components/analytics.njk" %}
+  {% include "components/motion.njk" %}
 
   {% include "components/pwa-head.njk" %}
 </head>
@@ -102,9 +103,29 @@
   </section>
 
   <section class="publications-page-section">
+    {% set years = [] %}
+    {% for p in publications %}{% if p.year not in years %}{% if years.push(p.year) %}{% endif %}{% endif %}{% endfor %}
+
+    <div class="pub-toolbar" role="search">
+      <label class="pub-search">
+        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+        <input type="search" id="pub-search" placeholder="Search title, author or venue" aria-label="Search publications">
+      </label>
+      <div class="pub-years" role="group" aria-label="Filter by year">
+        <button type="button" class="pub-chip is-active" data-year="all">All <b>{{ publications | length }}</b></button>
+        {% for y in years %}
+          <button type="button" class="pub-chip" data-year="{{ y }}">{{ y }}</button>
+        {% endfor %}
+      </div>
+    </div>
+
     <div class="publications-list">
+      <p class="pub-empty" hidden>No publications match that search.</p>
       {% for publication in publications %}
-        <article class="publication-item">
+        {% if loop.first or publications[loop.index0 - 1].year != publication.year %}
+          <h2 class="pub-year" data-year="{{ publication.year }}">{{ publication.year }}</h2>
+        {% endif %}
+        <article class="publication-item" data-year="{{ publication.year }}" data-text="{{ (publication.title ~ ' ' ~ publication.authors ~ ' ' ~ publication.venue) | lower }}">
           {% if publication.primary_url %}
             <a
               class="publication-item__media"
@@ -123,9 +144,14 @@
 
           <div class="publication-item__body">
             <div class="publication-item__heading">
-              <h2 class="publication-item__title">
-                {{ publication.title }}
-              </h2>
+              {% set card_url = publication | cardUrl %}
+              <h3 class="publication-item__title">
+                {% if card_url %}
+                  <a class="publication-item__card-link" href="{{ card_url }}"{% if card_url.startsWith("http") %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ publication.title }}</a>
+                {% else %}
+                  {{ publication.title }}
+                {% endif %}
+              </h3>
 
               <p class="publication-item__date">
                 {{ publication.date }}
@@ -158,20 +184,20 @@
                     rel="noopener noreferrer"
                   >
                     {% if link.type == "project" %}
-                      <i class="fa fa-globe" aria-hidden="true"></i>
+                      <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
                     {% elif link.type == "video" %}
-                      <i class="fa fa-video-camera" aria-hidden="true"></i>
+                      <i class="fa-brands fa-youtube" aria-hidden="true"></i>
                     {% elif link.type == "code" %}
-                      <i class="fa fa-code" aria-hidden="true"></i>
+                      <i class="fa-brands fa-github" aria-hidden="true"></i>
                     {% elif link.type == "cover" %}
-                      <i class="fa fa-picture-o" aria-hidden="true"></i>
+                      <i class="fa-regular fa-image" aria-hidden="true"></i>
                     {% elif link.type == "social" %}
                       <i
                         class="fa-brands fa-x-twitter"
                         aria-hidden="true"
                       ></i>
                     {% else %}
-                      <i class="fa fa-file" aria-hidden="true"></i>
+                      <i class="fa-solid fa-file-pdf" aria-hidden="true"></i>
                     {% endif %}
 
                     <span>{{ link.label }}</span>
@@ -184,7 +210,7 @@
                 class="publication-item__cite"
                 data-bibtex="{{ publication | bibtex }}"
               >
-                <i class="fa fa-quote-right" aria-hidden="true"></i>
+                <i class="fa-solid fa-quote-left" aria-hidden="true"></i>
 
                 <span class="publication-item__cite-label">
                   Cite
@@ -198,7 +224,44 @@
   </section>
 </main>
 
-{% include "components/edit-page.njk" %}
+<script>
+  (function () {
+    var input = document.getElementById("pub-search");
+    var chips = document.querySelectorAll(".pub-chip");
+    var items = document.querySelectorAll(".publication-item");
+    var heads = document.querySelectorAll(".pub-year");
+    var empty = document.querySelector(".pub-empty");
+    var year = "all";
+
+    function apply() {
+      var q = (input.value || "").trim().toLowerCase();
+      var shown = {};
+      var count = 0;
+      items.forEach(function (el) {
+        var ok = (year === "all" || el.dataset.year === year) &&
+          (!q || el.dataset.text.indexOf(q) !== -1);
+        el.hidden = !ok;
+        if (ok) {
+          shown[el.dataset.year] = true;
+          count++;
+          el.classList.add("is-visible");
+        }
+      });
+      heads.forEach(function (h) { h.hidden = !shown[h.dataset.year]; });
+      empty.hidden = count > 0;
+    }
+
+    chips.forEach(function (chip) {
+      chip.addEventListener("click", function () {
+        chips.forEach(function (c) { c.classList.toggle("is-active", c === chip); });
+        year = chip.dataset.year;
+        apply();
+      });
+    });
+    input.addEventListener("input", apply);
+  })();
+</script>
+
 
   {% include "components/modern-footer.njk" %}
   <script src="/js/jquery.js"></script>

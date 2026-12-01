@@ -397,7 +397,7 @@ h3.sec { font-size: 1.125rem; margin: 0.25rem 0 0.75rem; font-weight: 800; }
           <h3 class="sec">Latest news</h3>
           <div class="news">
             {%- for item in newsPage.news | sortNewsNewest | take(6) %}
-            <a class="tile" href="{{ src(item.url) if item.url else '/news.html' }}"{{ ext(item.url) }}>
+            <a class="tile" href="{{ src(item.url) if item.url else '/news' }}"{{ ext(item.url) }}>
               <span class="n-img">{{ thumb(item.home_image or item.image, item.image_alt) }}</span>
               <span class="n-txt"><time>{{ item.date }}</time><b>{{ item.title }}</b></span>
             </a>
@@ -412,7 +412,7 @@ h3.sec { font-size: 1.125rem; margin: 0.25rem 0 0.75rem; font-weight: 800; }
       <div class="pane">
         <div class="head">
           <div><h2>{{ pubs.title }}</h2><p>{{ pubs.summary }}</p></div>
-          <a class="pill" href="/publications.html">Open <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+          <a class="pill" href="/publications">Open <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
         </div>
         <div class="body">
           <div class="pubs">
@@ -442,7 +442,7 @@ h3.sec { font-size: 1.125rem; margin: 0.25rem 0 0.75rem; font-weight: 800; }
       <div class="pane">
         <div class="head">
           <div><h2>{{ research.title }}</h2><p>{{ research.summary }}</p></div>
-          <a class="pill" href="/research-areas.html">Open <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+          <a class="pill" href="/research-areas">Open <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
         </div>
         <div class="body">
           <div class="areas">
@@ -470,7 +470,7 @@ h3.sec { font-size: 1.125rem; margin: 0.25rem 0 0.75rem; font-weight: 800; }
       <div class="pane">
         <div class="head">
           <div><h2>{{ teach.title }}</h2><p>{{ teach.kicker }}</p></div>
-          <a class="pill" href="/teaching.html">Open <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+          <a class="pill" href="/teaching">Open <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
         </div>
         <div class="body">
           {%- for term in teach.teaching_terms %}
@@ -496,7 +496,7 @@ h3.sec { font-size: 1.125rem; margin: 0.25rem 0 0.75rem; font-weight: 800; }
       <div class="pane">
         <div class="head">
           <div><h2>{{ team.title }}</h2><p>{{ team.kicker }}</p></div>
-          <a class="pill" href="/team.html">Open <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+          <a class="pill" href="/team">Open <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
         </div>
         <div class="body">
           {%- set pi = team.principal_investigator %}
@@ -546,7 +546,7 @@ h3.sec { font-size: 1.125rem; margin: 0.25rem 0 0.75rem; font-weight: 800; }
       <div class="pane">
         <div class="head">
           <div><h2>{{ media.title }}</h2><p>{{ media.summary }}</p></div>
-          <a class="pill" href="/media.html">Open <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+          <a class="pill" href="/media">Open <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
         </div>
         <div class="body">
           <h3 class="sec">In the news</h3>
@@ -597,7 +597,7 @@ h3.sec { font-size: 1.125rem; margin: 0.25rem 0 0.75rem; font-weight: 800; }
       <div class="pane">
         <div class="head">
           <div><h2>{{ openings.title }}</h2><p>{{ openings.kicker }}</p></div>
-          <a class="pill" href="/openings.html">Open <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+          <a class="pill" href="/openings">Open <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
         </div>
         <div class="body">
           {%- for post in openings.postings %}
@@ -611,7 +611,7 @@ h3.sec { font-size: 1.125rem; margin: 0.25rem 0 0.75rem; font-weight: 800; }
             {%- endif %}
             <div class="actions">
               {%- if post.apply_url %}<a class="pill gold" href="{{ post.apply_url }}"{{ ext(post.apply_url) }}>{{ post.apply_label or "Apply" }} <i class="fa-solid fa-arrow-right"></i></a>{% endif %}
-              <a class="pill" href="/openings.html">Details</a>
+              <a class="pill" href="/openings">Details</a>
             </div>
             {%- if post.apply_note %}<p class="note">{{ post.apply_note }}</p>{% endif %}
           </div>

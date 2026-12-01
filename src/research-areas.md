@@ -3,7 +3,10 @@ layout: layouts/research-areas.njk
 title: Research Areas
 nav: research
 kicker: Research at PRAISe
-summary: Minimal perception, novel sensing, and onboard computation for tiny robot autonomy.
+summary: >-
+  We pioneer minimal perception frameworks that enable tiny robot autonomy
+  through onboard novel sensing and computation, and we strive to use our
+  robotics solutions to do good for humanity and nature.
 description: "Research at the PRAISe Lab spanning minimal perception, active vision, novel sensing, computational imaging and onboard computation for tiny robot autonomy."
 permalink: /research-areas.html
 
@@ -16,6 +19,12 @@ research_areas:
       challenge is to solve the problem of navigation on these tiny drones
       using limited resources and constraints.
     links:
+      - label: TinyFlow
+        url: /research/TinyFlow
+        external: false
+      - label: NibbleFlow
+        url: /research/NibbleFlow
+        external: false
       - label: Active HumanPose
         url: https://arxiv.org/pdf/2407.01811
       - label: AMI-EV
@@ -41,6 +50,9 @@ research_areas:
       improve robot perception and decision-making by mimicking the efficiency
       and adaptability of biological systems.
     links:
+      - label: UltimateFlow
+        url: /research/UltimateFlow
+        external: false
       - label: CodedEvents
         url: https://intelligent-sensing.github.io/papers/CodedEvents.html
       - label: AMI-EV
@@ -59,6 +71,12 @@ research_areas:
       drone hardware, focusing on embedded design and CAD. Join us to innovate
       and create cutting-edge solutions in aerial robotics.
     links:
+      - label: Fold-to-Fit
+        url: /research/fold-to-fit
+        external: false
+      - label: TinyFlow
+        url: /research/TinyFlow
+        external: false
       - label: Ajna
         url: https://prg.cs.umd.edu/Ajna
       - label: Minimal Perception
@@ -94,6 +112,12 @@ research_areas:
       enabling robust performance in diverse and dynamic environments. We
       utilize such models to provide a safe, versatile and scalable approach,
       enhancing autonomous decision-making and adaptability in robotic systems.
+    links:
+      - label: VESTA-Bound
+        url: /img/papers/VESTA-Bound-ICRA-SpaRo-2026.pdf
+      - label: UltimateFlow
+        url: /research/UltimateFlow
+        external: false
 
   - title: Sim2Real
     image: https://chahatdeep.github.io/assets/img/research/worldgen_S.gif
@@ -133,15 +157,7 @@ research_areas:
         url: https://www.voanews.com/a/episode_worlds-smallest-drones-could-revolutionize-agriculture-search-and-rescue-efforts-4765706/6117930.html
         icon: video
       - label: More
-        url: /media.html
+        url: /media
         icon: paperclip
         external: false
 ---
-
-At **PRAISe**, we pioneer minimal perception framework enabling tiny robot
-autonomy through onboard novel sensing and computation. We strive to employ
-our robotics solutions to do good and to make meaningful contributions to
-humanity and nature.
-
-Please read through our [recent publications](/publications.html) for more details.
-Interested in one or more of these areas? [Apply here](/openings.html).

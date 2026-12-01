@@ -830,3 +830,360 @@
     text-align: center !important;
   }
 }
+/* =========================================================
+   Course cards: one card per course, semesters as pills
+   ========================================================= */
+
+.teaching-page .modern-page-hero {
+    padding: 26px 24px 24px;
+}
+
+.teaching-page .modern-page-kicker {
+    margin-bottom: 10px;
+}
+
+.teaching-page .modern-page-title {
+    font-size: clamp(32px, 3.6vw, 44px);
+}
+
+.teaching-page .teaching-page-section {
+    padding-top: 26px;
+}
+
+.tc-list {
+    display: grid;
+    gap: 16px;
+    margin-bottom: 28px;
+}
+
+.tc-card {
+    display: grid;
+    grid-template-columns: 210px minmax(0, 1fr) 230px;
+    gap: 22px;
+    align-items: stretch;
+    padding: 16px;
+    background: #ffffff;
+    border: 1px solid #e5e5e1;
+    border-radius: 18px;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.045);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.tc-card:hover {
+    border-color: rgba(207, 185, 125, 0.8);
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.07);
+    transform: translateY(-2px);
+}
+
+.tc-card__media {
+    display: block;
+    overflow: hidden;
+    border-radius: 12px;
+    background: #11120d;
+    aspect-ratio: 16 / 10;
+    align-self: center;
+}
+
+.tc-card__media img,
+.tc-card__media video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.tc-card__media--contain img {
+    object-fit: contain;
+}
+
+.tc-card:hover .tc-card__media img,
+.tc-card:hover .tc-card__media video {
+    transform: scale(1.04);
+}
+
+.tc-card__main {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-width: 0;
+    padding: 4px 0;
+}
+
+.tc-card__badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-bottom: 9px;
+}
+
+/* Spans are styled globally by praise-style.css, so set everything. */
+.tc-card span.tc-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 11px;
+    border: 1px solid #ddd4b9;
+    border-radius: 999px;
+    background: #fbfaf6;
+    color: #4a4428;
+    font-family: "Nunito Sans", "Nunito", sans-serif;
+    font-size: 12.5px;
+    font-weight: 700;
+    line-height: 1.1;
+}
+
+.tc-card span.tc-badge i {
+    color: #b0912f;
+    font-size: 11px;
+}
+
+.tc-card span.tc-badge--code {
+    border-color: #1d1e00;
+    background: #1d1e00;
+    color: #cfb97d;
+    letter-spacing: 0.02em;
+}
+
+.tc-card__title {
+    margin: 0;
+    font-family: "Nunito Sans", "Nunito", sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+}
+
+.tc-card__title a {
+    color: #1d1e00 !important;
+    text-decoration: none !important;
+}
+
+.tc-card__title a:hover {
+    color: #8a7330 !important;
+}
+
+.tc-card__subtitle {
+    margin: 3px 0 0;
+    color: #8a7330;
+    font-family: "Nunito Sans", "Nunito", sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.tc-card__desc {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    margin: 8px 0 10px;
+    color: #5f5f58;
+    font-size: 14px;
+    line-height: 1.55;
+}
+
+.tc-card__latest {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin-top: auto;
+    color: #8a7330 !important;
+    font-family: "Nunito Sans", "Nunito", sans-serif;
+    font-size: 14px;
+    font-weight: 800;
+    text-decoration: none !important;
+}
+
+.tc-card__latest i {
+    font-size: 12px;
+    transition: transform 0.2s ease;
+}
+
+.tc-card__latest:hover i {
+    transform: translateX(4px);
+}
+
+.tc-card__terms {
+    padding: 6px 0 6px 20px;
+    border-left: 1px solid #ecebe5;
+}
+
+.tc-card__count {
+    margin: 0 0 9px;
+    color: #1d1e00;
+    font-family: "Nunito Sans", "Nunito", sans-serif;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.tc-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.tc-pill {
+    padding: 5px 11px;
+    border: 1px solid #dcdcd5;
+    border-radius: 999px;
+    color: #3c3c36 !important;
+    font-family: "Nunito Sans", "Nunito", sans-serif;
+    font-size: 12.5px;
+    font-weight: 700;
+    text-decoration: none !important;
+    transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.tc-pill:hover,
+.tc-pill:focus-visible {
+    border-color: #cfb97d;
+    background: rgba(207, 185, 125, 0.14);
+}
+
+.tc-pill.is-latest {
+    border-color: #cfb97d;
+    background: #cfb97d;
+    color: #11120d !important;
+}
+
+/* Dark mode */
+
+html[data-theme="dark"] .tc-card {
+    background: #191b17;
+    border-color: #373a32;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.2);
+}
+
+html[data-theme="dark"] .tc-card:hover {
+    border-color: rgba(207, 185, 125, 0.7);
+}
+
+html[data-theme="dark"] .tc-card span.tc-badge {
+    border-color: #45483e;
+    background: #22241f;
+    color: #e8e3d3;
+}
+
+html[data-theme="dark"] .tc-card span.tc-badge--code {
+    border-color: #cfb97d;
+    background: #cfb97d;
+    color: #11120d;
+}
+
+html[data-theme="dark"] .tc-card span.tc-badge--code i,
+html[data-theme="dark"] .tc-card span.tc-badge i {
+    color: #cfb97d;
+}
+
+html[data-theme="dark"] .tc-card__title a {
+    color: #f2efe6 !important;
+}
+
+html[data-theme="dark"] .tc-card__title a:hover,
+html[data-theme="dark"] .tc-card__subtitle,
+html[data-theme="dark"] .tc-card__latest {
+    color: #d6bd72 !important;
+}
+
+html[data-theme="dark"] .tc-card__desc {
+    color: #b9b7ad;
+}
+
+html[data-theme="dark"] .tc-card__terms {
+    border-color: #34362f;
+}
+
+html[data-theme="dark"] .tc-card__count {
+    color: #e8e3d3;
+}
+
+html[data-theme="dark"] .tc-pill {
+    border-color: #45483e;
+    color: #e0dccf !important;
+}
+
+html[data-theme="dark"] .tc-pill.is-latest {
+    border-color: #cfb97d;
+    background: #cfb97d;
+    color: #11120d !important;
+}
+
+/* Tablet and phone */
+
+@media (max-width: 900px) {
+    .tc-card {
+      grid-template-columns: 170px minmax(0, 1fr);
+  }
+
+    .tc-card__terms {
+      grid-column: 1 / -1;
+      padding: 12px 0 0;
+      border-left: 0;
+      border-top: 1px solid #ecebe5;
+  }
+
+    html[data-theme="dark"] .tc-card__terms {
+      border-color: #34362f;
+  }
+}
+
+@media (max-width: 600px) {
+    .teaching-page .modern-page-hero {
+      padding: 20px 16px 18px;
+  }
+
+    .tc-card {
+      grid-template-columns: 1fr;
+      gap: 14px;
+      padding: 14px;
+  }
+
+    .tc-card__media {
+      aspect-ratio: 16 / 8;
+  }
+}
+
+/* Banners fill the thumbnail; the centred title stays visible. */
+.tc-card__media {
+    aspect-ratio: 16 / 9;
+}
+
+.tc-card__media--contain img {
+    object-fit: cover;
+    object-position: center;
+}
+
+/* Whole card opens the latest semester; pills keep their own links. */
+.tc-card {
+    position: relative;
+    cursor: pointer;
+}
+
+.tc-card__title a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: 18px;
+}
+
+.tc-card__latest,
+.tc-pill,
+.tc-card__media {
+    position: relative;
+    z-index: 2;
+}
+
+/* Clean rounded corners on videos: clip with a mask so the GPU-composited
+   video layer cannot bleed past the radius. */
+.tc-card__media {
+    isolation: isolate;
+    -webkit-mask-image: -webkit-radial-gradient(white, black);
+    mask-image: radial-gradient(white, black);
+}
+
+.tc-card__media img,
+.tc-card__media video {
+    border-radius: inherit;
+    backface-visibility: hidden;
+}

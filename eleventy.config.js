@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 
 import markdownIt from "markdown-it";
 
@@ -153,14 +153,77 @@ export default function (eleventyConfig) {
    * Sort news entries newest first using date_iso.
    */
   /*
-   * Public address of a page. Research project pages are linked without
-   * their .html suffix (GitHub Pages serves /research/Name for
-   * /research/Name.html), so the canonical URL and the sitemap use that
-   * form too.
+   * Public address of a page. Pages are linked without their .html
+   * suffix (GitHub Pages serves /name for /name.html), so the canonical
+   * URL and the sitemap use that form too.
    */
-  eleventyConfig.addFilter("publicUrl", (url = "/") =>
-    /^\/research\/[^/]+\.html$/.test(url) ? url.replace(/\.html$/, "") : url
-  );
+  eleventyConfig.addFilter("publicUrl", (url = "/") => {
+    if (url === "/index.html") return "/";
+    if (/^\/(404|offline)\.html$/.test(url)) return url;
+    return url.replace(/\/index\.html$/, "/").replace(/\.html$/, "");
+  });
+
+  /*
+   * Teaching page: group the term-by-term offerings into one entry per
+   * course (matched on title), newest offering first. Terms are listed
+   * newest first in src/teaching.md, so the first match is the latest.
+   */
+  eleventyConfig.addFilter("courseGroups", (terms = []) => {
+    const groups = [];
+    const byTitle = new Map();
+    for (const term of terms) {
+      for (const course of term.courses || []) {
+        let group = byTitle.get(course.title);
+        if (!group) {
+          group = {
+            ...course,
+            code: String(course.code || "").replace(/-\d+$/, ""),
+            offerings: []
+          };
+          byTitle.set(course.title, group);
+          groups.push(group);
+        }
+        group.offerings.push({ name: term.name, url: course.url });
+      }
+    }
+    for (const group of groups) {
+      const years = group.offerings
+        .map((o) => parseInt(String(o.name).replace(/\D+/g, ""), 10))
+        .filter(Boolean);
+      group.since = years.length ? Math.min(...years) : null;
+    }
+    return groups;
+  });
+
+  /* The course group a course page belongs to, or null. */
+  eleventyConfig.addFilter("courseGroupFor", (groups = [], url = "") => {
+    const clean = String(url).replace(/\.html$/, "");
+    return groups.find((g) => g.offerings.some((o) => o.url === clean)) || null;
+  });
+
+  /*
+   * Small outlet logo for a media link: img/media/logos/<host>.png, trying
+   * the full host first and then its parent domains (today.umd.edu falls
+   * back to umd.edu). Returns "" when there is no logo.
+   */
+  eleventyConfig.addFilter("mediaLogo", (url = "") => {
+    const match = /^https?:\/\/([^/]+)/i.exec(String(url));
+    if (!match) return "";
+    const parts = match[1].toLowerCase().replace(/^www\./, "").split(".");
+    for (let i = 0; i < parts.length - 1; i++) {
+      const host = parts.slice(i).join(".");
+      if (existsSync(`img/media/logos/${host}.png`)) {
+        return "/img/media/logos/" + host + ".png";
+      }
+    }
+    return "";
+  });
+
+  /* Where a publication card points: its project page, else its main link. */
+  eleventyConfig.addFilter("cardUrl", (publication = {}) => {
+    const project = (publication.links || []).find((l) => l.type === "project");
+    return (project && project.url) || publication.primary_url || "";
+  });
 
   eleventyConfig.addFilter("sortNewsNewest", (items = []) => {
     return [...items].sort((first, second) => {

@@ -4,6 +4,7 @@
 
 .course-page {
     overflow: hidden;
+    overflow: clip; /* clip, not hidden, so the sticky sidebar works */
     background: linear-gradient(180deg, #f7f7f4 0, #ffffff 420px);
     color: #1d1e00;
 }
@@ -4315,4 +4316,1752 @@ html[data-theme="dark"]
 .course-quick__row-link:focus {
     color: #1d1e00;
     text-decoration-color: #c8ae5c;
+}
+
+/* =========================================================
+   Modern course hero: back pill, badges, semester switcher
+   ========================================================= */
+
+.course-hero {
+    padding: 26px 24px 28px;
+}
+
+.course-page .course-hero__back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 14px;
+    padding: 7px 16px;
+    border: 1px solid #ddd4b9;
+    border-radius: 999px;
+    background: #ffffff;
+    color: #1d1e00 !important;
+    font-family: "Nunito Sans", "Nunito", sans-serif;
+    font-size: 14px;
+    font-weight: 800;
+    text-decoration: none !important;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.course-page .course-hero__back i {
+    font-size: 12px;
+    transition: transform 0.2s ease;
+}
+
+.course-page .course-hero__back:hover {
+    border-color: #cfb97d;
+}
+
+.course-page .course-hero__back:hover i {
+    transform: translateX(-3px);
+}
+
+.course-hero__badges {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 7px;
+    margin-bottom: 10px;
+}
+
+/* praise-style.css styles every span globally, so set everything. */
+.course-hero span.course-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 13px;
+    border: 1px solid #ddd4b9;
+    border-radius: 999px;
+    background: #fbfaf6;
+    color: #3f3a22;
+    font-family: "Nunito Sans", "Nunito", sans-serif;
+    font-size: 13.5px;
+    font-weight: 800;
+    line-height: 1.1;
+}
+
+.course-hero span.course-badge i {
+    color: #b0912f;
+    font-size: 12px;
+}
+
+.course-hero span.course-badge--code {
+    border-color: #1d1e00;
+    background: #1d1e00;
+    color: #cfb97d;
+}
+
+.course-hero .course-hero__name {
+    font-family: "Nunito Sans", "Nunito", sans-serif;
+    font-size: inherit;
+    font-weight: 800;
+    color: inherit;
+}
+
+.course-hero .course-hero__subtitle {
+    margin-top: 8px;
+    font-size: 16px;
+}
+
+.course-hero__terms {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 14px;
+}
+
+.course-term-pill {
+    padding: 5px 12px;
+    border: 1px solid #dcdcd5;
+    border-radius: 999px;
+    background: #ffffff;
+    color: #3c3c36 !important;
+    font-family: "Nunito Sans", "Nunito", sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none !important;
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.course-term-pill:hover {
+    border-color: #cfb97d;
+}
+
+.course-term-pill.is-current {
+    border-color: #cfb97d;
+    background: #cfb97d;
+    color: #11120d !important;
+}
+
+html[data-theme="dark"] .course-page .course-hero__back,
+html[data-theme="dark"] .course-term-pill {
+    border-color: #45483e;
+    background: #191b17;
+    color: #e8e3d3 !important;
+}
+
+html[data-theme="dark"] .course-hero span.course-badge {
+    border-color: #45483e;
+    background: #22241f;
+    color: #e8e3d3;
+}
+
+html[data-theme="dark"] .course-hero span.course-badge i {
+    color: #cfb97d;
+}
+
+html[data-theme="dark"] .course-hero span.course-badge--code,
+html[data-theme="dark"] .course-term-pill.is-current {
+    border-color: #cfb97d;
+    background: #cfb97d;
+    color: #11120d !important;
+}
+
+/* =========================================================
+   "On this page" sidebar on course pages
+   ========================================================= */
+
+.course-toc {
+    display: none;
+}
+
+@media (min-width: 1100px) {
+    .course-content__layout.has-toc {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 210px;
+      gap: 28px;
+      align-items: start;
+  }
+
+    .course-content__layout.has-toc .course-toc {
+      display: block;
+      position: sticky;
+      top: 96px;
+      max-height: calc(100vh - 120px);
+      overflow-y: auto;
+  }
+}
+
+.course-toc__title {
+    margin: 0 0 10px;
+    color: #1d1e00;
+    font-family: "Nunito Sans", "Nunito", sans-serif;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+}
+
+.course-toc__list {
+    margin: 0;
+    padding: 0 0 0 2px;
+    border-left: 1px solid #deddd5;
+    list-style: none;
+}
+
+.course-toc__list li {
+    margin: 0;
+}
+
+.course-toc__list a {
+    display: block;
+    margin-left: -1px;
+    padding: 6px 0 6px 14px;
+    border-left: 2px solid transparent;
+    color: #66665f !important;
+    font-family: "Nunito Sans", "Nunito", sans-serif;
+    font-size: 14px;
+    line-height: 1.35;
+    text-decoration: none !important;
+    transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.course-toc__list a:hover {
+    color: #1d1e00 !important;
+}
+
+.course-toc__list a.is-active {
+    border-left-color: #cfb97d;
+    color: #8a7330 !important;
+    font-weight: 800;
+}
+
+html[data-theme="dark"] .course-toc__title {
+    color: #e8e3d3;
+}
+
+html[data-theme="dark"] .course-toc__list {
+    border-color: #34362f;
+}
+
+html[data-theme="dark"] .course-toc__list a {
+    color: #b9b7ad !important;
+}
+
+html[data-theme="dark"] .course-toc__list a:hover {
+    color: #f2efe6 !important;
+}
+
+html[data-theme="dark"] .course-toc__list a.is-active {
+    color: #d6bd72 !important;
+}
+
+/* Land section headings below the sticky site header. */
+.course-content__body h2 {
+    scroll-margin-top: 96px;
+}
+
+/* =========================================================
+   Quick Information: compact card with buttons and tiles
+   ========================================================= */
+
+.course-page .course-quick {
+    padding: 20px 24px 0;
+}
+
+.cq {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 20px;
+    align-items: stretch;
+    padding: 18px 20px;
+    border: 1px solid #e3e1d8;
+    border-radius: 18px;
+    background: #ffffff;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.045);
+}
+
+.cq__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 16px;
+    margin-bottom: 14px;
+}
+
+.cq__title {
+    margin: 0;
+    color: #1d1e00;
+    font-family: "Nunito Sans", "Nunito", sans-serif;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+}
+
+.cq__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.cq__btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 14px;
+    border: 1px solid #ddd4b9;
+    border-radius: 999px;
+    background: #fbfaf6;
+    color: #1d1e00 !important;
+    font-family: "Nunito Sans", "Nunito", sans-serif;
+    font-size: 13.5px;
+    font-weight: 800;
+    line-height: 1.1;
+    text-decoration: none !important;
+    transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cq__btn i {
+    color: #b0912f;
+    font-size: 12px;
+}
+
+.cq__btn:hover,
+.cq__btn:focus-visible {
+    border-color: #cfb97d;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.07);
+    transform: translateY(-1px);
+}
+
+.cq__btn--primary {
+    border-color: #1d1e00;
+    background: #1d1e00;
+    color: #cfb97d !important;
+}
+
+.cq__btn--primary i {
+    color: #cfb97d;
+}
+
+.cq__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin: 0;
+}
+
+.cq__item {
+    min-width: 0;
+    padding: 9px 12px;
+    border: 1px solid #ecebe5;
+    border-radius: 12px;
+    background: #fafaf7;
+}
+
+.cq__item--wide {
+    grid-column: span 2;
+}
+
+.cq__item dt {
+    margin: 0 0 2px;
+    color: #8a7330;
+    font-family: "Nunito Sans", "Nunito", sans-serif;
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.cq__item dt i {
+    margin-right: 3px;
+    font-size: 11px;
+}
+
+.cq__item dd {
+    margin: 0;
+    color: #2d2d28;
+    font-family: "Open Sans", Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+.cq__item dd a {
+    color: #1d1e00 !important;
+    font-weight: 700;
+    text-decoration: none !important;
+    border-bottom: 1px solid #cfb97d;
+}
+
+.cq__item dd a i {
+    margin-left: 3px;
+    color: #b0912f;
+    font-size: 10px;
+}
+
+.cq__qr {
+    display: flex;
+    align-items: center;
+    padding-left: 20px;
+    border-left: 1px solid #ecebe5;
+}
+
+.cq__qr img {
+    width: 132px;
+    height: auto;
+}
+
+/* Dark mode */
+
+html[data-theme="dark"] .cq {
+    border-color: #373a32;
+    background: #191b17;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.2);
+}
+
+html[data-theme="dark"] .cq__title {
+    color: #f2efe6;
+}
+
+html[data-theme="dark"] .cq__btn {
+    border-color: #45483e;
+    background: #22241f;
+    color: #e8e3d3 !important;
+}
+
+html[data-theme="dark"] .cq__btn i {
+    color: #cfb97d;
+}
+
+html[data-theme="dark"] .cq__btn--primary {
+    border-color: #cfb97d;
+    background: #cfb97d;
+    color: #11120d !important;
+}
+
+html[data-theme="dark"] .cq__btn--primary i {
+    color: #11120d;
+}
+
+html[data-theme="dark"] .cq__item {
+    border-color: #34362f;
+    background: #141511;
+}
+
+html[data-theme="dark"] .cq__item dt {
+    color: #d6bd72;
+}
+
+html[data-theme="dark"] .cq__item dd,
+html[data-theme="dark"] .cq__item dd a {
+    color: #e8e3d3 !important;
+}
+
+html[data-theme="dark"] .cq__qr {
+    border-color: #34362f;
+}
+
+@media (max-width: 900px) {
+    .cq {
+      grid-template-columns: 1fr;
+  }
+
+    .cq__qr {
+      display: none;
+  }
+
+    .cq__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+    .course-page .course-quick {
+      padding: 14px 12px 0;
+  }
+
+    .cq {
+      padding: 14px;
+  }
+
+    .cq__grid {
+      grid-template-columns: 1fr;
+  }
+
+    .cq__item--wide {
+      grid-column: auto;
+  }
+}
+
+/* Back link sits in the badge row instead of its own row. */
+.course-page .course-hero__back {
+    margin: 0 4px 0 0;
+    padding: 6px 13px;
+    font-size: 13.5px;
+    line-height: 1.1;
+}
+
+/* Instructor tile with photo */
+.cq__item--person {
+    position: relative;
+    padding-left: 62px;
+}
+
+.cq__avatar {
+    position: absolute;
+    top: 50%;
+    left: 12px;
+    transform: translateY(-50%);
+    width: 40px;
+    height: 40px;
+    border: 2px solid #cfb97d;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.cq__item--person dt i {
+    display: none;
+}
+
+/* Compact course banner: the whole image, at a modest width. */
+.course-page .course-banner {
+    padding-top: 16px;
+}
+
+.course-page .course-banner img {
+    display: block;
+    width: 100%;
+    max-width: 640px;
+    height: auto;
+    margin: 0 auto;
+    border-radius: 16px;
+}
+
+/* =========================================================
+   Modern course content: each section is its own card,
+   left-aligned headings with a gold accent, ragged-right text.
+   ========================================================= */
+
+main.course-page .course-content {
+    padding-top: 20px;
+}
+
+main.course-page .course-content__surface {
+    overflow: visible;
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 0;
+    box-shadow: none !important;
+}
+
+main.course-page .course-content__body {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 0 !important;
+    font-size: 15.5px;
+    line-height: 1.7;
+}
+
+main.course-page .course-content-preamble,
+main.course-page .course-content-section,
+main.course-page .course-content-section:nth-of-type(odd),
+main.course-page .course-content-section:nth-of-type(even) {
+    padding: 22px 26px !important;
+    border: 1px solid #e5e5e1 !important;
+    border-radius: 18px;
+    background: #ffffff !important;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
+}
+
+main.course-page .course-content-preamble:empty {
+    display: none;
+}
+
+main.course-page .course-content__body h2,
+main.course-page .course-content-section > h2 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 12px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    color: #1d1e00;
+    font-size: 22px !important;
+    font-weight: 800;
+    letter-spacing: -0.015em;
+    text-align: left !important;
+}
+
+main.course-page .course-content__body h2::before {
+    flex: none;
+    width: 4px !important;
+    height: 22px !important;
+    margin: 0 !important;
+    border-radius: 999px;
+    background: #cfb97d !important;
+}
+
+main.course-page .course-content__body h2::after {
+    display: none !important;
+}
+
+main.course-page .course-content__body h3 {
+    margin: 18px 0 8px;
+    font-size: 17px;
+    text-align: left !important;
+}
+
+main.course-page .course-content__body p,
+main.course-page .course-content__body li {
+    text-align: justify !important;
+    text-justify: inter-word;
+    hyphens: auto;
+}
+
+main.course-page .course-content__body p {
+    margin: 0 0 10px;
+}
+
+/* Dark mode */
+
+html[data-theme="dark"] main.course-page .course-content-preamble,
+html[data-theme="dark"] main.course-page .course-content-section,
+html[data-theme="dark"] main.course-page .course-content-section:nth-of-type(odd),
+html[data-theme="dark"] main.course-page .course-content-section:nth-of-type(even) {
+    border-color: #373a32 !important;
+    background: #191b17 !important;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.2);
+}
+
+html[data-theme="dark"] main.course-page .course-content__body h2 {
+    color: #f2efe6 !important;
+}
+
+@media (max-width: 600px) {
+    main.course-page .course-content-preamble,
+    main.course-page .course-content-section,
+    main.course-page .course-content-section:nth-of-type(odd),
+    main.course-page .course-content-section:nth-of-type(even) {
+      padding: 16px 16px !important;
+      border-radius: 14px;
+  }
+
+    main.course-page .course-content__body h2,
+    main.course-page .course-content-section > h2 {
+      font-size: 19px !important;
+  }
+}
+
+main.course-page .course-content-preamble > :last-child,
+main.course-page .course-content-section > :last-child {
+    margin-bottom: 0 !important;
+}
+
+/* Small note under a Quick Information value (spans are styled globally). */
+.cq__item dd span.cq__note {
+    display: block;
+    margin-top: 2px;
+    color: #77776f;
+    font-family: "Open Sans", Arial, sans-serif;
+    font-size: 12.5px;
+    font-weight: 400;
+    line-height: 1.35;
+}
+
+html[data-theme="dark"] .cq__item dd span.cq__note {
+    color: #a9a79d;
+}
+
+/* Every section heading gets the gold accent bar and a hairline below. */
+main.course-page .course-content__body h2::before {
+    content: "" !important;
+    display: block !important;
+}
+
+main.course-page .course-content-section > h2 {
+    padding-bottom: 10px !important;
+    border-bottom: 1px solid #ecebe5 !important;
+}
+
+html[data-theme="dark"] main.course-page .course-content-section > h2 {
+    border-bottom-color: #34362f !important;
+}
+
+/* Course hero with the banner on the right. */
+.course-hero__grid {
+    display: block;
+}
+
+.course-hero--banner .course-hero__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr);
+    gap: 32px;
+    align-items: center;
+}
+
+.course-hero--banner .course-hero__inner {
+    text-align: left;
+}
+
+.course-hero--banner .course-hero__badges,
+.course-hero--banner .course-hero__terms,
+.course-hero--banner .course-hero__title,
+.course-hero--banner .course-hero__actions {
+    justify-content: flex-start;
+}
+
+.course-hero--banner .course-hero__subtitle {
+    margin-left: 0;
+}
+
+.course-hero__banner {
+    margin: 0;
+    overflow: hidden;
+    border-radius: 16px;
+    background: #000000;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+}
+
+.course-hero__banner img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+@media (max-width: 860px) {
+    .course-hero--banner .course-hero__grid {
+      grid-template-columns: 1fr;
+      gap: 18px;
+  }
+
+    .course-hero--banner .course-hero__inner {
+      text-align: center;
+  }
+
+    .course-hero--banner .course-hero__badges,
+    .course-hero--banner .course-hero__terms,
+    .course-hero--banner .course-hero__title,
+    .course-hero--banner .course-hero__actions {
+      justify-content: center;
+  }
+
+    .course-hero--banner .course-hero__subtitle {
+      margin-left: auto;
+  }
+}
+
+/* Centred section headings with a short gold rule underneath. */
+main.course-page .course-content__body h2,
+main.course-page .course-content-section > h2 {
+    display: block !important;
+    padding-bottom: 0 !important;
+    border-bottom: 0 !important;
+    text-align: center !important;
+}
+
+main.course-page .course-content__body h2::before {
+    display: none !important;
+}
+
+main.course-page .course-content__body h2::after {
+    content: "" !important;
+    display: block !important;
+    width: 44px !important;
+    height: 3px !important;
+    margin: 9px auto 0 !important;
+    border-radius: 999px;
+    background: #cfb97d !important;
+}
+
+/* Alternate section card colours. */
+main.course-page .course-content-section:nth-of-type(even) {
+    background: #fbfaf6 !important;
+}
+
+html[data-theme="dark"] main.course-page .course-content-section:nth-of-type(even) {
+    background: #20221d !important;
+}
+
+/* Comfortable reading width for course content (font unchanged). */
+main.course-page .course-content__layout {
+    max-width: 820px;
+    margin: 0 auto;
+}
+
+@media (min-width: 1100px) {
+    main.course-page .course-content__layout.has-toc {
+      grid-template-columns: minmax(0, 820px) 200px;
+      justify-content: center;
+      max-width: none;
+  }
+}
+
+main.course-page .course-content-preamble,
+main.course-page .course-content-section,
+main.course-page .course-content-section:nth-of-type(odd),
+main.course-page .course-content-section:nth-of-type(even) {
+    padding: 24px 30px !important;
+}
+
+/* Course body text: modern size and rhythm, even justified spacing. */
+main.course-page .course-content__body p,
+main.course-page .course-content__body li {
+    font-size: 16px !important;
+    line-height: 1.75 !important;
+    letter-spacing: 0.002em;
+    -webkit-hyphens: auto !important;
+    hyphens: auto !important;
+    hyphenate-limit-chars: 7 3 3;
+    text-wrap: pretty;
+}
+
+main.course-page .course-content__body p {
+    margin: 0 0 14px !important;
+}
+
+main.course-page .course-content__body li {
+    margin-bottom: 6px;
+}
+
+@media (max-width: 600px) {
+    main.course-page .course-content__body p,
+    main.course-page .course-content__body li {
+      font-size: 15px !important;
+      line-height: 1.7 !important;
+  }
+}
+
+/* No hyphenation in course text. */
+main.course-page .course-content__body p,
+main.course-page .course-content__body li {
+    -webkit-hyphens: manual !important;
+    hyphens: manual !important;
+}
+
+/* Dark mode: no panel behind the section cards. */
+html[data-theme="dark"] main.course-page .course-content__surface,
+html[data-theme="dark"] main.course-page .course-content__body {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+
+/* Compact, modern course tables. */
+main.course-page .course-content__body table {
+    font-size: 14px !important;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+main.course-page .course-content__body thead th {
+    padding: 9px 12px !important;
+    font-size: 13px !important;
+    letter-spacing: 0.02em;
+}
+
+main.course-page .course-content__body tbody td {
+    padding: 6px 12px !important;
+    font-size: 14px !important;
+    line-height: 1.4 !important;
+    text-align: center;
+}
+
+main.course-page .course-content__body tbody td a {
+    display: inline-block;
+    padding: 2px 10px;
+    border: 1px solid #ddd4b9;
+    border-radius: 999px;
+    background: #fbfaf6;
+    color: #6f5d1b !important;
+    font-size: 12.5px;
+    font-weight: 700;
+    line-height: 1.5;
+    text-decoration: none !important;
+    transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+main.course-page .course-content__body tbody td a:hover {
+    border-color: #1d1e00;
+    background: #1d1e00;
+    color: #f6ecc9 !important;
+}
+
+html[data-theme="dark"] main.course-page .course-content__body tbody td a {
+    border-color: #4a4632;
+    background: #22241f;
+    color: #e4cc80 !important;
+}
+
+html[data-theme="dark"] main.course-page .course-content__body tbody td a:hover {
+    border-color: #cfb97d;
+    background: #cfb97d;
+    color: #11120d !important;
+}
+
+/* Narrow number column in course tables. */
+main.course-page .course-content__body th:first-child,
+main.course-page .course-content__body td:first-child {
+    width: 1%;
+    padding-left: 10px !important;
+    padding-right: 10px !important;
+    white-space: nowrap;
+    text-align: center !important;
+}
+
+/* Link columns: only as wide as their buttons; headers match. */
+main.course-page .course-content__body th:not(:first-child):not(:nth-child(2)),
+main.course-page .course-content__body td:not(:first-child):not(:nth-child(2)) {
+    width: 1%;
+    padding-left: 14px !important;
+    padding-right: 14px !important;
+    white-space: nowrap;
+}
+
+main.course-page .course-content__body thead th {
+    font-size: 13px !important;
+    font-weight: 800 !important;
+}
+
+main.course-page .course-content__body thead th sup {
+    margin-left: 1px;
+    font-size: 0.7em;
+    vertical-align: super;
+    line-height: 0;
+}
+
+/* Slightly larger table text. */
+main.course-page .course-content__body tbody td {
+    font-size: 15px !important;
+}
+
+main.course-page .course-content__body tbody td a {
+    font-size: 13px;
+}
+
+/* =========================================================
+   Software Environment: tool chips, GPU note, training-time cards
+   (spans are styled globally by praise-style.css, so set fonts)
+   ========================================================= */
+
+main.course-page .sw-stack {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 7px;
+    margin: 2px 0 14px;
+}
+
+main.course-page .sw-stack .sw-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 13px;
+    border: 1px solid #ddd4b9;
+    border-radius: 999px;
+    background: #ffffff;
+    color: #1d1e00 !important;
+    font-family: "Nunito Sans", "Nunito", sans-serif;
+    font-size: 13.5px;
+    font-weight: 800;
+    line-height: 1.1;
+    text-decoration: none !important;
+}
+
+main.course-page .sw-stack .sw-chip i {
+    color: #b0912f;
+    font-size: 13px;
+}
+
+main.course-page .sw-stack .sw-chip--link {
+    border-color: #1d1e00;
+    background: #1d1e00;
+    color: #f6ecc9 !important;
+}
+
+main.course-page .sw-stack .sw-chip--link i {
+    color: #cfb97d;
+}
+
+main.course-page .sw-stack .sw-chip--link:hover {
+    background: #cfb97d;
+    border-color: #cfb97d;
+    color: #11120d !important;
+}
+
+main.course-page .sw-stack .sw-chip--link:hover i {
+    color: #11120d;
+}
+
+main.course-page .sw-gpu {
+    display: flex;
+    gap: 14px;
+    margin: 16px 0 6px;
+    padding: 16px 18px;
+    border: 1px solid #e3d7ae;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #fbf6e6, #fffdf7);
+}
+
+main.course-page .sw-gpu__icon {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: #1d1e00;
+    color: #cfb97d;
+    font-size: 17px;
+}
+
+main.course-page .sw-gpu__body p {
+    margin: 0 0 8px !important;
+    text-align: left !important;
+}
+
+main.course-page .sw-gpu__body p.sw-gpu__title {
+    margin-bottom: 2px !important;
+    color: #1d1e00;
+    font-family: "Nunito Sans", "Nunito", sans-serif;
+    font-size: 16.5px !important;
+    font-weight: 800;
+}
+
+main.course-page .sw-gpu__steps {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+}
+
+main.course-page .sw-gpu__steps span {
+    padding: 3px 10px;
+    border: 1px solid #ddd4b9;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #1d1e00;
+    font-family: "Nunito Sans", "Nunito", sans-serif;
+    font-size: 13px;
+    font-weight: 800;
+    line-height: 1.4;
+}
+
+main.course-page .sw-gpu__steps i {
+    color: #b0912f;
+    font-size: 10px;
+}
+
+main.course-page .sw-gpu__body p.sw-gpu__note {
+    margin-bottom: 0 !important;
+    color: #77776f;
+    font-size: 14px !important;
+}
+
+main.course-page .sw-times {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+main.course-page .sw-time {
+    padding: 12px 14px;
+    border: 1px solid #e5e5e1;
+    border-radius: 12px;
+    background: #ffffff;
+}
+
+main.course-page .sw-time p.sw-time__name {
+    margin: 0 0 8px !important;
+    color: #1d1e00;
+    font-family: "Nunito Sans", "Nunito", sans-serif;
+    font-size: 15px !important;
+    font-weight: 800;
+    text-align: left !important;
+}
+
+main.course-page .sw-time__row {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 5px 0;
+    border-top: 1px dashed #e6e3d8;
+}
+
+main.course-page .sw-time__row span {
+    color: #6d6d66;
+    font-family: "Open Sans", Arial, sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+}
+
+main.course-page .sw-time__row strong {
+    color: #1d1e00;
+    font-family: "Nunito Sans", "Nunito", sans-serif;
+    font-size: 14px;
+    font-weight: 800;
+}
+
+/* Dark mode */
+
+html[data-theme="dark"] main.course-page .sw-stack .sw-chip {
+    border-color: #45483e;
+    background: #22241f;
+    color: #e8e3d3 !important;
+}
+
+html[data-theme="dark"] main.course-page .sw-stack .sw-chip--link {
+    border-color: #cfb97d;
+    background: #cfb97d;
+    color: #11120d !important;
+}
+
+html[data-theme="dark"] main.course-page .sw-stack .sw-chip--link i {
+    color: #11120d;
+}
+
+html[data-theme="dark"] main.course-page .sw-gpu {
+    border-color: #4a4632;
+    background: linear-gradient(135deg, #24231a, #1b1d17);
+}
+
+html[data-theme="dark"] main.course-page .sw-gpu__icon {
+    background: #cfb97d;
+    color: #11120d;
+}
+
+html[data-theme="dark"] main.course-page .sw-gpu__body p.sw-gpu__title,
+html[data-theme="dark"] main.course-page .sw-time p.sw-time__name,
+html[data-theme="dark"] main.course-page .sw-time__row strong {
+    color: #f2efe6;
+}
+
+html[data-theme="dark"] main.course-page .sw-gpu__steps span {
+    border-color: #45483e;
+    background: #141511;
+    color: #e8e3d3;
+}
+
+html[data-theme="dark"] main.course-page .sw-gpu__body p.sw-gpu__note,
+html[data-theme="dark"] main.course-page .sw-time__row span {
+    color: #a9a79d;
+}
+
+html[data-theme="dark"] main.course-page .sw-time {
+    border-color: #34362f;
+    background: #141511;
+}
+
+html[data-theme="dark"] main.course-page .sw-time__row {
+    border-top-color: #34362f;
+}
+
+@media (max-width: 600px) {
+    main.course-page .sw-times {
+      grid-template-columns: 1fr;
+  }
+
+    main.course-page .sw-gpu {
+      padding: 14px;
+  }
+}
+
+/* Course text in Roboto (headings stay Nunito Sans). */
+main.course-page .course-content__body p,
+main.course-page .course-content__body li,
+main.course-page .course-content__body td,
+main.course-page .course-content__body th,
+main.course-page .course-content__body strong,
+main.course-page .course-content__body em,
+main.course-page .course-content__body .sw-time__row span {
+    font-family: "Roboto", "Open Sans", Arial, sans-serif !important;
+}
+
+main.course-page .sw-time__row {
+    align-items: baseline;
+}
+
+main.course-page .sw-time__row span,
+main.course-page .sw-time__row strong {
+    line-height: 1.4;
+}
+
+/* Tables size to their content; the second (title) column takes the slack. */
+main.course-page .course-content__body table {
+    width: 100% !important;
+    table-layout: auto !important;
+}
+
+main.course-page .course-content__body th,
+main.course-page .course-content__body td {
+    width: auto !important;
+}
+
+main.course-page .course-content__body th:first-child,
+main.course-page .course-content__body td:first-child,
+main.course-page .course-content__body th:not(:first-child):not(:nth-child(2)),
+main.course-page .course-content__body td:not(:first-child):not(:nth-child(2)) {
+    width: 1% !important;
+    white-space: nowrap;
+}
+
+/* Pill links only in the short link columns; titles stay plain links. */
+main.course-page .course-content__body tbody td:nth-child(2) a {
+    display: inline;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: #6f5d1b !important;
+    font-size: inherit;
+    font-weight: 700;
+    text-decoration: underline !important;
+    text-decoration-color: rgba(176, 145, 47, 0.45) !important;
+    text-underline-offset: 3px;
+}
+
+main.course-page .course-content__body tbody td:nth-child(2) a:hover {
+    background: none;
+    color: #1d1e00 !important;
+}
+
+html[data-theme="dark"] main.course-page .course-content__body tbody td:nth-child(2) a {
+    background: none;
+    color: #e4cc80 !important;
+}
+
+/* Same table sizing, with enough specificity to beat older
+   column-width rules written for specific tables. */
+main.course-page:not(#_) .course-content__body table {
+    display: table !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    table-layout: auto !important;
+}
+
+main.course-page:not(#_) .course-content__body thead {
+    display: table-header-group !important;
+}
+
+main.course-page:not(#_) .course-content__body tbody {
+    display: table-row-group !important;
+}
+
+main.course-page:not(#_) .course-content__body tr {
+    display: table-row !important;
+}
+
+main.course-page:not(#_) .course-content__body th,
+main.course-page:not(#_) .course-content__body td {
+    display: table-cell !important;
+    width: auto !important;
+    min-width: 0 !important;
+}
+
+main.course-page:not(#_) .course-content__body th:first-child,
+main.course-page:not(#_) .course-content__body td:first-child,
+main.course-page:not(#_) .course-content__body th:not(:first-child):not(:nth-child(2)),
+main.course-page:not(#_) .course-content__body td:not(:first-child):not(:nth-child(2)) {
+    width: 1% !important;
+    white-space: nowrap !important;
+}
+
+main.course-page:not(#_) .course-content__body td:nth-child(2) {
+    white-space: normal !important;
+}
+
+/* Phones: keep the real table and let it scroll sideways, instead of the
+   older stacked-card layout (whose labels clash with the Weight column). */
+@media (max-width: 700px) {
+    main.course-page:not(#_) .course-content__body table {
+      display: block !important;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+  }
+
+    main.course-page:not(#_) .course-content__body td,
+    main.course-page:not(#_) .course-content__body th {
+      position: static !important;
+      grid-column: auto !important;
+      grid-row: auto !important;
+      padding: 7px 10px !important;
+      font-size: 14px !important;
+  }
+
+    main.course-page:not(#_) .course-content__body td::before,
+    main.course-page:not(#_) .course-content__body td::after {
+      display: none !important;
+      content: none !important;
+  }
+
+    main.course-page:not(#_) .course-content__body td:nth-child(2) {
+      min-width: 170px !important;
+  }
+}
+
+main.course-page:not(#_):not(#__) .course-content__body td,
+main.course-page:not(#_):not(#__) .course-content__body th {
+    display: table-cell !important;
+}
+
+main.course-page:not(#_):not(#__) .course-content__body tr {
+    display: table-row !important;
+}
+
+/* =========================================================
+   Modern announcements: icon timeline, newest highlighted
+   ========================================================= */
+
+main.course-page .course-updates {
+    padding-top: 20px;
+}
+
+main.course-page .course-updates__surface {
+    padding: 18px 22px;
+    border: 1px solid #e5e5e1;
+    border-left: 1px solid #e5e5e1;
+    border-radius: 18px;
+    background: #ffffff;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.045);
+}
+
+main.course-page .course-updates__title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 10px;
+    font-size: 20px;
+}
+
+main.course-page .course-updates__title i {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    background: #1d1e00;
+    color: #cfb97d;
+    font-size: 14px;
+}
+
+main.course-page .course-updates__list {
+    position: relative;
+}
+
+/* The vertical timeline line behind the icons. */
+main.course-page .course-updates__list::before {
+    content: "";
+    position: absolute;
+    top: 18px;
+    bottom: 18px;
+    left: 15px;
+    width: 2px;
+    border-radius: 2px;
+    background: #ecebe5;
+}
+
+main.course-page .course-updates__item {
+    position: relative;
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 8px 10px 8px 0;
+    border-bottom: 0;
+    border-radius: 12px;
+}
+
+main.course-page .course-updates__item.is-latest {
+    margin: 0 -10px 4px;
+    padding: 10px 10px;
+    background: #fbf6e6;
+}
+
+main.course-page .course-updates__icon {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border: 2px solid #ffffff;
+    border-radius: 50%;
+    background: #f1ede0;
+    color: #8a7330;
+    font-size: 13px;
+}
+
+main.course-page .course-updates__icon--assignment { background: #e2ecdf; color: #2f5a37; }
+main.course-page .course-updates__icon--lecture { background: #f1e8c8; color: #6b5512; }
+main.course-page .course-updates__icon--schedule { background: #f0e1dc; color: #7a3f31; }
+main.course-page .course-updates__icon--setup { background: #dfe6ee; color: #34506e; }
+
+main.course-page .course-updates__item.is-latest .course-updates__icon {
+    border-color: #fbf6e6;
+}
+
+main.course-page .course-updates__content {
+    flex: 1;
+    min-width: 0;
+}
+
+main.course-page .course-updates__meta {
+    gap: 8px;
+    margin-bottom: 2px;
+}
+
+main.course-page time.course-updates__date {
+    color: #8a8a7f;
+    font-family: "Roboto", "Open Sans", Arial, sans-serif;
+    font-size: 12.5px;
+    font-weight: 500;
+}
+
+main.course-page span.course-updates__tag {
+    padding: 1px 8px;
+    font-family: "Roboto", "Open Sans", Arial, sans-serif;
+    font-size: 10.5px;
+    font-weight: 700;
+    line-height: 1.6;
+}
+
+main.course-page .course-updates__item.is-latest .course-updates__meta::after {
+    content: "New";
+    padding: 1px 8px;
+    border-radius: 999px;
+    background: #1d1e00;
+    color: #cfb97d;
+    font-family: "Roboto", "Open Sans", Arial, sans-serif;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    line-height: 1.6;
+    text-transform: uppercase;
+}
+
+main.course-page p.course-updates__text {
+    margin: 0;
+    color: #34342e;
+    font-family: "Roboto", "Open Sans", Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+/* Dark mode */
+
+html[data-theme="dark"] main.course-page .course-updates__surface {
+    border-color: #373a32 !important;
+    background: #191b17 !important;
+}
+
+html[data-theme="dark"] main.course-page .course-updates__title i {
+    background: #cfb97d;
+    color: #11120d;
+}
+
+html[data-theme="dark"] main.course-page .course-updates__list::before {
+    background: #34362f;
+}
+
+html[data-theme="dark"] main.course-page .course-updates__item.is-latest {
+    background: #24231a;
+}
+
+html[data-theme="dark"] main.course-page .course-updates__icon {
+    border-color: #191b17;
+    filter: saturate(0.8) brightness(0.9);
+}
+
+html[data-theme="dark"] main.course-page .course-updates__item.is-latest .course-updates__icon {
+    border-color: #24231a;
+}
+
+html[data-theme="dark"] main.course-page p.course-updates__text {
+    color: #e0dccf;
+}
+
+html[data-theme="dark"] main.course-page .course-updates__item.is-latest .course-updates__meta::after {
+    background: #cfb97d;
+    color: #11120d;
+}
+
+@media (max-width: 600px) {
+    main.course-page .course-updates__surface {
+      padding: 14px;
+  }
+}
+
+/* Headings on course pages in Roboto too. */
+main.course-page h1,
+main.course-page h2,
+main.course-page h3,
+main.course-page h4,
+main.course-page .course-hero__name,
+main.course-page .cq__title,
+main.course-page .course-updates__title,
+main.course-page .course-toc__title,
+main.course-page .sw-gpu__title,
+main.course-page .sw-time__name {
+    font-family: "Roboto", "Open Sans", Arial, sans-serif !important;
+    letter-spacing: -0.005em !important;
+}
+
+main.course-page .course-content__body h2 {
+    font-weight: 700 !important;
+}
+
+/* Announcements: tighter. Date and tag sit on the same line as the text. */
+main.course-page .course-updates__surface {
+    padding: 14px 18px;
+}
+
+main.course-page .course-updates__title {
+    margin-bottom: 6px;
+    font-size: 18px;
+}
+
+main.course-page .course-updates__title i {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    font-size: 12px;
+}
+
+main.course-page .course-updates__item {
+    align-items: center;
+    gap: 10px;
+    padding: 4px 8px 4px 0;
+}
+
+main.course-page .course-updates__item.is-latest {
+    margin: 2px -8px 2px;
+    padding: 6px 8px;
+}
+
+main.course-page .course-updates__icon {
+    width: 26px;
+    height: 26px;
+    font-size: 11px;
+}
+
+main.course-page .course-updates__list::before {
+    top: 14px;
+    bottom: 14px;
+    left: 12px;
+}
+
+main.course-page .course-updates__content {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 2px 10px;
+}
+
+main.course-page .course-updates__meta {
+    flex: none;
+    margin: 0;
+}
+
+main.course-page p.course-updates__text {
+    flex: 1 1 300px;
+    font-size: 14.5px;
+    line-height: 1.45;
+}
+
+/* Table footnote: a small note with a lock icon, not italic. */
+main.course-page p.course-table-note {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    margin: 10px 0 0 !important;
+    color: #77776f;
+    font-size: 13.5px !important;
+    font-style: normal !important;
+    line-height: 1.4 !important;
+    text-align: center !important;
+}
+
+main.course-page p.course-table-note span.course-table-note__marker {
+    display: grid;
+    place-items: center;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #f1ede0;
+    color: #8a7330;
+    font-size: 11px;
+    font-style: normal;
+    font-weight: 700;
+}
+
+main.course-page p.course-table-note code {
+    padding: 1px 6px;
+    border-radius: 6px;
+    background: #f4f2ea;
+    color: #6f5d1b;
+    font-size: 12.5px;
+}
+
+html[data-theme="dark"] main.course-page p.course-table-note {
+    color: #a9a79d;
+}
+
+html[data-theme="dark"] main.course-page p.course-table-note span.course-table-note__marker,
+html[data-theme="dark"] main.course-page p.course-table-note code {
+    background: #22241f;
+    color: #d6bd72;
+}
+
+/* Same compact table text on every course page. */
+main.course-page:not(#_):not(#__) .course-content__body tbody td {
+    padding: 6px 12px !important;
+    font-size: 15px !important;
+    line-height: 1.4 !important;
+}
+
+main.course-page:not(#_):not(#__) .course-content__body thead th {
+    padding: 9px 12px !important;
+    font-size: 13px !important;
+}
+
+main.course-page:not(#_):not(#__) .course-content__body tbody td:not(:nth-child(2)) a {
+    padding: 2px 10px !important;
+    font-size: 13px !important;
+    line-height: 1.5 !important;
+}
+
+/* Column sizing driven by the col-short marker (set by the page script):
+   short columns stay on one line and shrink, everything else wraps. */
+main.course-page:not(#_):not(#__) .course-content__body th,
+main.course-page:not(#_):not(#__) .course-content__body td {
+    width: auto !important;
+    white-space: normal !important;
+}
+
+main.course-page:not(#_):not(#__) .course-content__body th.col-short,
+main.course-page:not(#_):not(#__) .course-content__body td.col-short {
+    width: 1% !important;
+    white-space: nowrap !important;
+}
+
+/* Pills only for links in short columns; longer cells get plain links. */
+main.course-page:not(#_):not(#__) .course-content__body tbody td:not(.col-short) a {
+    display: inline !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: none !important;
+    color: #6f5d1b !important;
+    font-size: inherit !important;
+    font-weight: 700;
+    line-height: inherit !important;
+    text-decoration: underline !important;
+    text-decoration-color: rgba(176, 145, 47, 0.45) !important;
+    text-underline-offset: 3px;
+}
+
+html[data-theme="dark"] main.course-page:not(#_):not(#__) .course-content__body tbody td:not(.col-short) a {
+    color: #e4cc80 !important;
+}
+
+main.course-page:not(#_):not(#__) .course-content__body tbody td.col-short a {
+    display: inline-block !important;
+    padding: 2px 10px !important;
+    border: 1px solid #ddd4b9 !important;
+    border-radius: 999px !important;
+    background: #fbfaf6 !important;
+    color: #6f5d1b !important;
+    font-size: 13px !important;
+    line-height: 1.5 !important;
+    text-decoration: none !important;
+}
+
+html[data-theme="dark"] main.course-page:not(#_):not(#__) .course-content__body tbody td.col-short a {
+    border-color: #4a4632 !important;
+    background: #22241f !important;
+    color: #e4cc80 !important;
+}
+
+/* Title + description cells (bold title, line break, details):
+   left-aligned, title strong, details smaller and muted. */
+main.course-page:not(#_):not(#__) .course-content__body td:has(> strong + br) {
+    text-align: left !important;
+    color: #6d6d66;
+    font-size: 13.5px !important;
+}
+
+main.course-page:not(#_):not(#__) .course-content__body td:has(> strong + br) > strong {
+    color: #1d1e00;
+    font-size: 15px;
+}
+
+html[data-theme="dark"] main.course-page:not(#_):not(#__) .course-content__body td:has(> strong + br) {
+    color: #a9a79d;
+}
+
+html[data-theme="dark"] main.course-page:not(#_):not(#__) .course-content__body td:has(> strong + br) > strong {
+    color: #f2efe6;
+}
+
+/* Lists of reference links in one cell become small wrapping tags. */
+main.course-page:not(#_):not(#__) .course-content__body td:has(> a + br) {
+    text-align: left !important;
+    min-width: 230px;
+}
+
+main.course-page:not(#_):not(#__) .course-content__body td:has(> a + br) > br {
+    display: none;
+}
+
+main.course-page:not(#_):not(#__) .course-content__body tbody td:not(.col-short):has(> a + br) > a,
+main.course-page:not(#_):not(#__) .course-content__body tbody td:last-child:not(.col-short):has(> a) > a {
+    display: inline-block !important;
+    margin: 2px 3px 2px 0;
+    padding: 2px 9px !important;
+    border: 1px solid #e3dcc4 !important;
+    border-radius: 7px !important;
+    background: #fbfaf6 !important;
+    color: #5f5018 !important;
+    font-size: 12.5px !important;
+    font-weight: 600 !important;
+    line-height: 1.45 !important;
+    text-decoration: none !important;
+    transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+main.course-page:not(#_):not(#__) .course-content__body tbody td:not(.col-short):has(> a + br) > a:hover,
+main.course-page:not(#_):not(#__) .course-content__body tbody td:last-child:not(.col-short):has(> a) > a:hover {
+    border-color: #1d1e00 !important;
+    background: #1d1e00 !important;
+    color: #f6ecc9 !important;
+}
+
+html[data-theme="dark"] main.course-page:not(#_):not(#__) .course-content__body tbody td:not(.col-short):has(> a + br) > a,
+html[data-theme="dark"] main.course-page:not(#_):not(#__) .course-content__body tbody td:last-child:not(.col-short):has(> a) > a {
+    border-color: #45483e !important;
+    background: #22241f !important;
+    color: #e4cc80 !important;
+}
+
+html[data-theme="dark"] main.course-page:not(#_):not(#__) .course-content__body tbody td:not(.col-short):has(> a + br) > a:hover,
+html[data-theme="dark"] main.course-page:not(#_):not(#__) .course-content__body tbody td:last-child:not(.col-short):has(> a) > a:hover {
+    border-color: #cfb97d !important;
+    background: #cfb97d !important;
+    color: #11120d !important;
+}
+
+main.course-page:not(#_):not(#__) .course-content__body td:last-child:not(.col-short):has(> a) {
+    text-align: left !important;
+}
+
+/* Balance title and reference columns: titles get the room,
+   reference tags wrap in a narrower column. */
+main.course-page:not(#_):not(#__) .course-content__body td:has(> strong + br) {
+    min-width: 240px;
+}
+
+main.course-page:not(#_):not(#__) .course-content__body td:last-child:not(.col-short):has(> a) {
+    width: 30% !important;
+    min-width: 200px;
+}
+
+main.course-page:not(#_):not(#__) .course-content__body tbody td:last-child:not(.col-short):has(> a) > a {
+    margin: 2px 2px 2px 0;
+    padding: 1px 8px !important;
+    font-size: 12px !important;
+}
+
+main.course-page:not(#_):not(#__) .course-content__body td.col-short {
+    padding-left: 10px !important;
+    padding-right: 10px !important;
 }

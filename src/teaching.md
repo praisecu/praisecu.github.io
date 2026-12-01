@@ -31,9 +31,11 @@ teaching_terms:
     courses:
       - code: MCEN 5228-010
         title: Advanced Computer Vision
+        level: Graduate
         subtitle: Geometry and Learning-based Methods in Computer Vision
-        url: /teaching/advancedcv-fall2026.html
+        url: /teaching/advancedcv-fall2026
         media: /img/teaching/AdvancedCV-Class-Banner/Slide1.PNG
+        media_position: left center
         media_type: image
         media_fit: contain
         media_alt: Advanced Computer Vision course banner
@@ -50,7 +52,8 @@ teaching_terms:
     courses:
       - code: MCEN 5228-003
         title: AI for Engineers
-        url: /teaching/ai4engg-spring2026.html
+        level: Graduate and Undergraduate
+        url: /teaching/ai4engg-spring2026
         media: /teaching/img/teaching/AI4Engg-Banner/AI4Engg.png
         media_type: image
         media_fit: contain
@@ -67,9 +70,11 @@ teaching_terms:
     courses:
       - code: MCEN 5228-009
         title: Advanced Computer Vision
+        level: Graduate
         subtitle: Geometry and Learning-based Methods in Computer Vision
-        url: /teaching/advancedcv-fall2025.html
+        url: /teaching/advancedcv-fall2025
         media: /img/teaching/AdvancedCV-Class-Banner/Slide1.PNG
+        media_position: left center
         media_type: image
         media_fit: contain
         media_alt: Advanced Computer Vision course banner
@@ -86,9 +91,10 @@ teaching_terms:
     courses:
       - code: Senior Design
         title: "HAQ Lab: Autonomous Rover"
+        level: Capstone
         subtitle: with Prof. Michael Hannigan
-        url: /teaching/haq-spring2025.html
-        media: /img/teaching/Senior-Design/HAQ-Spring2025-Robot.mp4
+        url: /teaching/haq-spring2025
+        media: /img/teaching/Senior-Design/HAQ-Spring2025-Robot-thumb.mp4
         media_type: video
         media_alt: HAQ Lab autonomous rover
         description: >-
@@ -100,9 +106,10 @@ teaching_terms:
 
       - code: Senior Design
         title: "Medtronic Navigation: Snapshot Registration"
+        level: Capstone
         subtitle: with Medtronic plc
-        url: /teaching/medtronicnav-spring2025.html
-        media: /img/teaching/Senior-Design/Medtronic-Spring2025-HW2.jpeg
+        url: /teaching/medtronicnav-spring2025
+        media: /img/teaching/Senior-Design/Medtronic-Spring2025-thumb.jpg
         media_type: image
         media_alt: Medtronic Navigation senior-design project
         description: >-
@@ -116,9 +123,11 @@ teaching_terms:
     courses:
       - code: MCEN 5228-005
         title: Advanced Computer Vision
+        level: Graduate
         subtitle: Geometry and Learning-based Methods in Computer Vision
-        url: /teaching/advancedcv-fall2024.html
+        url: /teaching/advancedcv-fall2024
         media: /img/teaching/AdvancedCV-Class-Banner/Slide1.PNG
+        media_position: left center
         media_type: image
         media_fit: contain
         media_alt: Advanced Computer Vision course banner

@@ -110,36 +110,36 @@
     </button>
 
     <div class="modern-header__dropdown-menu">
-      <a href="/publications.html">Publications</a>
-      <a href="/research-areas.html">Research Areas</a>
+      <a href="/publications">Publications</a>
+      <a href="/research-areas">Research Areas</a>
       <a href="/blog/">Blog</a>
     </div>
   </div>
 
   <a
     class="modern-header__link{% if nav == 'teaching' %} is-active{% endif %}"
-    href="/teaching.html"
+    href="/teaching"
   >
     Teaching
   </a>
 
   <a
     class="modern-header__link{% if nav == 'team' %} is-active{% endif %}"
-    href="/team.html"
+    href="/team"
   >
     Team
   </a>
 
   <a
     class="modern-header__link{% if nav == 'media' %} is-active{% endif %}"
-    href="/media.html"
+    href="/media"
   >
     Media
   </a>
 
   <a
     class="modern-header__link{% if nav == 'openings' %} is-active{% endif %}"
-    href="/openings.html"
+    href="/openings"
     {% if nav == 'openings' %}aria-current="page"{% endif %}
   >
     Openings
@@ -165,7 +165,7 @@
 
   <a
     class="mobile-bottom-nav__item{% if page.url == '/publications.html' %} is-active{% endif %}"
-    href="/publications.html"
+    href="/publications"
   >
     <i class="fa fa-book" aria-hidden="true"></i>
     <span>Publications</span>
@@ -173,7 +173,7 @@
 
   <a
     class="mobile-bottom-nav__item{% if nav == 'research' and page.url != '/publications.html' %} is-active{% endif %}"
-    href="/research-areas.html"
+    href="/research-areas"
   >
     <i class="fa fa-flask" aria-hidden="true"></i>
     <span>Research</span>
@@ -181,7 +181,7 @@
 
   <a
     class="mobile-bottom-nav__item{% if nav == 'teaching' %} is-active{% endif %}"
-    href="/teaching.html"
+    href="/teaching"
   >
     <i class="fa fa-graduation-cap" aria-hidden="true"></i>
     <span>Teaching</span>
@@ -193,11 +193,11 @@
     aria-expanded="false"
     aria-controls="mobile-more-menu"
   >
-    <i class="fa fa-ellipsis-h" aria-hidden="true"></i>
+    <span class="mbn-icon" aria-hidden="true">
+      <i class="fa-solid fa-bars"></i>
+      {% if navBadges.openings %}<span class="nav-badge-dot"></span>{% endif %}
+    </span>
     <span>More</span>
-    {% if navBadges.openings %}
-      <span class="nav-badge-dot" aria-hidden="true"></span>
-    {% endif %}
   </button>
 </nav>
 
@@ -233,7 +233,7 @@
     </div>
 
     <div class="mobile-more-menu__links">
-      <a href="/openings.html">
+      <a href="/openings">
         <i class="fa fa-briefcase" aria-hidden="true"></i>
         <span>Openings{% if navBadges.openings %} <b class="nav-badge">{{ navBadges.openings }}</b>{% endif %}</span>
       </a>
@@ -243,12 +243,12 @@
         <span>Blog</span>
       </a>
 
-      <a href="/team.html">
+      <a href="/team">
         <i class="fa fa-users" aria-hidden="true"></i>
         <span>Team</span>
       </a>
 
-      <a href="/media.html">
+      <a href="/media">
         <i class="fa fa-camera" aria-hidden="true"></i>
         <span>Media</span>
       </a>
@@ -300,3 +300,23 @@
     <i class="fa fa-times" aria-hidden="true"></i>
   </button>
 </aside>
+<script>
+  // Shrink the site header once the page is scrolled.
+  (function () {
+    var root = document.documentElement;
+    var ticking = false;
+    // Hysteresis: the header changes height when it shrinks, which moves
+    // the scroll position; separate on/off points stop it bouncing.
+    function update() {
+      var y = window.scrollY;
+      var compact = root.classList.contains("header-compact");
+      if (!compact && y > 80) root.classList.add("header-compact");
+      else if (compact && y < 8) root.classList.remove("header-compact");
+      ticking = false;
+    }
+    window.addEventListener("scroll", function () {
+      if (!ticking) { ticking = true; requestAnimationFrame(update); }
+    }, { passive: true });
+    update();
+  })();
+</script>

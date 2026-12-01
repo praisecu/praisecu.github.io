@@ -106,7 +106,7 @@ news:
     date_iso: 2026-01-10
     image: teaching/img/teaching/AI4Engg-Banner/AI4Engg.png
     image_alt: New Course Taught - AI for Engineers in Spring 2026
-    url: teaching/ai4engg-spring2026.html
+    url: teaching/ai4engg-spring2026
     description: An advanced cross-listed undergraduate and graduate course that develops the mathematical foundations and engineering practice of classical machine learning through modern deep learning.
     external: false
 

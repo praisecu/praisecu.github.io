@@ -77,6 +77,7 @@
   {% include "components/seo.njk" %}
 
   {% include "components/analytics.njk" %}
+  {% include "components/motion.njk" %}
 
   {% include "components/pwa-head.njk" %}
 </head>
@@ -102,101 +103,59 @@
 
   <section class="teaching-page-section">
     <div class="teaching-page-container">
-      {% for term in teaching_terms %}
-        <section
-          id="{{ term.id }}"
-          class="teaching-term"
-          aria-labelledby="{{ term.id }}-title"
-        >
-          <header class="teaching-term__heading">
-            <p class="teaching-term__eyebrow">
-              Course Offerings
-            </p>
+      {% set groups = teaching_terms | courseGroups %}
+      <div class="tc-list">
+        {% for course in groups %}
+          {% set latest = course.offerings[0] %}
+          <article class="tc-card">
+            <a class="tc-card__media{% if course.media_fit == 'contain' %} tc-card__media--contain{% endif %}" href="{{ latest.url }}" tabindex="-1" aria-hidden="true">
+              {% if course.media_type == "video" %}
+                <video autoplay muted loop playsinline disablepictureinpicture preload="metadata"
+                  poster="{{ course.media | replace('.mp4', '-poster.jpg') }}">
+                  <source src="{{ course.media }}" type="video/mp4">
+                </video>
+              {% else %}
+                <img src="{{ course.media }}" alt="" loading="lazy"{% if course.media_position %} style="object-position: {{ course.media_position }}"{% endif %}>
+              {% endif %}
+            </a>
 
-            <h2
-              id="{{ term.id }}-title"
-              class="teaching-term__title"
-            >
-              {{ term.name }}
-            </h2>
-          </header>
+            <div class="tc-card__main">
+              <div class="tc-card__badges">
+                <span class="tc-badge tc-badge--code">{{ course.code }}</span>
+                {% if course.level %}
+                  <span class="tc-badge">
+                    <i class="fa-solid {{ 'fa-screwdriver-wrench' if course.level == 'Capstone' else 'fa-graduation-cap' }}" aria-hidden="true"></i>
+                    {{ course.level }}
+                  </span>
+                {% endif %}
+              </div>
 
-          <div class="teaching-list">
-            {% for course in term.courses %}
-              <article
-  class="teaching-course{% if course.media_fit == 'contain' %} teaching-course--banner{% endif %}"
->
-                <a
-                  class="teaching-course__media{% if course.media_fit == 'contain' %} teaching-course__media--contain{% endif %}"
-                  href="{{ course.url }}"
-                  aria-label="View {{ course.title }}"
-                >
-                  {% if course.media_type == "video" %}
-                    <video
-                      autoplay
-                      muted
-                      loop
-                      playsinline
-                      disablepictureinpicture
-                      preload="metadata"
-                      poster="{{ course.media | replace('.mp4', '-poster.jpg') }}"
-                      tabindex="-1"
-                      aria-label="{{ course.media_alt }}"
-                    >
-                      <source
-                        src="{{ course.media }}"
-                        type="video/mp4"
-                      >
-                    </video>
-                  {% else %}
-                    <img
-                      src="{{ course.media }}"
-                      alt="{{ course.media_alt }}"
-                      loading="lazy"
-                    >
-                  {% endif %}
-                </a>
+              <h2 class="tc-card__title">
+                <a href="{{ latest.url }}">{{ course.title }}</a>
+              </h2>
+              {% if course.subtitle %}
+                <p class="tc-card__subtitle">{{ course.subtitle }}</p>
+              {% endif %}
 
-                <div class="teaching-course__body">
-                  {% if course.code %}
-                    <p class="teaching-course__code">
-                      {{ course.code }}
-                    </p>
-                  {% endif %}
+              <p class="tc-card__desc">{{ course.description }}</p>
 
-                  <h3 class="teaching-course__title">
-                    <a href="{{ course.url }}">
-                      {{ course.title }}
-                    </a>
-                  </h3>
+              <a class="tc-card__latest" href="{{ latest.url }}">
+                {{ latest.name }} course page
+                <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+              </a>
+            </div>
 
-                  {% if course.subtitle %}
-                    <p class="teaching-course__subtitle">
-                      {{ course.subtitle }}
-                    </p>
-                  {% endif %}
-
-                  <p class="teaching-course__description">
-                    {{ course.description }}
-                  </p>
-
-                  <a
-                    class="teaching-course__button"
-                    href="{{ course.url }}"
-                  >
-                    <i
-                      class="fa fa-paperclip"
-                      aria-hidden="true"
-                    ></i>
-
-                    <span>Course Details</span>
-                  </a>
-                </div>
-              </article>
-            {% endfor %}
-          </div>
-        </section>
-      {% endfor %}
+            <div class="tc-card__terms">
+              <p class="tc-card__count">Offerings</p>
+              <div class="tc-pills">
+                {% for o in course.offerings %}
+                  <a class="tc-pill{% if loop.first %} is-latest{% endif %}" href="{{ o.url }}">{{ o.name }}</a>
+                {% endfor %}
+              </div>
+            </div>
+          </article>
+        {% endfor %}
+      </div>
 
       <aside class="teaching-archive">
         <div>
@@ -227,7 +186,6 @@
   </section>
 </main>
 
-{% include "components/edit-page.njk" %}
 
   {% include "components/modern-footer.njk" %}
   <script src="/js/jquery.js"></script>

@@ -86,10 +86,10 @@
     justify-content: center;
     width: 34px;
     height: 34px;
-    border: 1px solid rgba(207, 185, 125, 0.4);
+    border: 1px solid #cfb97d;
     border-radius: 9px;
-    background: rgba(255, 255, 255, 0.025);
-    color: #cfb97d !important;
+    background: #cfb97d;
+    color: #0d0e09 !important;
     font-size: 14px;
     line-height: 1;
     text-decoration: none !important;
@@ -101,8 +101,8 @@
 
 .modern-footer__socials a:hover,
 .modern-footer__socials a:focus {
-    border-color: #cfb97d;
-    background: #cfb97d;
+    border-color: #e3d09c;
+    background: #e3d09c;
     color: #0d0e09 !important;
     transform: translateY(-2px);
 }
@@ -592,4 +592,53 @@
     line-height: 1.3 !important;
     white-space: nowrap;
   }
+}
+/* =========================================================
+   Modern footer navigation: pill links with a soft gold hover
+   ========================================================= */
+
+.modern-footer__navigation {
+    gap: 6px;
+}
+
+.modern-footer__navigation a {
+    position: relative;
+    padding: 7px 14px;
+    border: 1px solid rgba(207, 185, 125, 0.18);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.03);
+    color: #d9d6cb !important;
+    font-family: "Nunito Sans", "Nunito", sans-serif;
+    font-size: 13.5px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    transition: background 0.2s ease, border-color 0.2s ease,
+      color 0.2s ease, transform 0.2s ease;
+}
+
+.modern-footer__navigation a:hover,
+.modern-footer__navigation a:focus-visible {
+    border-color: #cfb97d;
+    background: rgba(207, 185, 125, 0.14);
+    color: #f1e3b8 !important;
+    transform: translateY(-1px);
+}
+
+@media (max-width: 600px) {
+  .modern-footer__navigation {
+    flex-wrap: wrap !important;
+    justify-content: flex-start !important;
+    gap: 6px !important;
+    white-space: normal;
+  }
+
+  .modern-footer__navigation a {
+    padding: 6px 11px;
+    font-size: 12.5px !important;
+  }
+}
+
+/* Circular footer social buttons. */
+.modern-footer__socials a {
+    border-radius: 50% !important;
 }

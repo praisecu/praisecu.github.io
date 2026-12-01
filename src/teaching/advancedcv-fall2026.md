@@ -28,6 +28,7 @@ quick_info:
       text: "This page: slides, recordings, notebooks, due dates, policies"
     - label: Announcements & Questions
       text: Piazza
+      note: Sign up with your colorado.edu ID
       url: https://piazza.com/colorado/fall2026/mcen5228010
       external: true
     - label: Submissions & Grades
@@ -164,14 +165,9 @@ announcements:
     type: schedule
     text: "Class location moved to ECCS 1B14 (previously Gold Biosciences Building A2B07)."
 
-course_links:
-  - label: Previous year course materials
-    url: /teaching/advancedcv-fall2025.html
-    external: false
 
 ---
 
-> Sign up for [Piazza](https://piazza.com/colorado/fall2026/mcen5228010) using your `colorado.edu` ID. Piazza is the primary communication channel for this course.
 
 <h2 id="advancedcv-description">Course Description</h2>
 
@@ -189,18 +185,44 @@ Please do not contact the instructor by email unless the matter is an emergency.
 
 <h2 id="advancedcv-software">Software Environment</h2>
 
-We will use Python 3 throughout the course, together with OpenCV, PyTorch, NumPy, scikit-learn, and Matplotlib. Assignments will use [Google Colab](https://colab.research.google.com/); you may also work on your own machine.
+<div class="sw-stack" aria-label="Course software">
+  <span class="sw-chip"><i class="fa-brands fa-python" aria-hidden="true"></i> Python 3</span>
+  <span class="sw-chip">OpenCV</span>
+  <span class="sw-chip">PyTorch</span>
+  <span class="sw-chip">NumPy</span>
+  <span class="sw-chip">scikit-learn</span>
+  <span class="sw-chip">Matplotlib</span>
+  <a class="sw-chip sw-chip--link" href="https://colab.research.google.com/" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-google" aria-hidden="true"></i> Google Colab</a>
+</div>
 
-A GPU is only required for **P2 Part 2** and **P3 Part 2**. The **free** Colab tier gives you an NVIDIA T4 GPU (16 GB), which is enough for both — **you do not need to pay for anything in this course**. Enable it with **Runtime → Change runtime type → T4 GPU**. Colab Pro (about $10 per month) is entirely optional and only makes training faster.
+<p>Assignments run on Google Colab. You may also work on your own machine.</p>
+
+<div class="sw-gpu">
+  <div class="sw-gpu__icon" aria-hidden="true"><i class="fa-solid fa-microchip"></i></div>
+  <div class="sw-gpu__body">
+    <p class="sw-gpu__title">The free GPU is enough</p>
+    <p>Only <strong>P2 Part 2</strong> and <strong>P3 Part 2</strong> need a GPU. The free Colab tier gives you an NVIDIA T4 (16 GB), which handles both, so <strong>you do not need to pay for anything in this course</strong>.</p>
+    <p class="sw-gpu__steps"><span>Runtime</span><i class="fa-solid fa-chevron-right" aria-hidden="true"></i><span>Change runtime type</span><i class="fa-solid fa-chevron-right" aria-hidden="true"></i><span>T4 GPU</span></p>
+    <p class="sw-gpu__note">Colab Pro (about $10 per month) is optional and only makes training faster.</p>
+  </div>
+</div>
 
 <h3 id="advancedcv-training-time">Training time</h3>
 
-Rough estimates. Free-tier sessions disconnect, but the starter notebooks checkpoint each epoch to Google Drive and resume automatically. Start early regardless.
+<p>Rough estimates. Free-tier sessions disconnect, but the starter notebooks checkpoint each epoch to Google Drive and resume automatically. Start early regardless.</p>
 
-|Assignment|Free tier (T4)|Colab Pro (A100)|
-|-|:-:|:-:|
-|P2: Coded Deep Depth — Part 2|2–4 hours|45–75 minutes|
-|P3: Blob the Builder — Part 2|About 25 minutes|About 10 minutes|
+<div class="sw-times">
+  <div class="sw-time">
+    <p class="sw-time__name">P2: Coded Deep Depth, Part 2</p>
+    <div class="sw-time__row"><span>Free tier (T4)</span><strong>2 to 4 hours</strong></div>
+    <div class="sw-time__row"><span>Colab Pro (A100)</span><strong>45 to 75 minutes</strong></div>
+  </div>
+  <div class="sw-time">
+    <p class="sw-time__name">P3: Blob the Builder, Part 2</p>
+    <div class="sw-time__row"><span>Free tier (T4)</span><strong>About 25 minutes</strong></div>
+    <div class="sw-time__row"><span>Colab Pro (A100)</span><strong>About 10 minutes</strong></div>
+  </div>
+</div>
 
 
 <h2 id="advancedcv-lectures">Lectures</h2>
@@ -214,7 +236,7 @@ Slides are posted here before each lecture. Recordings are added after class.
 |3|All About Features!|[Link](https://o365coloradoedu-my.sharepoint.com/:b:/g/personal/chsi1006_colorado_edu/IQDbDEJTPiKLQLN18CUeZwtpAeMK_Y92W8-P82j4suh_h1M?e=B5Gm3D)|[Link](https://cuboulder.zoom.us/rec/share/TtlpkWWAcN4uIyvvi7pP6zf51SMjDu0FzEaTyiYiCLErIuHy_0eo0pF80QGaF5Nr.KH59IV_jb0--kf9_)|
 |4|Projections and Transformations|[Link](https://o365coloradoedu-my.sharepoint.com/:b:/g/personal/chsi1006_colorado_edu/IQD0DxA0k4JFRaJsXJklDLhuAYCvNRGa4O0Ll0Do9qZuyHg?e=hSerlP)|[Link](https://cuboulder.zoom.us/rec/share/i42D0EW1S_FMl_FWSYZKVy77_b7nVDnGNChEKRy4Susg6XJuhFPhLSMv5lQ9CJt-.svAUfILTsJurxKMG)|
 |5|Non-Rigid Transformation and Camera Models|[Link](https://o365coloradoedu-my.sharepoint.com/:b:/g/personal/chsi1006_colorado_edu/IQAFY2u4PKAmSq2LjJVPEYK1AacPRAEtVVCQ8XYIZsMQ2Ag?e=kLwQfb)|[Link](https://cuboulder.zoom.us/rec/share/h6Tp9Jhf4lHrb5ujeyEKZo8Hv_IOMYd6gfNcBP-uvGZyKwPf6bzmSiem1kkdJ-Xl.WG-pO6MxxOq7646z)|
-|6|Camera Calibration and Introduction to Computer Graphics|[Link](https://o365coloradoedu-my.sharepoint.com/:b:/g/personal/chsi1006_colorado_edu/IQD8SZiLMmeVSY5Sog0SudziAdHWneqBHGsKbR32s-LSjiY?e=Ask28z)|[Link](https://cuboulder.zoom.us/rec/share/gb9lNslqiA9hU9YcheFedZgO5jnfZSLF_ikJ4uXdacMCDXlv--N4n7mtrDZV4xty.m1Xcx1NaJJuYC6V0)|
+|6|Camera Calibration and Intro to Computer Graphics|[Link](https://o365coloradoedu-my.sharepoint.com/:b:/g/personal/chsi1006_colorado_edu/IQD8SZiLMmeVSY5Sog0SudziAdHWneqBHGsKbR32s-LSjiY?e=Ask28z)|[Link](https://cuboulder.zoom.us/rec/share/gb9lNslqiA9hU9YcheFedZgO5jnfZSLF_ikJ4uXdacMCDXlv--N4n7mtrDZV4xty.m1Xcx1NaJJuYC6V0)|
 |7|Curves and Rendering|[Link](https://o365coloradoedu-my.sharepoint.com/:b:/g/personal/chsi1006_colorado_edu/IQCwRSC5_m7RTrdlYcorU8d7AYgMSYZD9w-M1zqLDmk41N0?e=YcOrOX)|[Link](https://cuboulder.zoom.us/rec/share/g68zr65BKCxOyNY8ZZNgL6Nk8H0IaaK0ZvUEjQ6v5GMYdIooSNd6JpGnZaJ86zxd.19zramtwazzJpvQ-)|
 |8|Single View Geometry|[Link](https://o365coloradoedu-my.sharepoint.com/:b:/g/personal/chsi1006_colorado_edu/IQDXVTBwf7EoTaSpdzA3J3YhAS-9J0wnmbl9vOuOd3USyTo?e=cLbEdB)|[Link](https://cuboulder.zoom.us/rec/share/qVwuz73Zxf433oKtxFrXCKgLq4M7_7u-kIuOB0waBNI09pORb2EX4-swNa-NCMUl.IUSeel4HO1AttmKG?startTime=1789508042000)|
 |9|Introduction to Computational Imaging|[Link](https://o365coloradoedu-my.sharepoint.com/:b:/g/personal/chsi1006_colorado_edu/IQDVRuEqVtx8QYrFaYmvhusXAdH5hXOCcHfkJsqt82sjhKc?e=i6i83c)|[Link](https://cuboulder.zoom.us/rec/share/YWykfs81DsFiaJbA7YdaJm2iqsvFIliF6yLUSRQ-Qzb_OStXLdsA1caN4JHSvXd6.OLi7vHDZHkgRNnSH)|
@@ -239,33 +261,22 @@ Slides are posted here before each lecture. Recordings are added after class.
 
 <p class="course-table-note"><span class="course-table-note__marker">&dagger;</span> Lecture videos are available only to CU Boulder members signed in with a <code>colorado.edu</code> account.</p>
 
-<h2 id="advancedcv-assignments">Assignments</h2>
+<h2 id="advancedcv-assignments">Assignments and Grading</h2>
 
 This course consists of four assignments and one homework, all of which may be completed in groups of **two**, plus one in-class midterm examination. Solving and submitting the homework **individually** earns **25% extra credit**.
 
 Students may discuss concepts with team members and other class members, but may not copy another student's work. Refer to the Collaboration Policy and Honor Code below for details.
 
-|No.|Assignment|Release Date|Due Date|
-|-:|-|:-:|:-:|
-| 0. | [Python Tutorial](https://colab.research.google.com/github/cs231n/cs231n.github.io/blob/master/python-colab.ipynb#scrollTo=qVrTo-LhL9eS) \| [OpenCV Tutorial](https://colab.research.google.com/drive/1b-LlTfcJR9lGzilay8z7NHqyD4ItnDsB?usp=sharing) | — | — |
-|1|[P1: Panorama!](https://colab.research.google.com/drive/1bU_OAJUjFJ54Qqh-tCoWJRwQBe2T6Vn-?usp=sharing)|Sep 2, 2026|Sep 21, 2026|
-|2|[Homework: Calibrate My Camera](https://colab.research.google.com/drive/1myxPNeH5my6UFm_rD-rCKAuIQCtfZ9mU?usp=sharing)|Sep 22, 2026|Sep 30, 2026|
-|3|P2: Coded Deep Depth — [Part 1](https://colab.research.google.com/drive/1M9t9gxG-1Yeb7DXVzPOBNC77q97Pq7xj?usp=sharing) / [Part 2](https://colab.research.google.com/drive/1k_TQLih9xIZ3j_c8weAFaOq2OOd2xONr?usp=sharing)|Sep 30, 2026|Oct 20, 2026|
-|4|P3: Blob the Builder — [Part 1](https://colab.research.google.com/drive/1VbKRHL0ICznVLjisC5cO2615s1JsX3u_?usp=sharing) / [Part 2](https://colab.research.google.com/drive/1LZpd2YHQXgyrBsYZkb0mMBQPJDopkjn4?usp=sharing)|Nov 2, 2026|Dec 10, 2026|
-|5|Midterm — In Class|Nov 10, 2026|—|
-|6|[P4: Monocular Visual Odometry](https://colab.research.google.com/drive/1c3AtkShXPlfQGGVqcTrg4a6L-2PIiofw?usp=sharing)|Nov 17, 2026|Dec 10, 2026|
-
-<h2 id="advancedcv-grading">Grading</h2>
-
-|Component|Weight|
-|-|:-:|
-|P1: Panorama!|16%|
-|P2: Coded Deep Depth|20%|
-|P3: Blob the Builder|25%|
-|P4: Monocular Visual Odometry|16%|
-|Homework: Calibrate My Camera|8%|
-|Midterm (in class)|15%|
-|**Total**|**100%**|
+|No.|Assignment|Release Date|Due Date|Weight|
+|-:|-|:-:|:-:|:-:|
+| 0. | [Python Tutorial](https://colab.research.google.com/github/cs231n/cs231n.github.io/blob/master/python-colab.ipynb#scrollTo=qVrTo-LhL9eS) \| [OpenCV Tutorial](https://colab.research.google.com/drive/1b-LlTfcJR9lGzilay8z7NHqyD4ItnDsB?usp=sharing) | — | — |—|
+|1|[P1: Panorama!](https://colab.research.google.com/drive/1bU_OAJUjFJ54Qqh-tCoWJRwQBe2T6Vn-?usp=sharing)|Sep 2|Sep 21|16%|
+|2|[Homework: Calibrate My Camera](https://colab.research.google.com/drive/1myxPNeH5my6UFm_rD-rCKAuIQCtfZ9mU?usp=sharing)|Sep 22|Sep 30|8%|
+|3|P2: Coded Deep Depth — [Part 1](https://colab.research.google.com/drive/1M9t9gxG-1Yeb7DXVzPOBNC77q97Pq7xj?usp=sharing) / [Part 2](https://colab.research.google.com/drive/1k_TQLih9xIZ3j_c8weAFaOq2OOd2xONr?usp=sharing)|Sep 30|Oct 20|20%|
+|4|P3: Blob the Builder — [Part 1](https://colab.research.google.com/drive/1VbKRHL0ICznVLjisC5cO2615s1JsX3u_?usp=sharing) / [Part 2](https://colab.research.google.com/drive/1LZpd2YHQXgyrBsYZkb0mMBQPJDopkjn4?usp=sharing)|Nov 2|Dec 10|25%|
+|5|Midterm — In Class|Nov 10|—|15%|
+|6|[P4: Monocular Visual Odometry](https://colab.research.google.com/drive/1c3AtkShXPlfQGGVqcTrg4a6L-2PIiofw?usp=sharing)|Nov 17|Dec 10|16%|
+| | **Total** | | | **100%** |
 
 <h2 id="advancedcv-pairs">Working in Pairs</h2>
 

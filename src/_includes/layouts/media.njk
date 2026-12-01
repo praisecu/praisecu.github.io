@@ -78,6 +78,7 @@
   {% include "components/seo.njk" %}
 
   {% include "components/analytics.njk" %}
+  {% include "components/motion.njk" %}
 
   {% include "components/pwa-head.njk" %}
 </head>
@@ -104,8 +105,8 @@
   <section class="media-page-section">
     <div class="media-page-container">
       <nav class="media-page-jump" aria-label="Media page sections">
-        <a href="#coverage">Media Coverage</a>
-        <a href="#talks">Talks and Seminars</a>
+        <a href="#coverage"><i class="fa-solid fa-newspaper" aria-hidden="true"></i><span class="jump-label">Media Coverage</span><b>{{ media_coverage | length }}</b></a>
+        <a href="#talks"><i class="fa-solid fa-microphone" aria-hidden="true"></i><span class="jump-label">Talks and Seminars</span><b>{{ talks | length }}</b></a>
       </nav>
 
       <section
@@ -113,10 +114,7 @@
         class="media-group"
         aria-labelledby="coverage-title"
       >
-        <header class="media-section-heading">
-          <p class="media-section-heading__eyebrow">
-            In the News
-          </p>
+        <header class="media-section-heading media-section-heading--center">
 
           <h2
             id="coverage-title"
@@ -159,7 +157,7 @@
                 </div>
 
                 <p class="media-item__source">
-                  {{ item.source }}
+                  {% set slogo = item.logo or (item.primary_url | mediaLogo) %}{% if slogo %}<img class="media-logo media-logo--source" src="{{ slogo }}" alt="" width="16" height="16" loading="lazy">{% endif %}{{ item.source }}
                 </p>
 
                 <p class="media-item__description">
@@ -177,24 +175,24 @@
                         target="_blank"
                         rel="noopener noreferrer"
                       >
-                        {% if link.type == "video" %}
+                        {% set logo = link.logo or (link.url | mediaLogo) %}{% if logo %}<img class="media-logo" src="{{ logo }}" alt="" width="16" height="16" loading="lazy">{% elif link.type == "video" %}
                           <i
-                            class="fa fa-video-camera"
+                            class="fa-brands fa-youtube"
                             aria-hidden="true"
                           ></i>
                         {% elif link.type == "project" %}
                           <i
-                            class="fa fa-paperclip"
+                            class="fa-solid fa-circle-info"
                             aria-hidden="true"
                           ></i>
                         {% elif link.type == "award" %}
                           <i
-                            class="fa fa-trophy"
+                            class="fa-solid fa-trophy"
                             aria-hidden="true"
                           ></i>
                         {% else %}
                           <i
-                            class="fa fa-globe"
+                            class="fa-solid fa-arrow-up-right-from-square"
                             aria-hidden="true"
                           ></i>
                         {% endif %}
@@ -215,10 +213,7 @@
         class="media-group media-group--talks"
         aria-labelledby="talks-title"
       >
-        <header class="media-section-heading">
-          <p class="media-section-heading__eyebrow">
-            Presentations
-          </p>
+        <header class="media-section-heading media-section-heading--center">
 
           <h2
             id="talks-title"
@@ -281,24 +276,24 @@
                         target="_blank"
                         rel="noopener noreferrer"
                       >
-                        {% if link.type == "video" %}
+                        {% set logo = link.logo or (link.url | mediaLogo) %}{% if logo %}<img class="media-logo" src="{{ logo }}" alt="" width="16" height="16" loading="lazy">{% elif link.type == "video" %}
                           <i
-                            class="fa fa-video-camera"
+                            class="fa-brands fa-youtube"
                             aria-hidden="true"
                           ></i>
                         {% elif link.type == "pdf" %}
                           <i
-                            class="fa fa-file"
+                            class="fa-solid fa-file-pdf"
                             aria-hidden="true"
                           ></i>
                         {% elif link.type == "details" %}
                           <i
-                            class="fa fa-paperclip"
+                            class="fa-solid fa-circle-info"
                             aria-hidden="true"
                           ></i>
                         {% else %}
                           <i
-                            class="fa fa-globe"
+                            class="fa-solid fa-arrow-up-right-from-square"
                             aria-hidden="true"
                           ></i>
                         {% endif %}
@@ -317,7 +312,22 @@
   </section>
 </main>
 
-{% include "components/edit-page.njk" %}
+<script>
+  // Shrink the section bar to icons once it sticks under the header.
+  (function () {
+    var bar = document.querySelector(".media-page-jump");
+    if (!bar) return;
+    // Compact whenever the bar is stuck at its sticky offset.
+    function update() {
+      var stickTop = parseFloat(getComputedStyle(bar).top) || 0;
+      var stuck = window.scrollY > 0 && bar.getBoundingClientRect().top <= stickTop + 1;
+      bar.classList.toggle("is-compact", stuck);
+    }
+    window.addEventListener("scroll", update, { passive: true });
+    update();
+  })();
+</script>
+
 
   {% include "components/modern-footer.njk" %}
   <script src="/js/jquery.js"></script>

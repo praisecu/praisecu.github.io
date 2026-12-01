@@ -339,17 +339,29 @@
     line-height: 1.3;
 }
 
-.team-alumni__destination {
-    color: #666666;
+.team-alumni__role {
+    color: #555555;
     font-family: "Open Sans", Arial, Helvetica, sans-serif;
     font-size: 14px;
-    line-height: 1.4;
+    line-height: 1.35;
 }
 
-.team-alumni__destination i {
-    margin-right: 5px;
-    color: #b0912f;
-    font-size: 12px;
+.team-alumni__company {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #1d1e00;
+    font-family: "Nunito Sans", "Nunito", sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.team-alumni__logo {
+    width: 16px;
+    height: 16px;
+    border-radius: 4px;
+    object-fit: contain;
 }
 
 .team-alumni__link {
@@ -377,8 +389,12 @@ html[data-theme="dark"] .team-alumni__avatar--initials {
     color: #d6bd72;
 }
 
-html[data-theme="dark"] .team-alumni__destination i {
-    color: #cfb87c;
+html[data-theme="dark"] .team-alumni__role {
+    color: #b9b7ad;
+}
+
+html[data-theme="dark"] .team-alumni__company {
+    color: #e8e3d3;
 }
 
 /* Tablet */
@@ -679,5 +695,256 @@ html[data-theme="dark"] .team-alumni__destination i {
   }
     .team-alumni {
       grid-template-columns: 1fr;
+  }
+}
+
+/* =========================================================
+   Compact hero with hiring call-out
+   ========================================================= */
+
+.team-page .team-hero {
+    padding: 26px 24px 24px;
+}
+
+.team-hero__row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    width: min(1120px, calc(100% - 48px));
+}
+
+.team-page .team-hero .modern-page-kicker {
+    margin-bottom: 10px;
+}
+
+.team-page .team-hero .modern-page-title {
+    font-size: clamp(32px, 3.6vw, 44px);
+}
+
+.team-hiring {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 6px 6px 16px;
+    border-radius: 999px;
+    background: #1d1e00;
+    border: 1px solid rgba(207, 184, 124, 0.45);
+    font-family: "Nunito Sans", "Nunito", sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1;
+    text-decoration: none;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.team-hiring:hover,
+.team-hiring:focus-visible {
+    transform: translateY(-1px);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
+}
+
+.team-hiring__dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #3ccf6a;
+    box-shadow: 0 0 0 0 rgba(60, 207, 106, 0.6);
+    animation: team-hiring-pulse 2s infinite;
+}
+
+@keyframes team-hiring-pulse {
+    70% { box-shadow: 0 0 0 7px rgba(60, 207, 106, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(60, 207, 106, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .team-hiring__dot { animation: none; }
+}
+
+/* praise-style.css styles every span globally; reset it here. */
+.team-hiring span {
+    font-family: "Nunito Sans", "Nunito", sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.team-hiring__label {
+    color: #f2efe6;
+}
+
+.team-hiring__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 9px 14px;
+    border-radius: 999px;
+    background: #cfb87c;
+    color: #111111;
+    transition: background 0.2s ease;
+}
+
+.team-hiring__cta i {
+    font-size: 12px;
+    transition: transform 0.2s ease;
+}
+
+.team-hiring:hover .team-hiring__cta,
+.team-hiring:focus-visible .team-hiring__cta {
+    background: #e0cb92;
+}
+
+.team-hiring:hover .team-hiring__cta i,
+.team-hiring:focus-visible .team-hiring__cta i {
+    transform: translateX(3px);
+}
+
+.team-section-heading--center {
+    text-align: center;
+}
+
+.team-page .team-page-section {
+    padding-top: 26px;
+}
+
+.team-page .team-group--people {
+    margin-top: 0;
+}
+
+.team-page .team-group--alumni {
+    margin-top: 40px;
+}
+
+html[data-theme="dark"] .team-hiring {
+    background: #0f0f0e;
+}
+
+@media (max-width: 600px) {
+    .team-page .team-hero {
+      padding: 20px 16px 18px;
+  }
+
+    .team-hero__row {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 14px;
+      width: 100%;
+  }
+}
+
+/* =========================================================
+   Six researchers per row
+   ========================================================= */
+
+.team-page .team-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.team-page .team-card {
+    padding: 18px 10px 16px;
+    border-radius: 15px;
+}
+
+.team-page .team-card__photo {
+    width: 100%;
+    max-width: 132px;
+    height: auto;
+    margin-bottom: 14px;
+}
+
+.team-page .team-card__name {
+    margin-bottom: 4px;
+    font-size: 17px;
+}
+
+.team-page .team-card__role {
+    margin-bottom: 12px;
+    font-size: 13px;
+    line-height: 1.35;
+}
+
+.team-page .team-socials--student {
+    gap: 6px;
+}
+
+.team-page .team-socials--student a {
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+    font-size: 13px;
+}
+
+@media (max-width: 1000px) {
+    .team-page .team-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+    .team-page .team-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+  }
+
+    .team-page .team-card__photo {
+      max-width: 120px;
+  }
+}
+
+/* =========================================================
+   Social buttons: round, soft, with a gold ring
+   ========================================================= */
+
+.team-page .team-socials a,
+.team-page .team-socials--student a,
+.team-alumni__link {
+    width: 32px;
+    height: 32px;
+    border-radius: 50% !important;
+    border: 1px solid transparent;
+    background: #1d1e00;
+    color: #cfb97d !important;
+    font-size: 13px;
+    box-shadow: none;
+    transition: background 0.2s ease, color 0.2s ease,
+      box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.team-page .team-socials a:hover,
+.team-page .team-socials a:focus-visible,
+.team-alumni__link:hover,
+.team-alumni__link:focus-visible {
+    background: #cfb97d;
+    border-color: #cfb97d;
+    color: #11120d !important;
+    box-shadow: 0 0 0 4px rgba(207, 185, 125, 0.22);
+    transform: translateY(-1px);
+}
+
+html[data-theme="dark"] .team-page .team-socials a,
+html[data-theme="dark"] .team-alumni__link {
+    background: #cfb97d !important;
+    border-color: #cfb97d !important;
+    color: #11120d !important;
+}
+
+html[data-theme="dark"] .team-page .team-socials a:hover,
+html[data-theme="dark"] .team-page .team-socials a:focus-visible,
+html[data-theme="dark"] .team-alumni__link:hover,
+html[data-theme="dark"] .team-alumni__link:focus-visible {
+    background: #f0e0b0 !important;
+    border-color: #f0e0b0 !important;
+    color: #11120d !important;
+}
+
+/* Phones: centre the hiring pill under the centred title. */
+@media (max-width: 600px) {
+    .team-hero__row {
+      align-items: center !important;
+      text-align: center;
   }
 }

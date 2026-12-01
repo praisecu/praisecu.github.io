@@ -723,3 +723,52 @@ body {
       padding: 0 24px 30px;
   }
 }
+
+/* =========================================================
+   Compact page header on every page (matches the Team page)
+   ========================================================= */
+
+main.modern-page > .modern-page-hero {
+    padding: 26px 24px 24px;
+}
+
+main.modern-page > .modern-page-hero .modern-page-kicker {
+    margin-bottom: 10px;
+}
+
+main.modern-page > .modern-page-hero .modern-page-title {
+    font-size: clamp(32px, 3.6vw, 44px);
+}
+
+main.modern-page > .modern-page-hero .modern-page-summary {
+    margin-top: 8px;
+    font-size: 15px;
+    line-height: 1.55;
+}
+
+@media (max-width: 600px) {
+    main.modern-page > .modern-page-hero {
+      padding: 20px 16px 18px;
+  }
+}
+
+/* Let the page summary run the full header width (one line where it fits). */
+main.modern-page > .modern-page-hero .modern-page-heading,
+main.modern-page > .modern-page-hero .modern-page-summary {
+    max-width: none;
+}
+
+/* Centred page summaries on narrow screens: justified, last line centred. */
+@media (max-width: 860px) {
+    main.modern-page > .modern-page-hero .modern-page-summary {
+      text-align: justify !important;
+      text-align-last: center !important;
+      hyphens: manual;
+  }
+}
+
+/* Page headers line up with the content below them (same 1120px column
+   as the Team page header). */
+main.modern-page > .modern-page-hero > .modern-page-container {
+    width: min(1120px, calc(100% - 48px));
+}

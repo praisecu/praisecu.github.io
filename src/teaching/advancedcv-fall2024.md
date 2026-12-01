@@ -13,11 +13,25 @@ term: Fall 2024
 
 banner: /img/teaching/AdvancedCV-Class-Banner/Slide1.PNG
 banner_alt: Advanced Computer Vision course banner
+
+quick_info:
+  canvas_url: https://canvas.colorado.edu/courses/107509
+  piazza_url: https://piazza.com/colorado/fall2024/mcen5228
+  instructor: Chahat Deep Singh
+  rows:
+    - label: Course Materials
+      text: "This page: lecture slides and assignments"
+    - label: Announcements & Questions
+      text: Piazza
+      url: https://piazza.com/colorado/fall2024/mcen5228
+      external: true
+    - label: Submissions & Grades
+      text: Canvas
+      url: https://canvas.colorado.edu/courses/107509
+      external: true
 ---
 
 ## Course Description
-
-Sign up for [**Piazza**](https://piazza.com/colorado/fall2024/mcen5228) here using `colorado.edu` ID, if you haven't.
 
 Welcome to MCEN 5228-005: Advanced Computer Vision course by Prof. Chahat Deep Singh at the University of Colorado, Boulder. This is an advanced graduate course that deals with classical (or geometric) and deep learning methods in computer vision. This course starts by exploring the mathematical foundations of computer vision and advances to the recent deep learning advancements. The course objective is to introduce formal tools in perception for students who are interested in Robot Autonomy and 3D Perception. This course will explore camera sensor and calibration, image formation, single-view geometry, projective transformation, multi-view geometry, structure from motion, optical flow, computational imaging methods, radiance fields, volumetric rendering, and deep learning-based depth and reconstruction methods.
 
@@ -30,7 +44,17 @@ All the course announcements will be made through Piazza, which will be the main
 
 ## Software Environment
 
-We will use Python 3 as the programming platform throughout this course, along with packages from OpenCV, TensorFlow, PyTorch, Numpy, Scikit, and Matplotlib. We will be using [**Google Colab**](https://colab.research.google.com/) for assignments. You can get free Google Colab for 1 year. A tutorial can be found [here](https://o365coloradoedu-my.sharepoint.com/:b:/g/personal/chsi1006_colorado_edu/Ef_HcHb-AoJOriYYtxN7f98B3oG3cpPRlJ1u9YgnpqmZqA?e=QqqoV4). Alternatively, students are allowed to use their local machines for assignments.
+<div class="sw-stack" aria-label="Course software">
+  <span class="sw-chip"><i class="fa-brands fa-python" aria-hidden="true"></i> Python 3</span>
+  <span class="sw-chip">OpenCV</span>
+  <span class="sw-chip">PyTorch</span>
+  <span class="sw-chip">NumPy</span>
+  <span class="sw-chip">scikit-learn</span>
+  <span class="sw-chip">Matplotlib</span>
+  <a class="sw-chip sw-chip--link" href="https://colab.research.google.com/" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-google" aria-hidden="true"></i> Google Colab</a>
+</div>
+
+Assignments use Google Colab. You can get free Google Colab for 1 year. A tutorial can be found [**here**](https://o365coloradoedu-my.sharepoint.com/:b:/g/personal/chsi1006_colorado_edu/Ef_HcHb-AoJOriYYtxN7f98B3oG3cpPRlJ1u9YgnpqmZqA?e=QqqoV4). Alternatively, students are allowed to use their local machines for assignments.
 
 <h2 id="advancedcv-lectures">Lectures</h2>
 
@@ -41,7 +65,7 @@ We will use Python 3 as the programming platform throughout this course, along w
 | 3. | All About Features | [Link](https://o365coloradoedu-my.sharepoint.com/:b:/g/personal/chsi1006_colorado_edu/EeHfqFCQA1ZHjVnzZ7C5iY0BG2w57e3uI2OkvbjxU_cR6A?e=BueWfx) |
 | 4. | Projections and Transformations | [Link](https://o365coloradoedu-my.sharepoint.com/:b:/g/personal/chsi1006_colorado_edu/EVrBOjkuSO9EsWFH2hPbC1cBXa8kOhVBzgk7AXBl5sp0bA?e=wgoLJy) |
 | 5. | Non-Rigid Transformations and Camera Models | [Link](https://o365coloradoedu-my.sharepoint.com/:b:/g/personal/chsi1006_colorado_edu/EdFH-MwVl7xAmOHUmVqyCoUBl-4J6JHNmfJjYLlAyU8e6Q?e=CWb2Xz) |
-| 6. | Camera Calibration and Introduction to Computer Graphics | [Link](https://o365coloradoedu-my.sharepoint.com/:b:/g/personal/chsi1006_colorado_edu/Eeana144qgdGklhWzIuWbPQBOwGAafIaRKJAVmxnPrYKKg?e=zr0Nlz) |
+| 6. | Camera Calibration and Intro to Computer Graphics | [Link](https://o365coloradoedu-my.sharepoint.com/:b:/g/personal/chsi1006_colorado_edu/Eeana144qgdGklhWzIuWbPQBOwGAafIaRKJAVmxnPrYKKg?e=zr0Nlz) |
 | 7. | Curves and Rendering | [Link](https://o365coloradoedu-my.sharepoint.com/:b:/g/personal/chsi1006_colorado_edu/EdLe9rs7NzZNqQhCkf4g9BYB-fj4j5c4NLiNiyToHOHK2g?e=k7s5fa) |
 | 8. | Single View Geometry | [Link](https://o365coloradoedu-my.sharepoint.com/:b:/g/personal/chsi1006_colorado_edu/EZwqTTqeVyxNuXUOr49c2IEB-sRy6ZhW87Wa-ryWoaweHg?e=rcIISA) |
 | 9. | Computational Imaging | [Link](https://o365coloradoedu-my.sharepoint.com/:b:/g/personal/chsi1006_colorado_edu/ESisLtMY0FNFpCFdgtdURo8Bwvi2t80YOLrrSxQ-6vF2Fw?e=1T7vDc) |
@@ -69,10 +93,10 @@ This course consists of four assignments that are to be done in groups of **TWO*
 | No. | Assignment | Release Date | Due Date |
 |---:|---|:---:|:---:|
 | 0. | [Python Tutorial](https://colab.research.google.com/github/cs231n/cs231n.github.io/blob/master/python-colab.ipynb#scrollTo=qVrTo-LhL9eS) \| [OpenCV Tutorial](https://colab.research.google.com/drive/1b-LlTfcJR9lGzilay8z7NHqyD4ItnDsB?usp=sharing) | — | — |
-| 1. | [P1: Panorama!](https://colab.research.google.com/drive/1bU_OAJUjFJ54Qqh-tCoWJRwQBe2T6Vn-?usp=sharing) | Sep 5, 2024 | Sep 25, 2024 |
-| 2. | [Homework: Calibrate My Camera](https://colab.research.google.com/drive/1myxPNeH5my6UFm_rD-rCKAuIQCtfZ9mU?usp=sharing) | Sep 27, 2024 | Oct 7, 2024 |
-| 3. | P2: Coded Deep Depth \| [Part 1](https://colab.research.google.com/drive/1M9t9gxG-1Yeb7DXVzPOBNC77q97Pq7xj?usp=sharing) \| [Part 2](https://colab.research.google.com/drive/1k_TQLih9xIZ3j_c8weAFaOq2OOd2xONr?usp=sharing) | Oct 8, 2024 | Oct 31, 2024 |
-| 3. | P3: Blob The Builder: Gaussian Splatting \| [Part 1](sfm.html) \| [Part 2]() | Nov 3, 2024 | Nov 27, 2024 |
+| 1. | [P1: Panorama!](https://colab.research.google.com/drive/1bU_OAJUjFJ54Qqh-tCoWJRwQBe2T6Vn-?usp=sharing) | Sep 5 | Sep 25 |
+| 2. | [Homework: Calibrate My Camera](https://colab.research.google.com/drive/1myxPNeH5my6UFm_rD-rCKAuIQCtfZ9mU?usp=sharing) | Sep 27 | Oct 7 |
+| 3. | P2: Coded Deep Depth \| [Part 1](https://colab.research.google.com/drive/1M9t9gxG-1Yeb7DXVzPOBNC77q97Pq7xj?usp=sharing) \| [Part 2](https://colab.research.google.com/drive/1k_TQLih9xIZ3j_c8weAFaOq2OOd2xONr?usp=sharing) | Oct 8 | Oct 31 |
+| 3. | P3: Blob The Builder: Gaussian Splatting \| [Part 1](sfm.html) \| [Part 2]() | Nov 3 | Nov 27 |
 
 ## Late Policy
 

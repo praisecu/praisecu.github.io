@@ -145,6 +145,7 @@
   {% include "components/seo.njk" %}
 
   {% include "components/analytics.njk" %}
+  {% include "components/motion.njk" %}
 
   {% include "components/pwa-head.njk" %}
 </head>
@@ -270,16 +271,16 @@
         <div class="home-about__actions">
           <a
             class="home-button"
-            href="/research-areas.html"
+            href="/research-areas"
           >
-            Explore Research
+            Explore Research <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
           </a>
 
           <a
             class="home-button home-button--secondary"
-            href="/openings.html"
+            href="/openings"
           >
-            Open Positions
+            <span class="home-button__dot" aria-hidden="true"></span> Open Positions
           </a>
         </div>
       </div>
@@ -321,7 +322,7 @@
         <div class="home-news__more">
           <a
             class="home-button home-button--secondary"
-            href="/news.html"
+            href="/news"
           >
             View All News
           </a>
@@ -330,7 +331,6 @@
     </section>
   </main>
 
-  {% include "components/edit-page.njk" %}
 
   {% include "components/modern-footer.njk" %}
 

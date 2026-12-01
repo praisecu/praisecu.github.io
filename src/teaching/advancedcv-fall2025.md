@@ -14,17 +14,22 @@ term: Fall 2025
 banner: /img/teaching/AdvancedCV-Class-Banner/Slide1.PNG
 banner_alt: Advanced Computer Vision course banner
 
-course_links:
-  - label: Previous year course materials
-    url: /teaching/advancedcv-fall2024.html
-    external: false
+quick_info:
+  piazza_url: https://piazza.com/colorado/fall2025/mcen5228009
+  instructor: Chahat Deep Singh
+  rows:
+    - label: Course Materials
+      text: "This page: lecture slides and assignments"
+    - label: Announcements & Questions
+      text: Piazza
+      url: https://piazza.com/colorado/fall2025/mcen5228009
+      external: true
+    - label: Submissions & Grades
+      text: Canvas
+
 ---
 
-For previous year's course lectures and assignments, visit [**here**](/teaching/mcen5228.html)
-
 ## Course Description
-
-Sign up for [**Piazza**](https://piazza.com/colorado/fall2025/mcen5228009) here using `colorado.edu` ID, if you haven't.
 
 Welcome to MCEN 5228-005: Advanced Computer Vision course by Prof. Chahat Deep Singh at the University of Colorado, Boulder. This is an advanced graduate course that deals with classical (or geometric) and deep learning methods in computer vision. This course starts by exploring the mathematical foundations of computer vision and advances to the recent deep learning advancements. The course objective is to introduce formal tools in perception for students who are interested in Robot Autonomy and 3D Perception. This course will explore camera sensor and calibration, image formation, single-view geometry, projective transformation, multi-view geometry, structure from motion, optical flow, computational imaging methods, radiance fields, volumetric rendering, and deep learning-based depth and reconstruction methods.
 
@@ -37,7 +42,17 @@ All the course announcements will be made through Piazza, which will be the main
 
 ## Software Environment
 
-We will use Python 3 as the programming platform throughout this course, along with packages from OpenCV, TensorFlow, PyTorch, Numpy, Scikit, and Matplotlib. We will be using [**Google Colab**](https://colab.research.google.com/) for assignments. You can get free Google Colab with GPU access for 1 year. A tutorial can be found [**here**](https://o365coloradoedu-my.sharepoint.com/:b:/g/personal/chsi1006_colorado_edu/Ef_HcHb-AoJOriYYtxN7f98B3oG3cpPRlJ1u9YgnpqmZqA?e=QqqoV4). Alternatively, students are allowed to use their local machines for assignments.
+<div class="sw-stack" aria-label="Course software">
+  <span class="sw-chip"><i class="fa-brands fa-python" aria-hidden="true"></i> Python 3</span>
+  <span class="sw-chip">OpenCV</span>
+  <span class="sw-chip">PyTorch</span>
+  <span class="sw-chip">NumPy</span>
+  <span class="sw-chip">scikit-learn</span>
+  <span class="sw-chip">Matplotlib</span>
+  <a class="sw-chip sw-chip--link" href="https://colab.research.google.com/" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-google" aria-hidden="true"></i> Google Colab</a>
+</div>
+
+Assignments use Google Colab. You can get free Google Colab with GPU access for 1 year. A tutorial can be found [**here**](https://o365coloradoedu-my.sharepoint.com/:b:/g/personal/chsi1006_colorado_edu/Ef_HcHb-AoJOriYYtxN7f98B3oG3cpPRlJ1u9YgnpqmZqA?e=QqqoV4). Alternatively, students are allowed to use their local machines for assignments.
 
 <h2 id="advancedcv-lectures">Lectures</h2>
 
@@ -48,7 +63,7 @@ We will use Python 3 as the programming platform throughout this course, along w
 | 3. | All About Features! | [Link](https://o365coloradoedu-my.sharepoint.com/:b:/g/personal/chsi1006_colorado_edu/EbQwnu3O7e1EpKF3Cz9EMT8BGYdKkxoiSXAC9PAiZ3p1Kw?e=kn3szk) |
 | 4. | Projections and Transformations | [Link](https://o365coloradoedu-my.sharepoint.com/:b:/g/personal/chsi1006_colorado_edu/EZf_87VOLXRGhI52hvu4AzMB93wvMNir4EiTKw6fo-mkdA?e=IuhQas) |
 | 5. | Non-Rigid Transformation and Camera Models | [Link](https://o365coloradoedu-my.sharepoint.com/:b:/g/personal/chsi1006_colorado_edu/EaoFAc5p8TBDoQsJk3XJblwBuWkiE9JgyBTGgPuzg0BGCQ?e=9JVOEX) |
-| 6. | Camera Calibration and Introduction to Computer Graphics | [Link](https://o365coloradoedu-my.sharepoint.com/:b:/g/personal/chsi1006_colorado_edu/EWwTtvx9zpFKjPI45uUgbRYBikKrYUV0tSikM9GRMYhyow?e=xUkiyC) |
+| 6. | Camera Calibration and Intro to Computer Graphics | [Link](https://o365coloradoedu-my.sharepoint.com/:b:/g/personal/chsi1006_colorado_edu/EWwTtvx9zpFKjPI45uUgbRYBikKrYUV0tSikM9GRMYhyow?e=xUkiyC) |
 | 7. | Curves and Rendering | [Link](https://o365coloradoedu-my.sharepoint.com/:b:/g/personal/chsi1006_colorado_edu/EQmFLl5EDaFAlRwXuLgvQY4BVYkirdjYT4bnh2K5jRT_8A?e=s6Eput) |
 | 8. | Single View Geometry | [Link](https://o365coloradoedu-my.sharepoint.com/:b:/g/personal/chsi1006_colorado_edu/IQDT49wQssW2T7YVGukuYaTlAbkmt78Rz1xswQUQNIZkfDM?e=WPDehE) |
 | 9. | Intro to Computational Imaging | [Link](https://o365coloradoedu-my.sharepoint.com/:b:/g/personal/chsi1006_colorado_edu/ESMJeeGTgKBKiK7Vk5OmEIIBxZMnYrGK8mrECIt5jFve6A?e=NEgtKp) |
@@ -70,12 +85,12 @@ This course consists of four assignments that are to be done in groups of **TWO*
 | No. | Assignment | Release Date | Due Date |
 |---:|---|:---:|:---:|
 | 0. | [Python Tutorial](https://colab.research.google.com/github/cs231n/cs231n.github.io/blob/master/python-colab.ipynb#scrollTo=qVrTo-LhL9eS) \| [OpenCV Tutorial](https://colab.research.google.com/drive/1b-LlTfcJR9lGzilay8z7NHqyD4ItnDsB?usp=sharing) | — | — |
-| 1. | [P1: Panorama!](https://colab.research.google.com/drive/1bU_OAJUjFJ54Qqh-tCoWJRwQBe2T6Vn-?usp=sharing) | Sep 01, 2025 | Sep 22, 2025 |
-| 2. | [Homework: Calibrate My Camera](https://colab.research.google.com/drive/1myxPNeH5my6UFm_rD-rCKAuIQCtfZ9mU?usp=sharing) | Sep 23, 2025 | Sep 29, 2025 |
-| 3. | P2: Coded Deep Depth [Part 1](https://colab.research.google.com/drive/1M9t9gxG-1Yeb7DXVzPOBNC77q97Pq7xj?usp=sharing) \| [Part 2](https://colab.research.google.com/drive/1k_TQLih9xIZ3j_c8weAFaOq2OOd2xONr?usp=sharing) | Sep 30, 2025 | Oct 20, 2025 |
-| 4. | P3: Blob the Builder [Part 1](https://colab.research.google.com/drive/1VbKRHL0ICznVLjisC5cO2615s1JsX3u_?usp=sharing) \| [Part 2](https://colab.research.google.com/drive/1Odq1fwaBIpGlpA82lBfzos0e_oBlbOCr?usp=sharing) | Oct 25, 2025 | Nov 19, 2025 |
-| 5. | MidTerm (In-Class) | Nov 11, 2025 | — |
-| 6. | [P4: Monocular Visual Odometry](https://colab.research.google.com/drive/1c3AtkShXPlfQGGVqcTrg4a6L-2PIiofw?usp=sharing) | Dec 2, 2025 | Dec 12, 2025 |
+| 1. | [P1: Panorama!](https://colab.research.google.com/drive/1bU_OAJUjFJ54Qqh-tCoWJRwQBe2T6Vn-?usp=sharing) | Sep 01 | Sep 22 |
+| 2. | [Homework: Calibrate My Camera](https://colab.research.google.com/drive/1myxPNeH5my6UFm_rD-rCKAuIQCtfZ9mU?usp=sharing) | Sep 23 | Sep 29 |
+| 3. | P2: Coded Deep Depth [Part 1](https://colab.research.google.com/drive/1M9t9gxG-1Yeb7DXVzPOBNC77q97Pq7xj?usp=sharing) \| [Part 2](https://colab.research.google.com/drive/1k_TQLih9xIZ3j_c8weAFaOq2OOd2xONr?usp=sharing) | Sep 30 | Oct 20 |
+| 4. | P3: Blob the Builder [Part 1](https://colab.research.google.com/drive/1VbKRHL0ICznVLjisC5cO2615s1JsX3u_?usp=sharing) \| [Part 2](https://colab.research.google.com/drive/1Odq1fwaBIpGlpA82lBfzos0e_oBlbOCr?usp=sharing) | Oct 25 | Nov 19 |
+| 5. | MidTerm (In-Class) | Nov 11 | — |
+| 6. | [P4: Monocular Visual Odometry](https://colab.research.google.com/drive/1c3AtkShXPlfQGGVqcTrg4a6L-2PIiofw?usp=sharing) | Dec 2 | Dec 12 |
 
 ## Late Policy
 

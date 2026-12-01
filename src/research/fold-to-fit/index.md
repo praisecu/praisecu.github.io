@@ -9,7 +9,7 @@ citation_date: "2026/10"
 
 authors:
   - name: Pravesh Rana Vadapalli
-    url: /team.html
+    url: /team
   - name: Chahat Deep Singh
     url: https://chahatdeep.github.io/
 affiliations:
