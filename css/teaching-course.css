@@ -6386,3 +6386,83 @@ main.course-page:not(#_):not(#__) .course-content__body tbody td:last-child:not(
 main.course-page:not(#_):not(#__) .course-content__body h3[id$="grading"] + table {
     display: table !important;
 }
+
+/* Short columns (No., Date, Slides) never get a forced minimum width
+   (an older rule gave Date 170px between 600px and desktop). */
+main.course-page:not(#_):not(#__) .course-content__body th.col-short,
+main.course-page:not(#_):not(#__) .course-content__body td.col-short {
+    min-width: 0 !important;
+}
+
+/* Above phone width, words are never split mid-word in course tables. */
+@media (min-width: 600.02px) {
+    main.course-page:not(#_):not(#__) .course-content__body th,
+    main.course-page:not(#_):not(#__) .course-content__body td,
+    main.course-page:not(#_):not(#__) .course-content__body td * {
+      overflow-wrap: normal !important;
+      word-break: normal !important;
+      hyphens: none !important;
+  }
+
+    main.course-page:not(#_):not(#__) .course-content__body td:last-child:not(.col-short):has(> a) {
+      min-width: 0 !important;
+  }
+}
+
+/* Short columns take only the room they need; the title/topic column gets
+   the rest (older percentage widths gave Release Date and Link too much).
+   Headers like "Release Date" may wrap onto two lines. */
+main.course-page:not(#_):not(#__) .course-content__body td.col-short {
+    width: 1% !important;
+    white-space: nowrap !important;
+}
+
+main.course-page:not(#_):not(#__) .course-content__body th.col-short {
+    width: 1% !important;
+    white-space: normal !important;
+}
+
+@media (max-width: 900px) {
+    main.course-page:not(#_):not(#__) .course-content__body td:last-child:not(.col-short):has(> a),
+    main.course-page:not(#_):not(#__) .course-content__body th:last-child:not(.col-short) {
+      width: auto !important;
+  }
+}
+
+/* Grading heading centred over its table. */
+main.course-page:not(#_):not(#__) .course-content__body h3[id$="grading"] {
+    text-align: center !important;
+}
+
+/* Phones: link-tag columns get about a third of the table, so tags like
+   "McCulloch-Pitts Paper" keep whole words. */
+@media (max-width: 600px) {
+    main.course-page:not(#_):not(#__) .course-content__body td:last-child:not(.col-short):has(> a) {
+      width: 34% !important;
+  }
+
+    main.course-page:not(#_):not(#__) .course-content__body td:last-child:not(.col-short) > a {
+      overflow-wrap: break-word !important;
+  }
+}
+
+/* Smallest phones: a tag may still break a very long word rather than
+   push the table past the card. */
+@media (max-width: 420px) {
+    main.course-page:not(#_):not(#__) .course-content__body td:last-child:not(.col-short) > a {
+      overflow-wrap: anywhere !important;
+  }
+}
+
+@media (max-width: 420px) {
+    main.course-page:not(#_):not(#__) .course-content__body td:not(.col-short) {
+      overflow-wrap: anywhere !important;
+  }
+}
+
+/* Phones: lecture dates are shown on larger screens only. */
+@media (max-width: 600px) {
+    main.course-page:not(#_):not(#__) .course-content__body .col-date {
+      display: none !important;
+  }
+}

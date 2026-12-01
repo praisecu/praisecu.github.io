@@ -3689,3 +3689,33 @@ html:not(#_) .news-feed a.news-entry__link:focus-visible {
       inset 0 1px 0 #cfb97d,
       inset 0 -1px 0 #cfb97d !important;
 }
+
+/* Phones: news rows read top to bottom. The date sits on its own small line
+   above the title, the arrow is dropped (the whole row is the link), and the
+   title gets the full width. */
+@media (max-width: 600px) {
+    html:not(#_) .home-news .news-entry__content,
+    html:not(#_) .home-news .news-entry--featured .news-entry__content {
+      padding: 10px 12px 10px 10px !important;
+  }
+
+    html:not(#_) .home-news .news-entry__meta {
+      position: static !important;
+      justify-content: flex-start !important;
+      margin: 0 0 3px !important;
+  }
+
+    html:not(#_) .home-news .news-entry__date {
+      font-size: 10.5px !important;
+      letter-spacing: 0.05em;
+  }
+
+    html:not(#_) .home-news .news-entry__arrow {
+      display: none !important;
+  }
+
+    html:not(#_) .home-news .news-entry__title {
+      font-size: 15.5px !important;
+      line-height: 1.25 !important;
+  }
+}

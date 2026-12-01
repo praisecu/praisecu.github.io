@@ -1187,3 +1187,54 @@ html[data-theme="dark"] .tc-pill.is-latest {
     border-radius: inherit;
     backface-visibility: hidden;
 }
+
+/* Phones: course cards centred (badges, title, offerings). */
+@media (max-width: 700px) {
+    .tc-card__main,
+    .tc-card__title,
+    .tc-card__subtitle,
+    .tc-card__terms,
+    .tc-card__count,
+    .tc-card__latest {
+      text-align: center !important;
+  }
+
+    .tc-card__badges,
+    .tc-pills {
+      justify-content: center !important;
+  }
+}
+
+@media (max-width: 700px) {
+    .tc-card .tc-card__main {
+      align-items: center !important;
+  }
+}
+
+/* Phones: subtitle wraps into even lines (no lone "Vision"), a touch
+   smaller, with room between lines and around it. */
+@media (max-width: 700px) {
+    .tc-card .tc-card__subtitle {
+      max-width: 34ch;
+      margin: 4px auto 8px !important;
+      font-size: 14px !important;
+      line-height: 1.45 !important;
+      text-wrap: balance;
+  }
+
+    .tc-card .tc-card__title {
+      text-wrap: balance;
+  }
+}
+
+/* Course card description: justified, no hyphenation. */
+.tc-card .tc-card__desc {
+    text-align: justify !important;
+    hyphens: none !important;
+}
+
+@media (max-width: 700px) {
+    .tc-card .tc-card__desc {
+      text-align-last: center;
+  }
+}

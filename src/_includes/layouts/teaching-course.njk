@@ -450,6 +450,13 @@
       if (!rows.length) return;
       var cols = rows[0].children.length;
       for (var c = 0; c < cols; c++) {
+        // The lecture "Date" column is hidden on phones to save space.
+        var head = rows[0].children[c];
+        if (head && head.textContent.trim().toLowerCase() === "date") {
+          rows.forEach(function (tr) {
+            if (tr.children[c]) tr.children[c].classList.add("col-date");
+          });
+        }
         var short = true;
         table.querySelectorAll("tbody tr").forEach(function (tr) {
           var cell = tr.children[c];

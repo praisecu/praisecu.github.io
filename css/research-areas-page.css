@@ -719,3 +719,10 @@ html[data-theme="dark"] .research-page .research-card:hover {
       justify-content: center;
   }
 }
+
+/* Phones: project link pills centred under each research card. */
+@media (max-width: 700px) {
+  .research-card .research-card__links {
+    justify-content: center !important;
+  }
+}

@@ -947,3 +947,24 @@ html:not([data-theme="dark"]) .pub-search input::placeholder {
   color: #4f4d44;
   opacity: 1;
 }
+
+/* Narrow screens: once the year chips drop below the search box, the chip
+   track spans the full width, chips share it evenly and sit on one line. */
+@media (max-width: 900px) {
+  .pub-toolbar .pub-years {
+    flex: 1 1 100%;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .pub-toolbar .pub-chip {
+    flex: 1 1 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    line-height: 1;
+  }
+}
