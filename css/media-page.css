@@ -367,7 +367,7 @@
    Compact Media page spacing
    ========================================================= */
 
-@media (min-width: 701px) {
+@media (min-width: 700.02px) {
     /* Reduce the large page-introduction area. */
 
     .media-page .modern-page-hero {

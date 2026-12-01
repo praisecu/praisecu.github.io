@@ -3575,7 +3575,7 @@
    AI Assignments table — desktop column layout
    ========================================================= */
 
-@media (min-width: 701px) {
+@media (min-width: 700.02px) {
   .course-content-section:has(> #ai-assignments) table {
     display: table !important;
 
@@ -6090,4 +6090,24 @@ main.course-page .course-hero__banner img {
 
 html[data-theme="dark"] main.course-page .course-hero__banner {
     border-color: rgba(255, 255, 255, 0.08);
+}
+
+/* Table alignment: whole "title + details" columns align left; link-tag
+   columns are centred, including their "—" rows; the "|" text between
+   tags is hidden (the tags themselves separate the links). */
+main.course-page:not(#_):not(#__) .course-content__body th.col-text,
+main.course-page:not(#_):not(#__) .course-content__body td.col-text {
+    text-align: left !important;
+}
+
+main.course-page:not(#_):not(#__) .course-content__body td:last-child:not(.col-short):not(.col-text):has(> a) {
+    text-align: center !important;
+}
+
+main.course-page:not(#_):not(#__) .course-content__body td:last-child:not(.col-short):has(> a + a) {
+    font-size: 0 !important;
+}
+
+main.course-page:not(#_):not(#__) .course-content__body td:last-child:not(.col-short):has(> a + a) > a {
+    margin: 2px 3px !important;
 }

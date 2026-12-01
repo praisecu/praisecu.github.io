@@ -570,7 +570,7 @@
 
 /* Wider homepage introduction on desktop. */
 
-@media (min-width: 901px) {
+@media (min-width: 900.02px) {
 
     .home-about__container {
       width: min(1260px, calc(100% - 64px));
@@ -584,7 +584,7 @@
 
 /* Match the original homepage introduction typography. */
 
-@media (min-width: 901px) {
+@media (min-width: 900.02px) {
 
     .home-about__container {
       width: min(1540px, calc(100% - 64px));
@@ -919,7 +919,7 @@
    Refined homepage introduction and consistent actions
    ========================================================= */
 
-@media (min-width: 901px) {
+@media (min-width: 900.02px) {
 
     .home-about {
       padding-top: 44px;
@@ -3674,4 +3674,10 @@ html[data-theme="dark"] .home-news__more .home-button--pill {
     border-color: #cfb97d !important;
     background: #cfb97d !important;
     color: #11120d !important;
+}
+
+/* Slideshow caption in regular weight, not bold. */
+.home-carousel__caption,
+.home-carousel__caption * {
+    font-weight: 400 !important;
 }

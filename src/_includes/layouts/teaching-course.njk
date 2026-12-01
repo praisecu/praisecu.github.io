@@ -455,6 +455,18 @@
           var cell = tr.children[c];
           if (cell && (cell.textContent.trim().length > 16 || cell.querySelector("br"))) short = false;
         });
+        // Columns holding "title + details" cells read best left-aligned
+        // as a whole, so single-line rows line up with them.
+        var hasText = false;
+        table.querySelectorAll("tbody tr").forEach(function (tr) {
+          var cell = tr.children[c];
+          if (cell && cell.querySelector(":scope > strong + br")) hasText = true;
+        });
+        if (hasText) {
+          rows.forEach(function (tr) {
+            if (tr.children[c]) tr.children[c].classList.add("col-text");
+          });
+        }
         if (!short) continue;
         rows.forEach(function (tr) {
           if (tr.children[c]) tr.children[c].classList.add("col-short");

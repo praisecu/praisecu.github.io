@@ -245,7 +245,7 @@ header-component {
 
 /* Desktop dropdown interaction */
 
-@media (min-width: 901px) {
+@media (min-width: 900.02px) {
 
     .modern-header__dropdown::after {
       position: absolute;
@@ -955,7 +955,7 @@ header-component {
 /* Between the phone layout and wide desktops the header is tight, so the
    New badge collapses to a dot rather than pushing the nav into the brand. */
 
-@media (min-width: 901px) and (max-width: 1150px) {
+@media (min-width: 900.02px) and (max-width: 1150px) {
 
     .modern-header__link .nav-badge {
       width: 8px;
@@ -972,7 +972,7 @@ header-component {
 /* Just above the phone layout the full-size nav is a few pixels too wide
    for the header, so the links tighten slightly in this band. */
 
-@media (min-width: 901px) and (max-width: 1050px) {
+@media (min-width: 900.02px) and (max-width: 1050px) {
 
     .modern-header__link {
       padding-right: 8px;
@@ -998,7 +998,7 @@ header-component {
    the current page is a solid gold pill.
    ========================================================= */
 
-@media (min-width: 901px) {
+@media (min-width: 900.02px) {
     .modern-header__navigation {
       gap: 2px;
       padding: 4px;
@@ -1154,7 +1154,7 @@ header-component {
 }
 
 /* Desktop nav track without the outer outline. */
-@media (min-width: 901px) {
+@media (min-width: 900.02px) {
     .modern-header__navigation {
       border-color: transparent;
   }
@@ -1189,7 +1189,7 @@ html.header-compact .modern-header__name {
     font-size: 24px !important;
 }
 
-@media (min-width: 901px) {
+@media (min-width: 900.02px) {
     html.header-compact .modern-header__navigation {
       padding: 3px;
   }
@@ -1250,7 +1250,7 @@ html.header-compact .modern-header__name {
 
 /* A little breathing room so a hovered link never touches the gold
    current-page pill next to it. */
-@media (min-width: 901px) {
+@media (min-width: 900.02px) {
     .modern-header__navigation {
       gap: 5px;
   }
@@ -1277,5 +1277,100 @@ html.header-compact .modern-header__name {
 @media (max-width: 900px) {
     .modern-header-spacer {
       height: 59px;
+  }
+}
+
+/* Home button next to the PRAISe Lab name (desktop; phones have Home
+   in the bottom dock). The auto right margin keeps it beside the brand. */
+.modern-header__home {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin: 0 auto 0 16px;
+    padding: 7px 14px;
+    border: 1px solid rgba(207, 185, 125, 0.25);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.04);
+    color: rgba(255, 255, 255, 0.9) !important;
+    font-family: "Nunito Sans", "Nunito", sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1;
+    text-decoration: none !important;
+    transition: background 0.15s ease, color 0.15s ease, padding 0.15s ease,
+      font-size 0.15s ease;
+}
+
+.modern-header__home span {
+    color: inherit;
+    font-size: inherit;
+    font-weight: inherit;
+}
+
+.modern-header__home i {
+    font-size: 13px;
+}
+
+.modern-header__home:hover,
+.modern-header__home:focus-visible {
+    background: rgba(207, 185, 125, 0.14);
+    color: #cfb97d !important;
+}
+
+.modern-header__home.is-active {
+    border-color: #cfb97d;
+    background: #cfb97d;
+    color: #11120d !important;
+}
+
+html.header-compact .modern-header__home {
+    padding: 5px 12px;
+    font-size: 14px;
+}
+
+@media (max-width: 900px) {
+    .modern-header__home {
+      display: none;
+  }
+}
+
+/* Home: just a round icon button. */
+.modern-header__home {
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    padding: 0 !important;
+    border-radius: 50%;
+}
+
+.modern-header__home i {
+    font-size: 14px;
+}
+
+html.header-compact .modern-header__home {
+    width: 30px;
+    height: 30px;
+}
+
+/* Keep the Home circle round when space is tight, and tighten the menu
+   a little on narrower desktop widths so everything fits. */
+.modern-header__home {
+    flex: none;
+    min-width: 36px;
+}
+
+html.header-compact .modern-header__home {
+    min-width: 30px;
+}
+
+@media (min-width: 900.02px) and (max-width: 1100px) {
+    .modern-header__home {
+      margin-left: 10px;
+  }
+
+    .modern-header__link {
+      padding-left: 11px;
+      padding-right: 11px;
+      font-size: 15px;
   }
 }

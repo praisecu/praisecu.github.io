@@ -15,7 +15,7 @@
 
 /* Keep the Teaching hero relatively compact. */
 
-@media (min-width: 701px) {
+@media (min-width: 700.02px) {
 
     .teaching-page .modern-page-hero {
       padding-top: 42px;
@@ -543,7 +543,7 @@
    Larger course media on desktop
    ========================================================= */
 
-@media (min-width: 901px) {
+@media (min-width: 900.02px) {
 
     .teaching-page .teaching-course {
       grid-template-columns: minmax(430px, 42%) minmax(0, 1fr);
@@ -584,7 +584,7 @@
    Natural-height course banners
    ========================================================= */
 
-@media (min-width: 901px) {
+@media (min-width: 900.02px) {
 
     .teaching-page .teaching-course {
       grid-template-columns: minmax(430px, 42%) minmax(0, 1fr);
@@ -633,7 +633,7 @@
    Full-width layout for wide course banners
    ========================================================= */
 
-@media (min-width: 701px) {
+@media (min-width: 700.02px) {
 
     .teaching-page .teaching-course--banner {
       grid-template-columns: 1fr;
