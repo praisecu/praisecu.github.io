@@ -6263,3 +6263,38 @@ main.course-page:not(#_):not(#__) .course-content__body td:last-child:not(.col-s
       padding-right: 12px !important;
   }
 }
+
+/* Phones: Quick Information is centred (title, buttons, every row; the
+   instructor photo sits above the name). */
+@media (max-width: 600px) {
+    main.course-page .cq__head {
+      flex-direction: column;
+      justify-content: center;
+  }
+
+    main.course-page .cq__actions {
+      justify-content: center;
+  }
+
+    main.course-page .cq__item,
+    main.course-page .cq__item dt,
+    main.course-page .cq__item dd {
+      text-align: center !important;
+      justify-content: center !important;
+  }
+
+    main.course-page .cq__item--person {
+      padding-left: 12px !important;
+  }
+
+    main.course-page .cq__avatar {
+      position: static !important;
+      display: block;
+      margin: 0 auto 6px;
+      transform: none !important;
+  }
+
+    main.course-page .cq__item--person dt {
+      flex-direction: column !important;
+  }
+}
