@@ -299,6 +299,11 @@
                   {{ dest }}
                 </span>
               </div>
+              {% if alumnus.linkedin %}
+                <a class="team-alumni__link" href="{{ alumnus.linkedin }}" target="_blank" rel="noopener" aria-label="{{ alumnus.name }} on LinkedIn">
+                  <i class="fa-brands fa-linkedin" aria-hidden="true"></i>
+                </a>
+              {% endif %}
             </li>
           {% endfor %}
         </ul>

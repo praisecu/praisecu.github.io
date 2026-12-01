@@ -72,14 +72,17 @@ current_students:
         url: "https://www.linkedin.com/in/thanushraam-suresh-kumar-b989261a7/"
 
 alumni:
-  - name: Akash Chinthamanipeta
+  - name: Akash Chintamanipeta
     image: /img/team/akash.png
-    destination: Automation & Robotics Engineer @ Algae Barn
+    destination: Senior Automation Engineer @ Syngenta
+    linkedin: https://www.linkedin.com/in/akashchin/
 
   - name: Sarath Chandra V
-    destination: Mechanical Engineer @ Figure AI Inc.
+    destination: Mechanical Engineer @ Figure AI
+    linkedin: https://www.linkedin.com/in/sarathchandra-v/
 
   - name: Mohammad Qazim Bhat
     image: /img/team/qazim.jpg
-    destination: M.S. CS @ CU Boulder
+    destination: System Software Engineer @ NVIDIA
+    linkedin: https://www.linkedin.com/in/mqazim/
 ---

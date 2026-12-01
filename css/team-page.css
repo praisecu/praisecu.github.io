@@ -352,6 +352,27 @@
     font-size: 12px;
 }
 
+.team-alumni__link {
+    flex: none;
+    margin-left: auto;
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    background: #1d1e00;
+    border: 1px solid rgba(207, 184, 124, 0.35);
+    color: #cfb87c !important;
+    font-size: 15px;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.team-alumni__link:hover,
+.team-alumni__link:focus-visible {
+    background: #cfb87c;
+    color: #111111 !important;
+}
+
 html[data-theme="dark"] .team-alumni__avatar--initials {
     color: #d6bd72;
 }
