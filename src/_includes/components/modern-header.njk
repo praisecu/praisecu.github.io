@@ -302,19 +302,32 @@
   </button>
 </aside>
 <script>
-  // Shrink the site header once the page is scrolled.
+  // Shrink the site header once the page is scrolled. The header overlays
+  // the page (fixed, with a spacer), so its size never moves the content
+  // and a single switch point is safe. When scrolling up comes to rest
+  // just below the top, the page snaps the rest of the way to the top.
   (function () {
     var root = document.documentElement;
-    var ticking = false;
-    // Hysteresis: the header changes height when it shrinks, which moves
-    // the scroll position; separate on/off points stop it bouncing.
+    var SWITCH = 60;
+    var lastY = window.scrollY;
+    var goingUp = false;
+    var settle = null;
+
     function update() {
       var y = window.scrollY;
-      var compact = root.classList.contains("header-compact");
-      if (!compact && y > 80) root.classList.add("header-compact");
-      else if (compact && y < 8) root.classList.remove("header-compact");
-      ticking = false;
+      goingUp = y < lastY;
+      lastY = y;
+      root.classList.toggle("header-compact", y > SWITCH);
+
+      clearTimeout(settle);
+      settle = setTimeout(function () {
+        var now = window.scrollY;
+        if (goingUp && now > 0 && now <= SWITCH) {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+      }, 140);
     }
+
     window.addEventListener("scroll", update, { passive: true });
     update();
   })();
