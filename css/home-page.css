@@ -3681,3 +3681,11 @@ html[data-theme="dark"] .home-news__more .home-button--pill {
 .home-carousel__caption * {
     font-weight: 400 !important;
 }
+
+/* News hover: a gold line on both the top and bottom edges of the item. */
+html:not(#_) .news-feed a.news-entry__link:hover,
+html:not(#_) .news-feed a.news-entry__link:focus-visible {
+    box-shadow:
+      inset 0 1px 0 #cfb97d,
+      inset 0 -1px 0 #cfb97d !important;
+}
