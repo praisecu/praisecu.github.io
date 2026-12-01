@@ -6380,3 +6380,9 @@ main.course-page:not(#_):not(#__) .course-content__body tbody td:last-child:not(
     justify-content: center !important;
     vertical-align: middle !important;
 }
+
+/* An older narrow-screen rule turns course tables into blocks, which let the
+   Grading rows shrink to their content; keep it a real table. */
+main.course-page:not(#_):not(#__) .course-content__body h3[id$="grading"] + table {
+    display: table !important;
+}
