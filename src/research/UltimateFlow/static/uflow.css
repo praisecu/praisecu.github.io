@@ -1267,3 +1267,32 @@
 @media (prefers-reduced-motion: reduce) {
   .uf-lb-stage img.is-anim { transition: none; }
 }
+
+/* Phones: the leaderboard and ablation charts fit the screen width instead
+   of scrolling sideways; their text is drawn larger to stay readable
+   after the chart is scaled down. */
+@media (max-width: 640px) {
+  #uf-leaderboard .uf-scroll,
+  #uf-stack .uf-scroll { overflow-x: visible; }
+  #uf-leaderboard .uf-scroll svg,
+  #uf-stack .uf-scroll svg { min-width: 0; }
+
+  #uf-leaderboard .uf-tick,
+  #uf-stack .uf-tick { font-size: 24px; }
+  #uf-leaderboard .uf-axis-title,
+  #uf-stack .uf-axis-title { font-size: 26px; }
+  #uf-leaderboard .uf-pt-label { font-size: 19px; }
+  #uf-leaderboard .uf-pt.is-ours .uf-pt-label { font-size: 21px; }
+  #uf-leaderboard .uf-better { font-size: 19px; }
+  #uf-stack .uf-band-title { font-size: 18px; }
+  #uf-stack .uf-branch-label { font-size: 18px; }
+  #uf-stack .uf-step text { font-size: 18px; }
+  #uf-stack .uf-step.is-active text { font-size: 20px; }
+}
+
+@media (max-width: 640px) {
+  /* The rotated y-axis title collides with the larger ticks on a phone;
+     the point labels and caption already state the values are EPE. */
+  #uf-stack .uf-axis-title { display: none; }
+  #uf-stack .uf-tick { font-size: 21px; }
+}

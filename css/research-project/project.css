@@ -1455,3 +1455,11 @@ input[type="range"].slider::-moz-range-track {
 .publication-affiliations b { font-weight: 800; color: var(--pp-title-gold); }
 :root[data-theme="dark"] .publication-affiliations a { color: var(--pp-ink); }
 :root[data-theme="dark"] .publication-affiliations a:hover { color: var(--pp-gold-hover); }
+
+/* Abstract justified at every width (body text is only justified on
+   wider screens). */
+.page-content > p.rp-abstract {
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: manual;
+}

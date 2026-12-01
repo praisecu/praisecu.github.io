@@ -276,5 +276,15 @@
 {%- for script in extra_js %}
 <script src="{{ script | researchUrl }}"></script>
 {%- endfor %}
+<script>
+  // Mark the Abstract paragraphs so they stay justified on phones too.
+  (function () {
+    var h = Array.prototype.find.call(document.querySelectorAll(".page-content h2"),
+      function (e) { return e.textContent.trim() === "Abstract"; });
+    for (var el = h && h.nextElementSibling; el && el.tagName === "P"; el = el.nextElementSibling) {
+      el.classList.add("rp-abstract");
+    }
+  })();
+</script>
 </body>
 </html>
