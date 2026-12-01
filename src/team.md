@@ -39,7 +39,7 @@ current_students:
 
   - name: Pravesh Rana
     role: Graduate Student
-    image: /img/team/pravesh_cropped.jpg
+    image: /img/team/pravesh-2026.jpg
     links:
       - label: LinkedIn
         type: linkedin
@@ -47,7 +47,7 @@ current_students:
 
   - name: Tam (Jimmy) Tran
     role: Graduate Student
-    image: /img/team/jimmy.jpg
+    image: /img/team/jimmy-2026.jpg
     links:
       - label: Personal Website
         type: website
@@ -56,7 +56,7 @@ current_students:
         type: linkedin
         url: https://www.linkedin.com/in/tam-jimmy-tran/
 
-  - name: Ethan K.
+  - name: Ethan Kogan
     role: Graduate Student
     image: /img/team/ethan.jpg
     links:
@@ -66,7 +66,7 @@ current_students:
 
   - name: Thanushraam Suresh Kumar
     role: Graduate Student
-    image: /img/team/thanush.jpg
+    image: /img/team/thanush-2026.jpg
     links:
       - label: Google Scholar
         type: scholar
@@ -84,7 +84,7 @@ alumni:
     linkedin: https://www.linkedin.com/in/akashchin/
 
   - name: Sarath Chandra V
-    image: /img/team/sarath.jpg
+    image: /img/team/sarath-2026.jpg
     role: Mechanical Engineer
     company: Figure AI
     logo: /img/team/logos/figure.png
