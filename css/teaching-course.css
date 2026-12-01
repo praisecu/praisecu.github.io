@@ -6065,3 +6065,29 @@ main.course-page:not(#_):not(#__) .course-content__body td.col-short {
     padding-left: 10px !important;
     padding-right: 10px !important;
 }
+
+/* Course title: room between wrapped lines, slightly smaller. */
+main.course-page .course-hero__title,
+main.course-page .course-hero__name {
+    font-size: clamp(30px, 3.4vw, 44px) !important;
+    line-height: 1.18 !important;
+    letter-spacing: -0.01em !important;
+}
+
+/* Banner in the course header: clean rounded corners (no dark edge
+   showing around light banners) and a hairline border. */
+main.course-page .course-hero__banner {
+    background: transparent;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    isolation: isolate;
+    -webkit-mask-image: -webkit-radial-gradient(white, black);
+    mask-image: radial-gradient(white, black);
+}
+
+main.course-page .course-hero__banner img {
+    border-radius: inherit;
+}
+
+html[data-theme="dark"] main.course-page .course-hero__banner {
+    border-color: rgba(255, 255, 255, 0.08);
+}

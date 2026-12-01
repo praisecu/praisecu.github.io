@@ -3640,3 +3640,38 @@ html:not(#_) .news-feed .news-entry__link::after {
     height: auto !important;
     border-radius: 0 3px 3px 0 !important;
 }
+
+/* "View all news": the same dark pill with arrow used across the site. */
+.home-news__more .home-button--pill {
+    gap: 9px;
+    padding: 11px 22px;
+    border: 1px solid #1d1e00;
+    border-radius: 999px;
+    background: #1d1e00;
+    color: #f2e6c2 !important;
+    font-weight: 800;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.home-news__more .home-button--pill i {
+    font-size: 12px;
+    transition: transform 0.2s ease;
+}
+
+.home-news__more .home-button--pill:hover,
+.home-news__more .home-button--pill:focus-visible {
+    background: #1d1e00;
+    color: #f2e6c2 !important;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    transform: translateY(-1px);
+}
+
+.home-news__more .home-button--pill:hover i {
+    transform: translateX(3px);
+}
+
+html[data-theme="dark"] .home-news__more .home-button--pill {
+    border-color: #cfb97d !important;
+    background: #cfb97d !important;
+    color: #11120d !important;
+}

@@ -941,3 +941,9 @@ html.header-compact .pub-toolbar {
   top: 64px;
   transition: top 0.3s ease;
 }
+
+/* Light mode: darker placeholder text in the search box. */
+html:not([data-theme="dark"]) .pub-search input::placeholder {
+  color: #4f4d44;
+  opacity: 1;
+}
