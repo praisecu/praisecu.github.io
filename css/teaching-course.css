@@ -6466,3 +6466,68 @@ main.course-page:not(#_):not(#__) .course-content__body h3[id$="grading"] {
       display: none !important;
   }
 }
+
+/* "View all courses": dark pill with a round arrow, matching "View all news". */
+main.course-page .course-back-link {
+    display: flex;
+    justify-content: center;
+    margin: 28px 0 8px !important;
+}
+
+html:not(#_) main.course-page .course-back-link a.course-back-pill {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 10px;
+    width: auto !important;
+    min-height: 0 !important;
+    padding: 6px 18px 6px 6px !important;
+    border: 1px solid #1d1e00 !important;
+    border-radius: 999px !important;
+    background: #1d1e00 !important;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12) !important;
+    color: #f2e6c2 !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    line-height: 1 !important;
+    text-decoration: none !important;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+html:not(#_) main.course-page .course-back-link a.course-back-pill i {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: #cfb97d;
+    color: #1d1e00;
+    font-size: 13px;
+    transition: transform 0.2s ease;
+}
+
+html:not(#_) main.course-page .course-back-link a.course-back-pill span {
+    color: inherit !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+}
+
+html:not(#_) main.course-page .course-back-link a.course-back-pill:hover,
+html:not(#_) main.course-page .course-back-link a.course-back-pill:focus-visible {
+    transform: translateY(-1px);
+    box-shadow: 0 12px 26px rgba(0, 0, 0, 0.18) !important;
+}
+
+html:not(#_) main.course-page .course-back-link a.course-back-pill:hover i {
+    transform: translateX(-3px);
+}
+
+html:not(#_)[data-theme="dark"] main.course-page .course-back-link a.course-back-pill {
+    border-color: #cfb97d !important;
+    background: #cfb97d !important;
+    color: #11120d !important;
+}
+
+html:not(#_)[data-theme="dark"] main.course-page .course-back-link a.course-back-pill i {
+    background: #11120d;
+    color: #cfb97d;
+}
