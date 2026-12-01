@@ -1238,3 +1238,126 @@ html[data-theme="dark"] .tc-pill.is-latest {
       text-align-last: center;
   }
 }
+
+/* Course archive: compact row with an icon, dark pill button. */
+html:not(#_) .teaching-archive {
+    display: flex !important;
+    align-items: center !important;
+    gap: 16px !important;
+    padding: 16px 18px !important;
+    border: 1px solid #e5e2d6 !important;
+    border-radius: 18px !important;
+    background: linear-gradient(135deg, #ffffff 0%, #fbf8ee 100%) !important;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.05) !important;
+}
+
+.teaching-archive__icon {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
+    background: #1d1e00;
+    color: #cfb97d;
+    font-size: 18px;
+}
+
+.teaching-archive__body {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+html:not(#_) .teaching-archive__eyebrow {
+    margin: 0 0 2px !important;
+    font-size: 11px !important;
+    letter-spacing: 0.1em !important;
+}
+
+html:not(#_) .teaching-archive__title {
+    margin: 0 0 2px !important;
+    font-size: 19px !important;
+    line-height: 1.25 !important;
+}
+
+html:not(#_) .teaching-archive__text {
+    margin: 0 !important;
+    font-size: 14px !important;
+}
+
+html:not(#_) a.teaching-archive__button {
+    display: inline-flex !important;
+    flex: none;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 6px 6px 18px !important;
+    border: 1px solid #1d1e00 !important;
+    border-radius: 999px !important;
+    background: #1d1e00 !important;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12) !important;
+    color: #f2e6c2 !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    line-height: 1 !important;
+    text-decoration: none !important;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+html:not(#_) a.teaching-archive__button i {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: #cfb97d;
+    color: #1d1e00;
+    font-size: 13px;
+    transition: transform 0.2s ease;
+}
+
+html:not(#_) a.teaching-archive__button:hover,
+html:not(#_) a.teaching-archive__button:focus-visible {
+    transform: translateY(-1px);
+    box-shadow: 0 12px 26px rgba(0, 0, 0, 0.18) !important;
+}
+
+html:not(#_) a.teaching-archive__button:hover i {
+    transform: translateX(3px);
+}
+
+html:not(#_)[data-theme="dark"] .teaching-archive {
+    border-color: #373a32 !important;
+    background: linear-gradient(135deg, #191b17 0%, #1f2019 100%) !important;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.3) !important;
+}
+
+html[data-theme="dark"] .teaching-archive__icon {
+    background: #cfb97d;
+    color: #11120d;
+}
+
+html:not(#_)[data-theme="dark"] a.teaching-archive__button {
+    border-color: #cfb97d !important;
+    background: #cfb97d !important;
+    color: #11120d !important;
+}
+
+html:not(#_)[data-theme="dark"] a.teaching-archive__button i {
+    background: #11120d;
+    color: #cfb97d;
+}
+
+@media (max-width: 700px) {
+    html:not(#_) .teaching-archive {
+      flex-direction: column !important;
+      text-align: center !important;
+      gap: 10px !important;
+  }
+}
+
+html:not(#_) a.teaching-archive__button span {
+    color: inherit !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    line-height: 1 !important;
+}
