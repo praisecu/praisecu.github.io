@@ -200,7 +200,7 @@ Rough estimates. Free-tier sessions disconnect, but the starter notebooks checkp
 |Assignment|Free tier (T4)|Colab Pro (A100)|
 |-|:-:|:-:|
 |P2: Coded Deep Depth — Part 2|2–4 hours|45–75 minutes|
-|P3: Blob the Builder — Part 2|3–5 hours|1–1.5 hours|
+|P3: Blob the Builder — Part 2|About 25 minutes|About 10 minutes|
 
 
 <h2 id="advancedcv-lectures">Lectures</h2>
