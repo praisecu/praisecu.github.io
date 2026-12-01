@@ -1263,7 +1263,9 @@ html.header-compact .modern-header__name {
    which made the scroll position jump ("bounce") near the top.
    ========================================================= */
 
-.modern-header {
+/* Only where the page has the spacer (the main site). Other sites that
+   share this stylesheet, such as the blog, keep the sticky header. */
+body:has(.modern-header-spacer) .modern-header {
     position: fixed !important;
     top: 0;
     left: 0;
