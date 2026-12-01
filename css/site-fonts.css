@@ -1,0 +1,10 @@
+/* =========================================================
+   Site font: Open Sans everywhere except the top menu, the phone
+   dock and the More sheet, which keep Nunito Sans. Icons and code
+   keep their own fonts. Linked from components/motion.njk.
+   ========================================================= */
+
+html body,
+html body *:not(i):not([class*="fa-"]):not(code):not(pre):not(kbd):not(samp):not(mjx-container):not(mjx-container *):not(.modern-header):not(.modern-header *):not(.mobile-bottom-nav):not(.mobile-bottom-nav *):not(.mobile-more-menu):not(.mobile-more-menu *) {
+    font-family: "Open Sans", Arial, Helvetica, sans-serif !important;
+}
