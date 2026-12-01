@@ -1247,3 +1247,11 @@ html.header-compact .modern-header__name {
 .modern-header .theme-toggle {
     transition-duration: 0.15s;
 }
+
+/* A little breathing room so a hovered link never touches the gold
+   current-page pill next to it. */
+@media (min-width: 901px) {
+    .modern-header__navigation {
+      gap: 5px;
+  }
+}
