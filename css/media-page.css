@@ -1265,3 +1265,52 @@ html:not(#_):not([data-theme="dark"]) .media-page .media-page-jump.is-compact {
 html.header-compact .media-page .media-page-jump {
     top: 64px;
 }
+
+/* Phones: the picture fills the full card width. */
+@media (max-width: 560px) {
+    .media-page .media-item__media {
+      width: 100% !important;
+      height: auto !important;
+  }
+
+    .media-page .media-item__media img,
+    .media-page .media-item__media video {
+      width: 100% !important;
+      height: 100% !important;
+  }
+
+    .media-page .media-page-jump {
+      position: static !important;
+  }
+}
+
+/* Phones: the section bar stays on one line. */
+@media (max-width: 600px) {
+    html:not(#_) .media-page .media-page-jump {
+      flex-wrap: nowrap !important;
+      gap: 2px !important;
+      padding: 4px !important;
+  }
+
+    html:not(#_) .media-page .media-page-jump a {
+      gap: 6px !important;
+      padding: 7px 10px !important;
+      white-space: nowrap;
+  }
+
+    html:not(#_) .media-page .media-page-jump span.jump-label {
+      font-size: 13px;
+  }
+
+    html:not(#_) .media-page .media-page-jump a b {
+      font-size: 11px;
+  }
+
+    .media-page .media-page-jump a + a {
+      margin-left: 9px;
+  }
+
+    .media-page .media-page-jump a + a::before {
+      left: -6px;
+  }
+}

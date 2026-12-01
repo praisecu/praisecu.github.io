@@ -760,7 +760,7 @@ main.modern-page > .modern-page-hero .modern-page-summary {
 
 /* Centred page summaries on narrow screens: justified, last line centred. */
 @media (max-width: 860px) {
-    main.modern-page > .modern-page-hero .modern-page-summary {
+    main.modern-page.research-page > .modern-page-hero .modern-page-summary {
       text-align: justify !important;
       text-align-last: center !important;
       hyphens: manual;

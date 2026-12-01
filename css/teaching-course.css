@@ -6111,3 +6111,41 @@ main.course-page:not(#_):not(#__) .course-content__body td:last-child:not(.col-s
 main.course-page:not(#_):not(#__) .course-content__body td:last-child:not(.col-short):has(> a + a) > a {
     margin: 2px 3px !important;
 }
+
+/* Phones: announcements keep the icon on the left of the text (an older
+   phone rule stacked them into a column with the icon centred above). */
+@media (max-width: 700px) {
+    main.course-page:not(#_) .course-updates__item {
+      flex-direction: row !important;
+      align-items: flex-start !important;
+      gap: 10px !important;
+  }
+
+    main.course-page:not(#_) .course-updates__icon {
+      margin-top: 2px;
+  }
+
+    main.course-page:not(#_) .course-updates__content {
+      display: block !important;
+  }
+
+    main.course-page:not(#_) .course-updates__meta {
+      display: flex !important;
+      flex-wrap: wrap;
+      margin-bottom: 2px !important;
+  }
+}
+
+/* Phones: Announcements and Quick Information share the same side margins. */
+@media (max-width: 600px) {
+    main.course-page .course-updates,
+    main.course-page .course-quick {
+      padding-left: 12px !important;
+      padding-right: 12px !important;
+  }
+
+    main.course-page .course-updates .course-container,
+    main.course-page .course-quick .course-container {
+      width: 100% !important;
+  }
+}
