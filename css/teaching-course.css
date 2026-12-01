@@ -6298,3 +6298,46 @@ main.course-page:not(#_):not(#__) .course-content__body td:last-child:not(.col-s
       flex-direction: column !important;
   }
 }
+
+/* Phones: Announcements centred like Quick Information (title, date and
+   tag, text); the timeline icons and line are dropped. */
+@media (max-width: 600px) {
+    main.course-page:not(#_) .course-updates__title {
+      justify-content: center !important;
+      text-align: center !important;
+  }
+
+    main.course-page:not(#_) .course-updates__item {
+      justify-content: center !important;
+      text-align: center !important;
+  }
+
+    main.course-page:not(#_) .course-updates__icon,
+    main.course-page:not(#_) .course-updates__item::before,
+    main.course-page:not(#_) .course-updates__item::after,
+    main.course-page:not(#_) .course-updates__list::before {
+      display: none !important;
+  }
+
+    main.course-page:not(#_) .course-updates__content {
+      width: 100%;
+  }
+
+    main.course-page:not(#_) .course-updates__meta {
+      justify-content: center !important;
+  }
+
+    main.course-page:not(#_) .course-updates__text {
+      text-align: center !important;
+  }
+}
+
+@media (max-width: 600px) {
+    main.course-page:not(#_) .course-updates__item + .course-updates__item {
+      border-top: 1px solid rgba(0, 0, 0, 0.07);
+  }
+
+    html[data-theme="dark"] main.course-page:not(#_) .course-updates__item + .course-updates__item {
+      border-top-color: rgba(255, 255, 255, 0.08);
+  }
+}
