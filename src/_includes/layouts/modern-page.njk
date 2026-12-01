@@ -85,7 +85,7 @@
 {% include "components/modern-header.njk" %}
   <main class="modern-page{% if nav %} modern-page--{{ nav }}{% endif %}">
     <section class="modern-page-hero">
-      <div class="modern-page-container">
+      <div class="modern-page-container{% if application_url %} page-hero-row{% endif %}">
         <div class="modern-page-heading">
           {% if kicker %}
             <p class="modern-page-kicker">{{ kicker }}</p>
@@ -97,6 +97,19 @@
             <p class="modern-page-summary">{{ summary }}</p>
           {% endif %}
         </div>
+
+        {% if application_url %}
+          <div class="page-hero-actions">
+            <a class="page-hero-btn page-hero-btn--primary" href="{{ application_url }}" target="_blank" rel="noopener noreferrer">
+              <i class="page-hero-dot" aria-hidden="true"></i> Apply to the lab
+            </a>
+            {% if secondary_url %}
+              <a class="page-hero-btn" href="{{ secondary_url }}">
+                Research areas <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+              </a>
+            {% endif %}
+          </div>
+        {% endif %}
       </div>
     </section>
 
@@ -171,7 +184,7 @@
               {% for group in posting.groups %}
                 <h3 class="posting-card__heading">{{ group.heading }}</h3>
 
-                <ul class="posting-card__list">
+                <ul class="posting-card__list{% if group.layout == 'cards' %} posting-card__list--cards{% else %} posting-card__list--checks{% endif %}">
                   {% for item in group.items %}
                     <li>{{ item | safe }}</li>
                   {% endfor %}

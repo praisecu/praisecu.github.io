@@ -772,3 +772,373 @@ main.modern-page > .modern-page-hero .modern-page-summary {
 main.modern-page > .modern-page-hero > .modern-page-container {
     width: min(1120px, calc(100% - 48px));
 }
+
+/* =========================================================
+   Modern Open Positions page
+   ========================================================= */
+
+/* Hero: title on the left, apply buttons on the right (like Team). */
+.page-hero-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.page-hero-actions {
+    display: flex;
+    flex: none;
+    gap: 8px;
+}
+
+.page-hero-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    border: 1px solid #ddd4b9;
+    border-radius: 999px;
+    background: #ffffff;
+    color: #1d1e00 !important;
+    font-family: "Nunito Sans", "Nunito", sans-serif;
+    font-size: 14px;
+    font-weight: 800;
+    line-height: 1;
+    text-decoration: none !important;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.page-hero-btn:hover,
+.page-hero-btn:focus-visible {
+    border-color: #cfb97d;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+    transform: translateY(-1px);
+}
+
+.page-hero-btn--primary {
+    border-color: #1d1e00;
+    background: #1d1e00;
+    color: #f2e6c2 !important;
+}
+
+.page-hero-btn i.fa-arrow-right {
+    font-size: 12px;
+    transition: transform 0.2s ease;
+}
+
+.page-hero-btn:hover i.fa-arrow-right {
+    transform: translateX(3px);
+}
+
+i.page-hero-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #3ccf6a;
+    box-shadow: 0 0 0 0 rgba(60, 207, 106, 0.6);
+    animation: page-hero-dot-pulse 2s infinite;
+}
+
+@keyframes page-hero-dot-pulse {
+    70% { box-shadow: 0 0 0 7px rgba(60, 207, 106, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(60, 207, 106, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    i.page-hero-dot { animation: none; }
+}
+
+html[data-theme="dark"] .page-hero-btn {
+    border-color: #45483e;
+    background: #191b17;
+    color: #f2efe6 !important;
+}
+
+html[data-theme="dark"] .page-hero-btn--primary {
+    border-color: #cfb97d;
+    background: #cfb97d;
+    color: #11120d !important;
+}
+
+@media (max-width: 860px) {
+    .page-hero-row {
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 14px;
+  }
+}
+
+/* Page section aligned with the 1120px column, tighter spacing. */
+.modern-page--openings .modern-page-section {
+    padding-top: 22px !important;
+    background: #fafafa;
+}
+
+.modern-page--openings .posting-card,
+.modern-page--openings .modern-page-card {
+    width: min(1120px, calc(100% - 48px)) !important;
+    border: 1px solid #e5e5e1 !important;
+    border-radius: 20px !important;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05) !important;
+}
+
+/* Posting: slimmer banner, modern type. */
+.modern-page--openings .posting-card__image {
+    height: 170px;
+}
+
+.modern-page--openings .posting-card__layout {
+    grid-template-columns: minmax(0, 1fr) 270px;
+    gap: 32px;
+    padding: 26px 32px 0;
+}
+
+.modern-page--openings .posting-card__eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    border-color: #b9e3c4;
+    background: #eaf7ee;
+    color: #24753d;
+}
+
+.modern-page--openings .posting-card__eyebrow::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #2fb45a;
+}
+
+.modern-page--openings .posting-card__title {
+    font-family: "Nunito Sans", "Nunito", sans-serif;
+    font-size: 28px;
+    font-weight: 800;
+}
+
+.modern-page--openings .posting-card__subtitle {
+    margin-bottom: 14px;
+    font-size: 16.5px;
+}
+
+.modern-page--openings .posting-card__meta {
+    gap: 6px;
+    margin-bottom: 18px;
+}
+
+.modern-page--openings .posting-card__meta li {
+    padding: 4px 11px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 600;
+}
+
+.modern-page--openings .posting-card__text,
+.modern-page--openings .posting-card__list,
+.modern-page--openings .modern-page-prose p {
+    font-size: 16px !important;
+    line-height: 1.7 !important;
+}
+
+.modern-page--openings .posting-card__text {
+    margin-bottom: 14px;
+}
+
+/* Apply panel stays in view while reading the posting. */
+.modern-page--openings .posting-card__actions {
+    position: sticky;
+    top: 90px;
+    padding: 20px;
+    border-radius: 16px;
+}
+
+.modern-page--openings .posting-card__actions-title {
+    font-family: "Nunito Sans", "Nunito", sans-serif;
+    font-size: 18px;
+    font-weight: 800;
+}
+
+.modern-page--openings .posting-card__actions-text {
+    font-size: 14px;
+}
+
+.modern-page--openings .posting-card__apply {
+    border-radius: 999px !important;
+}
+
+/* Details: section headings with a gold bar. */
+.modern-page--openings .posting-card__details {
+    padding: 4px 32px 30px;
+}
+
+.modern-page--openings .posting-card__heading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 24px 0 12px;
+    font-family: "Nunito Sans", "Nunito", sans-serif;
+    font-size: 19px;
+    font-weight: 800;
+}
+
+.modern-page--openings .posting-card__heading::before {
+    content: "";
+    width: 4px;
+    height: 20px;
+    border-radius: 999px;
+    background: #cfb97d;
+}
+
+/* "The role" items become three feature cards. */
+.modern-page--openings .posting-card__list--cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    padding: 0;
+    list-style: none;
+    text-align: left;
+}
+
+.modern-page--openings .posting-card__list--cards li {
+    margin: 0;
+    padding: 16px;
+    border: 1px solid #ecebe5;
+    border-radius: 14px;
+    background: #fbfaf6;
+    font-size: 14.5px;
+    line-height: 1.6;
+    text-align: left;
+}
+
+.modern-page--openings .posting-card__list--cards li strong {
+    display: block;
+    margin-bottom: 6px;
+    color: #1d1e00;
+    font-family: "Nunito Sans", "Nunito", sans-serif;
+    font-size: 16px;
+    font-weight: 800;
+}
+
+/* "Looking for" items get gold check marks. */
+.modern-page--openings .posting-card__list--checks {
+    padding: 0;
+    list-style: none;
+    text-align: left;
+}
+
+.modern-page--openings .posting-card__list--checks li {
+    position: relative;
+    margin-bottom: 10px;
+    padding-left: 30px;
+}
+
+.modern-page--openings .posting-card__list--checks li::before {
+    content: "\f00c";
+    position: absolute;
+    top: 3px;
+    left: 0;
+    display: grid;
+    place-items: center;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #1d1e00;
+    color: #cfb97d;
+    font-family: "Font Awesome 6 Free", "Font Awesome 6 Pro", "FontAwesome";
+    font-size: 10px;
+    font-weight: 900;
+}
+
+/* Prospective students card. */
+.modern-page--openings .modern-page-card {
+    padding: 28px 32px !important;
+}
+
+.modern-page--openings .modern-page-card::before {
+    display: none !important;
+}
+
+.modern-page--openings .modern-page-prose h2 {
+    font-family: "Nunito Sans", "Nunito", sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+}
+
+.modern-page--openings .modern-page-actions {
+    position: sticky;
+    top: 90px;
+    align-self: start;
+    border-radius: 16px !important;
+}
+
+.modern-page--openings .modern-page-button {
+    border-radius: 999px !important;
+}
+
+/* Dark mode */
+
+html[data-theme="dark"] .modern-page--openings .modern-page-section {
+    background: #11120f !important;
+}
+
+html[data-theme="dark"] .modern-page--openings .posting-card,
+html[data-theme="dark"] .modern-page--openings .modern-page-card {
+    border-color: #373a32 !important;
+    background: #191b17 !important;
+}
+
+html[data-theme="dark"] .modern-page--openings .posting-card__eyebrow {
+    border-color: #2f5c3b;
+    background: #1b2a1f;
+    color: #7fd99a;
+}
+
+html[data-theme="dark"] .modern-page--openings .posting-card__title,
+html[data-theme="dark"] .modern-page--openings .posting-card__heading,
+html[data-theme="dark"] .modern-page--openings .posting-card__list--cards li strong {
+    color: #f2efe6;
+}
+
+html[data-theme="dark"] .modern-page--openings .posting-card__list--cards li {
+    border-color: #34362f;
+    background: #141511;
+}
+
+html[data-theme="dark"] .modern-page--openings .posting-card__list--checks li::before {
+    background: #cfb97d;
+    color: #11120d;
+}
+
+html[data-theme="dark"] .modern-page--openings .posting-card__meta li {
+    border-color: #3a3d35;
+    background: #22241f;
+    color: #d8d4c6;
+}
+
+/* Tablet and phone */
+
+@media (max-width: 900px) {
+    .modern-page--openings .posting-card__layout {
+      grid-template-columns: 1fr;
+      padding: 22px 20px 0;
+  }
+
+    .modern-page--openings .posting-card__actions,
+    .modern-page--openings .modern-page-actions {
+      position: static;
+  }
+
+    .modern-page--openings .posting-card__details {
+      padding: 0 20px 24px;
+  }
+
+    .modern-page--openings .posting-card__list--cards {
+      grid-template-columns: 1fr;
+  }
+
+    .modern-page--openings .posting-card,
+    .modern-page--openings .modern-page-card {
+      width: calc(100% - 24px) !important;
+  }
+}

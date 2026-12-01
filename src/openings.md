@@ -38,6 +38,7 @@ postings:
         blind under high dynamic range.
     groups:
       - heading: The role spans the full stack
+        layout: cards
         items:
           - >-
             <strong>Algorithms.</strong> Event-based detection, tracking, and
