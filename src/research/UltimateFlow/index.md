@@ -1,7 +1,7 @@
 ---
 title: "UltimateFlow: Frame-Guided Event Optical Flow with Depth Foundation Priors"
 title_html: '<span class="uf-accent">UltimateFlow</span>: Frame-Guided Event Optical Flow with Depth Foundation Priors'
-description: "UltimateFlow gives a frozen RGB optical flow network to an event-based estimator as a dense input and a starting point, instead of blending the two at the output. It ranks first on the DSEC-Flow benchmark with an endpoint error of 0.554."
+description: "UltimateFlow gives a frozen RGB optical flow network to an event-based estimator as a dense input and a starting point, instead of blending the two at the output. It ranks first on the DSEC-Flow benchmark with an endpoint error of 0.529."
 image: static/images/social.jpg
 keywords: [event camera, optical flow, event-based vision, depth foundation models, sensor fusion, DSEC, MVSEC, UltimateFlow]
 
@@ -61,16 +61,18 @@ bibtex: |
 <span class="uf-fact-kicker">Benchmark Rank</span>
 <span class="uf-fact-num">1<small>out of 39</small></span>
 <span class="uf-fact-viz" aria-hidden="true"><span class="uf-frank"></span></span>
-<span class="uf-fact-text">DSEC-Flow benchmark, by endpoint error, as of Nov 10, 2026.</span>
+<span class="uf-fact-text">DSEC-Flow benchmark, by endpoint error, as of Dec 2, 2026.</span>
 </div>
 <div class="uf-fact">
 <span class="uf-fact-kicker">Endpoint Error</span>
-<span class="uf-fact-num">0.554<small>px</small></span>
+<span class="uf-fact-num">0.529<small>px</small></span>
 <span class="uf-fact-viz" aria-hidden="true">
-<span class="uf-fbar" style="--w: 100%"><span>Best Prior</span><span>0.623</span><i></i></span>
-<span class="uf-fbar is-ours" style="--w: 88.9%"><span>UltimateFlow</span><span>0.554</span><i></i></span>
+<span class="uf-fbar" style="--w: 100%"><span>E&#8209;RAFT</span><span>0.788</span><i></i></span>
+<span class="uf-fbar" style="--w: 91.2%"><span>IDNet</span><span>0.719</span><i></i></span>
+<span class="uf-fbar" style="--w: 79.9%"><span>STFlow</span><span>0.630</span><i></i></span>
+<span class="uf-fbar is-ours" style="--w: 67.1%"><span>UltimateFlow</span><span>0.529</span><i></i></span>
 </span>
-<span class="uf-fact-text">11% below the best published method.</span>
+<span class="uf-fact-text">15% below the best published method.</span>
 </div>
 <div class="uf-fact">
 <span class="uf-fact-kicker">Visual Odometry</span>
@@ -106,7 +108,9 @@ bibtex: |
 
 ## Abstract
 
-Event cameras capture fast motion and extreme lighting where frame cameras fail, making event-based optical flow essential for agile robots and autonomous driving. Since events vanish in static and untextured regions, recent methods fuse them with RGB frames. However, current fusion methods are only marginally better than using events alone. In this paper, we introduce **UltimateFlow**, which rethinks how frames should be used for event-based optical flow. Rather than fusing frame features, we utilize a frozen RGB optical flow network, built on a depth foundation model, to provide an initial flow estimate and a per-pixel reliability map. A recurrent event-based estimator, built on an event depth foundation model, then refines this estimate without requiring additional labels. UltimateFlow achieves state-of-the-art results on the DSEC optical flow benchmark, ranking first of 39 entries with an endpoint error (EPE) of 0.554.
+Event cameras capture fast motion and extreme lighting where frame cameras fail, making event-based optical flow essential for agile robots and autonomous driving. Since events vanish in static and untextured regions, recent methods fuse them with RGB frames. However, current fusion methods are only marginally better than using events alone. In this paper, we introduce **UltimateFlow**, which rethinks how frames should be used for event-based optical flow. Rather than fusing frame features, we utilize a frozen RGB optical flow network, built on a depth foundation model, to provide an initial flow estimate and a per-pixel reliability map. A recurrent event-based estimator, built on an event depth foundation model, then refines this estimate without requiring additional labels. UltimateFlow achieves state-of-the-art results on the DSEC optical flow benchmark, ranking first of 39 entries with an endpoint error (EPE) of 0.529.
+
+<p class="uf-note uf-update"><strong>Update, Dec 2, 2026:</strong> since the arXiv version (EPE 0.554 px), UltimateFlow has been fine-tuned to reach an EPE of 0.529 px.</p>
 
 <div id="explore"></div>
 
@@ -173,7 +177,7 @@ A frozen frame-based flow model, the <span class="uf-frame"><strong>guide</stron
 
 ## DSEC-Flow Benchmark
 
-1 out of 39 entries by EPE on the DSEC-Flow test server, as of Nov 10, 2026.
+1 out of 39 entries by EPE on the DSEC-Flow test server, as of Dec 2, 2026.
 
 <figure class="media-figure">
 <div class="uf-chart" id="uf-leaderboard"></div>
@@ -213,7 +217,7 @@ Poses chained from an essential matrix fitted to each flow. UltimateFlow has the
 
 <div id="video"></div>
 
-## DSEC-Flow Results
+## UltimateFlow Video
 
 {% figure src="static/videos/results.mp4", poster="static/images/results_poster.jpg", controls=true, autoplay=false %}
 
@@ -224,4 +228,4 @@ Poses chained from an essential matrix fitted to each flow. UltimateFlow has the
 <p>This work was supported by a <strong>Google Cloud Research Credits</strong> award from Google.</p>
 </div>
 
-<p class="uf-lead">Contact: <a href="mailto:chahat.singh@colorado.edu">chahat.singh@colorado.edu</a></p>
+<div class="pp-contact"><span class="pp-contact-label">Contact</span><a href="mailto:chahat.singh@colorado.edu"><i class="fas fa-envelope" aria-hidden="true"></i><span>chahat.singh@colorado.edu</span></a></div>

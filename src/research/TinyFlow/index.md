@@ -184,7 +184,7 @@ Gamma and brightness changes on the second frame. TinyFlow stays within **5.92 t
 <figcaption>Top, mean over 209 Sintel Clean pairs. Bottom, the selected pair.</figcaption>
 </figure>
 
-Contact: [xiaoao.song@colorado.edu](mailto:xiaoao.song@colorado.edu), [chahat.singh@colorado.edu](mailto:chahat.singh@colorado.edu)
+<div class="pp-contact"><span class="pp-contact-label">Contact</span><a href="mailto:xiaoao.song@colorado.edu"><i class="fas fa-envelope" aria-hidden="true"></i><span>xiaoao.song@colorado.edu</span></a><a href="mailto:chahat.singh@colorado.edu"><i class="fas fa-envelope" aria-hidden="true"></i><span>chahat.singh@colorado.edu</span></a></div>
 
 <script>
 (function () {

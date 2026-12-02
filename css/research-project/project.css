@@ -293,14 +293,17 @@ body::before {
   letter-spacing: -0.015em;
   line-height: 1.15;
 }
+/* Thin gold lines (Chahat, 2026-12-02): under the title across its full width,
+   under each section title as wide as its text, and under the button row as
+   wide as the row. Each fades out at both ends. */
 .publication-title::after {
   content: "";
   display: block;
-  width: 4.5rem;
-  height: 5px;
+  width: 100%;
+  height: 1px;
+  transform: scaleY(0.6);
   margin: 1.1rem auto 0;
-  border-radius: var(--pp-radius-pill);
-  background: var(--pp-gold);
+  background: linear-gradient(90deg, transparent, var(--pp-title-gold) 30%, var(--pp-title-gold) 70%, transparent);
 }
 .publication-subtitle {
   font-family: var(--pp-font-heading);
@@ -365,7 +368,18 @@ body::before {
   font-size: 0.95rem;
 }
 .publication-links {
-  margin-top: 1.6rem;
+  width: fit-content;
+  max-width: 100%;
+  margin: 1.6rem auto 0;
+}
+.publication-links::after {
+  content: "";
+  display: block;
+  width: 100%;
+  height: 1px;
+  transform: scaleY(0.6);
+  margin: 1.5rem auto 0;
+  background: linear-gradient(90deg, transparent, var(--pp-title-gold) 30%, var(--pp-title-gold) 70%, transparent);
 }
 .link-block {
   display: inline-block;
@@ -499,14 +513,20 @@ body::before {
 .content.page-content h2:not(:first-child) {
   margin-top: 3.75rem;
 }
+.content.page-content h2 {
+  width: fit-content;
+  max-width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+}
 .content.page-content h2::after {
   content: "";
   display: block;
-  width: 3rem;
-  height: 4px;
+  width: 100%;
+  height: 1px;
+  transform: scaleY(0.6);
   margin: 0.75rem auto 0;
-  border-radius: var(--pp-radius-pill);
-  background: var(--pp-gold);
+  background: linear-gradient(90deg, transparent, var(--pp-title-gold) 30%, var(--pp-title-gold) 70%, transparent);
 }
 .content.page-content h3 {
   font-family: var(--pp-font-heading);
@@ -1462,4 +1482,50 @@ input[type="range"].slider::-moz-range-track {
   text-align: justify;
   text-justify: inter-word;
   hyphens: manual;
+}
+
+/* Contact row at the end of a project page (Chahat, 2026-12-02): a small label
+   and one rounded chip per address, with an envelope icon in gold. */
+.content .pp-contact {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  margin: 2.5rem auto 0;
+}
+.content .pp-contact-label {
+  margin-right: 0.2rem;
+  font-family: var(--pp-font-heading);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--pp-muted);
+}
+.content .pp-contact a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--pp-border);
+  border-radius: 999px;
+  background: var(--pp-surface);
+  color: var(--pp-ink);
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+.content .pp-contact a i { color: var(--pp-title-gold); font-size: 0.9em; }
+.content .pp-contact a:hover,
+.content .pp-contact a:focus-visible {
+  border-color: var(--pp-title-gold);
+  color: var(--pp-ink);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px var(--pp-shadow);
+}
+@media (prefers-reduced-motion: reduce) {
+  .content .pp-contact a { transition: none; }
+  .content .pp-contact a:hover { transform: none; }
 }

@@ -1094,4 +1094,4 @@ Dense flow on a small robot is rarely the end product, so we test whether the ra
 We believe that the same principle applies to **any iterative regressor that must run in fixed point arithmetic**, such as depth or disparity refinement. We will release our code and trained checkpoints upon acceptance.
 #}
 
-Contact: [xiaoao.song@colorado.edu](mailto:xiaoao.song@colorado.edu), [chahat.singh@colorado.edu](mailto:chahat.singh@colorado.edu)
+<div class="pp-contact"><span class="pp-contact-label">Contact</span><a href="mailto:xiaoao.song@colorado.edu"><i class="fas fa-envelope" aria-hidden="true"></i><span>xiaoao.song@colorado.edu</span></a><a href="mailto:chahat.singh@colorado.edu"><i class="fas fa-envelope" aria-hidden="true"></i><span>chahat.singh@colorado.edu</span></a></div>
