@@ -30,6 +30,16 @@ links:
   - text: BibTeX
     url: "#BibTeX"
     icon: fas fa-quote-right
+follow:                                  # second row: smaller chips under the buttons
+  - text: Subscribe on YouTube
+    url: https://www.youtube.com/@PRAISeCU?sub_confirmation=1
+    icon: fab fa-youtube
+  - text: Follow on LinkedIn
+    url: https://www.linkedin.com/in/chahatdeep/
+    icon: fab fa-linkedin-in
+  - text: Follow on X
+    url: https://x.com/intent/follow?screen_name=chahatdeep
+    icon: fab fa-x-twitter
 
 math: true
 extra_css: [static/uflow.css]
@@ -219,7 +229,7 @@ Poses chained from an essential matrix fitted to each flow. UltimateFlow has the
 
 ## UltimateFlow Video
 
-{% figure src="static/videos/results.mp4", poster="static/images/results_poster.jpg", controls=true, autoplay=false %}
+{% youtube id="D6K74Of1T08", poster="static/images/video_poster.jpg", title="UltimateFlow video" %}
 
 ## Acknowledgments
 

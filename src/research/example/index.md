@@ -45,7 +45,7 @@ author_notes: "*Equal contribution"
 
 links:                                   # buttons under the authors; any Font Awesome / Academicons icon works
   - text: arXiv
-    url: "#"                             # https://arxiv.org/abs/<id>
+    url: "#"                             # https://arxiv.org/pdf/<id>; before the ID exists: "arXiv (Coming Soon)" and "#coming-soon"
     icon: ai ai-arxiv
   - text: Results
     url: "#results"                      # jumps to <div id="results"></div> in the body
@@ -81,6 +81,16 @@ bibtex: |
     booktitle = {Conference Name},
     year      = {2026}
   }
+# A preprint cites arXiv instead:
+#  @misc{author2026yourmethod,
+#    title         = {YourMethod: A Project Page in Markdown},
+#    author        = {Author, First and Author, Second},
+#    year          = {2026},
+#    eprint        = {<id>},
+#    archivePrefix = {arXiv},
+#    primaryClass  = {cs.CV},
+#    url           = {https://arxiv.org/abs/<id>}
+#  }
 ---
 
 <div class="stat-strip">
@@ -95,6 +105,8 @@ bibtex: |
 This page shows every building block of the lab's research page template, which keeps the look researchers know from the [Nerfies](https://nerfies.github.io) page. Everything above this paragraph, the title, authors, buttons, teaser and results strip, is generated from the header of `index.md`; everything below is ordinary Markdown with a few optional building blocks for videos, figures and comparisons.
 
 The page uses the colors of the [PRAISe Lab](/) and has an optional dark mode behind the button at the top right. Replace this text with your abstract.
+
+<p class="update-note"><strong>Update, Dec 2, 2026:</strong> one line for results that changed after the paper, e.g. since arXiv v1.0 (error 0.60) the model has been fine-tuned to reach 0.55. Delete it if there is none.</p>
 
 <div class="key-idea"><strong>Key insight.</strong> One or two sentences that a reader should remember from the paper.</div>
 
@@ -156,3 +168,5 @@ Point readers to concurrent and related projects here. [Nerfies](https://nerfies
 ## Acknowledgments
 
 Thank your funding sources and colleagues. This section, like every other one on the page, is just a `##` heading followed by text.
+
+<div class="pp-contact"><span class="pp-contact-label">Contact</span><a href="mailto:first.author@colorado.edu"><i class="fas fa-envelope" aria-hidden="true"></i><span>first.author@colorado.edu</span></a><a href="mailto:second.author@colorado.edu"><i class="fas fa-envelope" aria-hidden="true"></i><span>second.author@colorado.edu</span></a></div>

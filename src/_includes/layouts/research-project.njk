@@ -183,6 +183,16 @@
               </a>
             </span>
             {%- endfor %}
+            {%- if follow %}
+            <div class="publication-follow">
+              {%- for item in follow %}
+              <a href="{{ item.url }}" target="_blank" rel="noopener">
+                {%- if item.icon %}<i class="{{ item.icon }}" aria-hidden="true"></i>{% endif -%}
+                <span>{{ item.text }}</span>
+              </a>
+              {%- endfor %}
+            </div>
+            {%- endif %}
           </div>
           {%- endif %}
         </div>
