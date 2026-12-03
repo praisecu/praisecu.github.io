@@ -4,7 +4,7 @@ Each folder here is one paper's project page, written in **Markdown**. The pages
 
 A folder `src/research/<name>/` is published at **`https://www.praisecu.com/research/<name>`**. Always link to that address, without `.html` (the `.html` address also works, but links, BibTeX and the publications and news entries use the short one).
 
-The [example page](example/index.md) uses every building block. Copy it to start your own. [TinyFlow](TinyFlow/index.md) and [UltimateFlow](UltimateFlow/index.md) are complete pages to learn from.
+The [example page](example/index.md) uses every building block. Copy it to start your own. [TinyFlow](TinyFlow/index.md), [NibbleFlow](NibbleFlow/index.md) and [UltimateFlow](UltimateFlow/index.md) are complete pages to learn from.
 
 ---
 
@@ -49,11 +49,11 @@ Everything between the `---` lines at the top of `index.md` is YAML. Only `title
 | `authors` | List of `name`, optional `url`, `affiliations: [1, 2]`, and `note: "*"`. |
 | `affiliations` | List of institutions. Superscript numbers appear automatically when there is more than one. |
 | `author_notes` | Line under the affiliations, e.g. `"*Equal contribution"`. |
-| `links` | Buttons: `text`, `url`, `icon`. The same icons appear in the footer. The usual set, in this order: arXiv (or Paper), Results (`#results`), Video (`#video` or YouTube), Code, BibTeX (`#BibTeX`). For something not released yet, write `(Coming Soon)` in the text and use `url: "#coming-soon"`: the button is dimmed and not clickable. |
+| `links` | Buttons: `text`, `url`, `icon`. The same icons appear in the footer. The usual set, in this order: arXiv (or Paper), Results (`#results`), Video (`#video` or YouTube), Code, BibTeX (`#BibTeX`). For something not released yet, write `(Coming Soon)` in the text and use `url: "#coming-soon"`: the button is dimmed and not clickable. Once the paper is on arXiv, the arXiv button links to `https://arxiv.org/pdf/<id>`. |
 | `teaser` | A video or photo path (`static/videos/teaser.mp4`, `static/images/teaser.jpg`), or `video:` / `image:` / `youtube:` with optional `poster:` (videos only), `alt:` and `caption:`. |
 | `carousel` | List of videos and/or photos for the results strip. Every slot is 16:9 and media is cropped to fill it; `carousel_ratio: "4 / 3"` (or `"1 / 1"`, `"3 / 4"`) changes the shape. `carousel_slides: 2` shows two at a time (default 3). |
 | `math: true` | Needed for `$$...$$` equations to render. |
-| `bibtex` | Your BibTeX entry, after `bibtex: \|` and indented. A Copy button is added. |
+| `bibtex` | Your BibTeX entry, after `bibtex: \|` and indented. A Copy button is added. For a preprint, cite arXiv with `eprint`, `archivePrefix = {arXiv}`, `primaryClass` and `url = {https://arxiv.org/abs/<id>}` (the example page has it commented out). |
 | `dark_mode: false` | Always light for this page, with no toggle. |
 | `extra_css` / `extra_js` | Optional lists of a page's own stylesheet and script, e.g. `[static/page.css]`, for interactive pieces the building blocks do not cover. They load after the shared files, so use the `--pp-*` color variables to stay theme-aware. See `UltimateFlow/`. |
 
@@ -77,7 +77,7 @@ Any [Font Awesome 6 Free](https://fontawesome.com/search?o=r&m=free) or [Academi
 
 The body is ordinary Markdown:
 
-- `## Heading` starts a section and is centered with a gold underline, like Nerfies.
+- `## Heading` starts a section and is centered, with a thin gold line under it as wide as the heading. The title and the row of buttons get the same line.
 - `### Heading` starts a subsection.
 - Paragraphs, **bold**, *italics*, links, lists, tables, `code` and fenced code blocks all work as usual.
 - Equations go between `$$ ... $$`, either inside a sentence (inline) or on their own lines (displayed). They need `math: true` in the header.
@@ -121,6 +121,18 @@ What each one does:
 
 ```html
 <div class="key-idea"><strong>Key insight.</strong> The one thing to remember from the paper.</div>
+```
+
+**An update note** under the abstract, one line, when results changed after the paper (the paper and arXiv keep their numbers):
+
+```html
+<p class="update-note"><strong>Update, Dec 2, 2026:</strong> since arXiv v1.0 (error 0.60), YourMethod has been fine-tuned to reach 0.55.</p>
+```
+
+**Contact** at the end of the page, one rounded chip per address:
+
+```html
+<div class="pp-contact"><span class="pp-contact-label">Contact</span><a href="mailto:first.author@colorado.edu"><i class="fas fa-envelope" aria-hidden="true"></i><span>first.author@colorado.edu</span></a></div>
 ```
 
 **Anchors for the header buttons:** put `<div id="results"></div>` (or `video`) on its own line just before the section a button should jump to.

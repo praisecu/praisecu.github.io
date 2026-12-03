@@ -1529,3 +1529,102 @@ input[type="range"].slider::-moz-range-track {
   .content .pp-contact a { transition: none; }
   .content .pp-contact a:hover { transform: none; }
 }
+
+/* Update note under the abstract: one line at the size of the body text, in the
+   muted color with a bold lead (Chahat, 2026-12-02). */
+.content .update-note {
+  margin: 1.1rem 0 0;
+  color: var(--pp-muted);
+}
+.content .update-note strong { color: var(--pp-ink); }
+
+/* Follow row under the header buttons (`follow:` in the front matter, Chahat,
+   2026-12-03): smaller, quieter chips than the buttons above. */
+.publication-follow {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 0.9rem;
+}
+.publication-follow a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.38rem 0.95rem;
+  border: 1px solid var(--pp-border);
+  border-radius: 999px;
+  background: var(--pp-surface);
+  color: var(--pp-muted);
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+.publication-follow a i { color: var(--pp-title-gold); font-size: 0.95em; }
+.publication-follow a:hover,
+.publication-follow a:focus-visible {
+  border-color: var(--pp-title-gold);
+  color: var(--pp-ink);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px var(--pp-shadow);
+}
+
+/* YouTube video without the YouTube chrome until it plays: the poster, a soft
+   shade and a frosted play button (Chahat, 2026-12-03). */
+.yt-facade-play {
+  position: absolute;
+  inset: 0;
+  display: block;
+  overflow: hidden;
+  cursor: pointer;
+}
+.yt-facade-play img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s ease;
+}
+.yt-facade-play::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 0) 35%, rgba(0, 0, 0, 0.28));
+  pointer-events: none;
+}
+.yt-facade-btn {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  top: 50%;
+  width: 4.6rem;
+  height: 4.6rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  background: rgba(255, 255, 255, 0.16);
+  -webkit-backdrop-filter: blur(12px) saturate(150%);
+  backdrop-filter: blur(12px) saturate(150%);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+  transform: translate(-50%, -50%);
+  transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+}
+.yt-facade-btn svg { width: 1.75rem; height: 1.75rem; margin-left: 0.2rem; fill: #fff; }
+.yt-facade-play:hover img { transform: scale(1.02); }
+.yt-facade-play:hover .yt-facade-btn,
+.yt-facade-play:focus-visible .yt-facade-btn {
+  transform: translate(-50%, -50%) scale(1.08);
+  background: rgba(207, 184, 124, 0.85);
+  border-color: rgba(207, 184, 124, 1);
+}
+.yt-facade-play:focus-visible { outline: 2px solid var(--pp-gold); outline-offset: -2px; }
+@media (max-width: 600px) {
+  .yt-facade-btn { width: 3.6rem; height: 3.6rem; }
+  .yt-facade-btn svg { width: 1.4rem; height: 1.4rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .publication-follow a, .yt-facade-play img, .yt-facade-btn { transition: none; }
+  .publication-follow a:hover, .yt-facade-play:hover img { transform: none; }
+}

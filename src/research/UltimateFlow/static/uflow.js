@@ -33,13 +33,13 @@
   var SCENES = [
     { id: "mountain", title: "Mountain Road", sub: "Test, Fast Motion", frames: 160,
       left: ["frame", "events", "eraft", "idnet", "bflow", "evo"],
-      epe: { eraft: 1.39, idnet: 1.25, bflow: 1.11, evo: 1.36, ours: 0.91 } },
+      epe: { eraft: 1.39, idnet: 1.25, bflow: 1.11, evo: 1.36, ours: 0.76 } },
     { id: "tunnel", title: "Tunnel", sub: "Test, Dark Frames", frames: 112,
       left: ["frame", "events", "eraft", "idnet", "bflow", "evo"],
-      epe: { eraft: 1.39, idnet: 1.25, bflow: 1.11, evo: 1.36, ours: 0.91 } },
+      epe: { eraft: 1.39, idnet: 1.25, bflow: 1.11, evo: 1.36, ours: 0.76 } },
     { id: "night", title: "City at Night", sub: "Test, Low Light", frames: 160,
       left: ["frame", "events", "eraft", "idnet", "bflow", "evo"],
-      epe: { eraft: 0.61, idnet: 0.60, bflow: 0.54, evo: 0.57, ours: 0.48 } },
+      epe: { eraft: 0.61, idnet: 0.60, bflow: 0.54, evo: 0.57, ours: 0.47 } },
     { id: "street", title: "Street", sub: "Validation, With GT", frames: 100,
       left: ["frame", "events", "eraft", "idnet", "bflow", "evo", "gt"],
       epe: {} }

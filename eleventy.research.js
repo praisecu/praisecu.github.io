@@ -295,16 +295,23 @@ export default function researchProjectPages(eleventyConfig) {
     return `<div class="carousel results-carousel" data-slides="${slides}"${style}>${slots}</div>`;
   });
 
-  /* {% youtube id="MrKrnHhk8IA" %}, the part after v= in the URL */
-  eleventyConfig.addShortcode("youtube", (...args) => {
+  /* {% youtube id="MrKrnHhk8IA" %}, the part after v= in the URL.
+     Shows a poster with a play button and no YouTube branding; a click swaps in
+     the player (project.js). Optional poster="static/images/video.jpg", else the
+     video's YouTube thumbnail. Without JavaScript the link opens YouTube. */
+  eleventyConfig.addShortcode("youtube", function (...args) {
+    const url = resolverFor(this.page);
     const o = options(args, ["id"]);
+    const id = escapeAttr(o.id);
     const title = escapeAttr(o.title || "Video");
+    const poster = o.poster ? escapeAttr(url(o.poster)) : `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
 
     return (
-      '<div class="publication-video">' +
-      `<iframe src="https://www.youtube.com/embed/${escapeAttr(o.id)}?rel=0" title="${title}" ` +
-      'frameborder="0" allow="autoplay; encrypted-media; picture-in-picture" ' +
-      'allowfullscreen loading="lazy"></iframe></div>'
+      `<div class="publication-video yt-facade" data-yt="${id}" data-title="${title}">` +
+      `<a class="yt-facade-play" href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener" aria-label="Play video: ${title}">` +
+      `<img src="${poster}" alt="" loading="lazy" decoding="async">` +
+      '<span class="yt-facade-btn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.2v13.6L19 12z"/></svg></span>' +
+      '</a></div>'
     );
   });
 

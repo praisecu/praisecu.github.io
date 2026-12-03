@@ -130,6 +130,25 @@
     renderMath();
   }
 
+  /* ---- YouTube: a click on the poster swaps in the player ---------------- */
+  document.querySelectorAll(".yt-facade").forEach(function (box) {
+    var link = box.querySelector(".yt-facade-play");
+    if (!link) return;
+    link.addEventListener("click", function (e) {
+      e.preventDefault();
+      var f = document.createElement("iframe");
+      f.src = "https://www.youtube-nocookie.com/embed/" + box.getAttribute("data-yt") +
+        "?autoplay=1&rel=0&playsinline=1&iv_load_policy=3&color=white";
+      f.title = box.getAttribute("data-title") || "Video";
+      f.setAttribute("frameborder", "0");
+      f.setAttribute("allow", "autoplay; encrypted-media; picture-in-picture; fullscreen");
+      f.setAttribute("allowfullscreen", "");
+      box.classList.add("is-playing");
+      link.replaceWith(f);
+      f.focus();
+    });
+  });
+
   /* ---- bulma-slider styling for range inputs --------------------------- */
   if (window.bulmaSlider) bulmaSlider.attach();
 })();
