@@ -364,18 +364,18 @@
       ["STFlow†", "E+I", 0.630, 7.93, 2.61, 1.45, 2.29, [10, 14, "start"]],
       ["EDCPT†", "E+I", 0.625, 6.87, 2.35, 1.52, 2.17, [-11, 13, "end"]],
       ["E-WAVE†", "E+I", 0.623, 7.26, 2.54, 1.56, 2.24, [-11, -5, "end"]],
-      ["UltimateFlow† (E+I), 5-model ensemble", "E+I", 0.529, 5.413, 1.676, 0.932, 2.04, [14, 18, "start", "UltimateFlow (E+I)"]]
+      ["UltimateFlow† (E+I), 7-model ensemble", "E+I", 0.525, 5.399, 1.658, 0.916, 2.031, [14, 18, "start", "UltimateFlow (E+I)"]]
     ];
 
     var W = 720, H = 436, m = { l: 70, r: 20, t: 16, b: 58 };
-    var x0 = 0.52, x1 = 0.82, y0 = 0.8, y1 = 2.9;
+    var x0 = 0.50, x1 = 0.82, y0 = 0.8, y1 = 2.9;
     function sx(v) { return m.l + (v - x0) / (x1 - x0) * (W - m.l - m.r); }
     function sy(v) { return H - m.b - (v - y0) / (y1 - y0) * (H - m.t - m.b); }
 
     var chart = svg("svg", { viewBox: "0 0 " + W + " " + H, role: "img",
-      "aria-label": "DSEC-Flow test server: endpoint error against 3-pixel error for every published method. UltimateFlow is at the lower left with 0.529 EPE and 0.932 percent 3PE." });
+      "aria-label": "DSEC-Flow test server: endpoint error against 3-pixel error for every published method. UltimateFlow is at the lower left with 0.525 EPE and 0.916 percent 3PE." });
     var v;
-    for (v = 0.55; v < x1 + 1e-6; v += 0.05) {
+    for (v = 0.50; v < x1 + 1e-6; v += 0.05) {
       chart.appendChild(svg("line", { class: "uf-grid", x1: sx(v), x2: sx(v), y1: sy(y0), y2: sy(y1) }));
       chart.appendChild(svg("text", { class: "uf-tick", x: sx(v), y: sy(y0) + 21, "text-anchor": "middle", text: v.toFixed(2) }));
     }
@@ -456,7 +456,7 @@
     }
   })();
 
-  /* ---- From 0.759 to 0.529, one server evaluation per step --------------- */
+  /* ---- From 0.759 to 0.525, one server evaluation per step --------------- */
   (function () {
     var root = document.getElementById("uf-stack");
     if (!root) return;
@@ -476,7 +476,8 @@
       [0.564, "Two large-motion models", "Average two models that are also trained on intervals of 200 and 300 ms."],
       [0.554, "5-model ensemble (arXiv v1.0)", "Average five models that use three sets of guide inputs. This is the result reported in arXiv v1.0."],
       [0.538, "Fast rural drives", "Fine-tune the four models on the official training sequences plus four fast rural DSEC drives (interlaken_00_d to g), with flow labels built like the official ones, from the dataset's LiDAR disparity and camera motion."],
-      [0.529, "Three inference scales", "Run every model at 0.75x, 1x (counted twice) and 1.25x instead of 0.75x and 1x, with one pipeline for every test frame. 1 out of 39 entries on the benchmark, as of Dec 2, 2026."]
+      [0.529, "Three inference scales", "Run every model at 0.75x, 1x (counted twice) and 1.25x instead of 0.75x and 1x, with one pipeline for every test frame."],
+      [0.525, "Two more models", "Add two models trained independently on the same data, for seven models in the average. 1 out of 39 entries on the benchmark, as of Dec 2, 2026."]
     ];
     var SPLIT = 6;                       /* first dense-guidance step */
     var current = steps.length - 1;
@@ -488,7 +489,7 @@
     function sy(v) { return H - m.b - (v - y0) / (y1 - y0) * (H - m.t - m.b); }
 
     var chart = svg("svg", { viewBox: "0 0 " + W + " " + H, role: "group",
-      "aria-label": "Test-server EPE after each change, from 0.759 for the event-only model to 0.529 for the 5-model ensemble with three inference scales." });
+      "aria-label": "Test-server EPE after each change, from 0.759 for the event-only model to 0.525 for the 7-model ensemble with three inference scales." });
     var mid = (sx(SPLIT - 1) + sx(SPLIT)) / 2;
     chart.appendChild(svg("rect", { class: "uf-band-a", x: m.l, y: m.t - 22, width: mid - m.l - 3, height: H - m.b - m.t + 22, rx: 12 }));
     chart.appendChild(svg("rect", { class: "uf-band-b", x: mid + 3, y: m.t - 22, width: W - m.r - mid - 3, height: H - m.b - m.t + 22, rx: 12 }));
