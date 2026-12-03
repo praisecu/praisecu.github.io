@@ -1,7 +1,7 @@
 ---
 title: "UltimateFlow: Frame-Guided Event Optical Flow with Depth Foundation Priors"
 title_html: '<span class="uf-accent">UltimateFlow</span>: Frame-Guided Event Optical Flow with Depth Foundation Priors'
-description: "UltimateFlow gives a frozen RGB optical flow network to an event-based estimator as a dense input and a starting point, instead of blending the two at the output. It ranks first on the DSEC-Flow benchmark with an endpoint error of 0.529."
+description: "UltimateFlow gives a frozen RGB optical flow network to an event-based estimator as a dense input and a starting point, instead of blending the two at the output. It ranks first on the DSEC-Flow benchmark with an endpoint error of 0.525."
 image: static/images/social.jpg
 keywords: [event camera, optical flow, event-based vision, depth foundation models, sensor fusion, DSEC, MVSEC, UltimateFlow]
 
@@ -65,14 +65,14 @@ bibtex: |
 </div>
 <div class="uf-fact">
 <span class="uf-fact-kicker">Endpoint Error</span>
-<span class="uf-fact-num">0.529<small>px</small></span>
+<span class="uf-fact-num">0.525<small>px</small></span>
 <span class="uf-fact-viz" aria-hidden="true">
 <span class="uf-fbar" style="--w: 100%"><span>E&#8209;RAFT</span><span>0.788</span><i></i></span>
 <span class="uf-fbar" style="--w: 91.2%"><span>IDNet</span><span>0.719</span><i></i></span>
 <span class="uf-fbar" style="--w: 79.9%"><span>STFlow</span><span>0.630</span><i></i></span>
-<span class="uf-fbar is-ours" style="--w: 67.1%"><span>UltimateFlow</span><span>0.529</span><i></i></span>
+<span class="uf-fbar is-ours" style="--w: 66.6%"><span>UltimateFlow</span><span>0.525</span><i></i></span>
 </span>
-<span class="uf-fact-text">15% below the best published method.</span>
+<span class="uf-fact-text">16% below the best published method.</span>
 </div>
 <div class="uf-fact">
 <span class="uf-fact-kicker">Visual Odometry</span>
@@ -108,9 +108,9 @@ bibtex: |
 
 ## Abstract
 
-Event cameras capture fast motion and extreme lighting where frame cameras fail, making event-based optical flow essential for agile robots and autonomous driving. Since events vanish in static and untextured regions, recent methods fuse them with RGB frames. However, current fusion methods are only marginally better than using events alone. In this paper, we introduce **UltimateFlow**, which rethinks how frames should be used for event-based optical flow. Rather than fusing frame features, we utilize a frozen RGB optical flow network, built on a depth foundation model, to provide an initial flow estimate and a per-pixel reliability map. A recurrent event-based estimator, built on an event depth foundation model, then refines this estimate without requiring additional labels. UltimateFlow achieves state-of-the-art results on the DSEC optical flow benchmark, ranking first of 39 entries with an endpoint error (EPE) of 0.529.
+Event cameras capture fast motion and extreme lighting where frame cameras fail, making event-based optical flow essential for agile robots and autonomous driving. Since events vanish in static and untextured regions, recent methods fuse them with RGB frames. However, current fusion methods are only marginally better than using events alone. In this paper, we introduce **UltimateFlow**, which rethinks how frames should be used for event-based optical flow. Rather than fusing frame features, we utilize a frozen RGB optical flow network, built on a depth foundation model, to provide an initial flow estimate and a per-pixel reliability map. A recurrent event-based estimator, built on an event depth foundation model, then refines this estimate without requiring additional labels. UltimateFlow achieves state-of-the-art results on the DSEC optical flow benchmark, ranking first of 39 entries with an endpoint error (EPE) of 0.525.
 
-<p class="uf-note uf-update"><strong>Update, Dec 2, 2026:</strong> since the arXiv version (EPE 0.554 px), UltimateFlow has been fine-tuned to reach an EPE of 0.529 px.</p>
+<p class="uf-note uf-update"><strong>Update, Dec 2, 2026:</strong> since the arXiv version (EPE 0.554 px), UltimateFlow has been fine-tuned to reach an EPE of 0.525 px.</p>
 
 <div id="explore"></div>
 
