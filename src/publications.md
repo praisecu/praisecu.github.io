@@ -68,7 +68,7 @@ publications:
     date: "arXiv · Oct 2026"
     year: 2026
     image: "/research/TinyFlow/static/images/card.jpg"
-    primary_url: "https://arxiv.org/abs/2610.33338"
+    primary_url: "/research/TinyFlow"
     venue: "arXiv:2610.33338"
     authors: "Xiao'ao Song, Chahat Deep Singh"
     links:
