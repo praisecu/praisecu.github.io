@@ -4,7 +4,7 @@ noindex: true
 eleventyExcludeFromCollections: true
 
 title: "TinyGMFlow: Learning Edge Optical Flow via Global Matching and Iterative Warping"
-title_html: '<span class="title-gold">TinyGM</span>Flow: Learning Edge Optical Flow via Global Matching and Iterative Warping'
+title_html: '<span class="tgm-accent">TinyGM</span>Flow: Learning Edge Optical Flow via Global Matching and Iterative Warping'
 description: "TinyGMFlow is a 0.70M-parameter optical flow network that matches every pixel against the whole second frame and then warps and refines the flow, with only operators that edge accelerators support. In INT4 on a Hailo-10H it reaches 3.76/5.24 EPE on Sintel Clean/Final."
 keywords: [optical flow, edge AI, Hailo-10H, global matching, warping, 4-bit quantization, INT4, iterative refinement, tiny robots, TinyGMFlow]
 
@@ -44,6 +44,9 @@ math: true
 ---
 
 <style>
+:root { --tgm-rose: #d6336c; --tgm-rose-text: #c2255c; }
+:root[data-theme="dark"] { --tgm-rose: #f06595; --tgm-rose-text: #f783ac; }
+.publication-title .tgm-accent { color: var(--tgm-rose-text); }
 .content .tgm-paper .media-figure img {
   box-sizing: border-box;
   padding: clamp(6px, 1.5vw, 16px);
@@ -92,7 +95,7 @@ Drag the true match anywhere in the second frame, then step through the iteratio
 </div>
 </div>
 <div class="tf-range-row tgm-iter-row"><label for="tgm-iter">Step</label><input type="range" id="tgm-iter" min="0" max="3" value="0"><output id="tgm-iter-out"></output></div>
-<figcaption>Black dot: the pixel <em>x</em>. Gold star: its true match. Orange: the fixed window. Purple: global matching (shade) and the warped window around the current estimate (ring).</figcaption>
+<figcaption>Black dot: the pixel <em>x</em>. Gold star: its true match. Orange: the fixed window. Rose: global matching (shade) and the warped window around the current estimate (ring).</figcaption>
 </figure>
 
 <style>
@@ -101,12 +104,12 @@ Drag the true match anywhere in the second frame, then step through the iteratio
 #tgm-widget .tgm-panel-title { font-weight: 700; font-size: 0.92rem; margin-bottom: 0.4rem; color: var(--pp-ink); display: flex; align-items: center; gap: 0.45rem; }
 #tgm-widget .tgm-swatch { width: 0.8rem; height: 0.8rem; border-radius: 3px; display: inline-block; }
 #tgm-widget .tgm-sw-fixed { background: var(--tf-orange); }
-#tgm-widget .tgm-sw-ours { background: var(--tf-purple); }
+#tgm-widget .tgm-sw-ours { background: var(--tgm-rose); }
 #tgm-widget .tgm-svg { touch-action: none; cursor: crosshair; border-radius: var(--pp-radius-md); }
 #tgm-widget .tgm-svg:focus-visible { outline: 2px solid var(--pp-gold); outline-offset: 3px; }
 #tgm-widget .tf-status { margin-top: 0.5rem; padding: 0.45rem 0.7rem; font-size: 0.84rem; min-height: 3.2em; }
 #tgm-widget .tgm-iter-row { grid-template-columns: 3rem minmax(0, 1fr) 11rem; margin-top: 0.8rem; }
-#tgm-widget .tgm-iter-row input[type="range"] { accent-color: var(--tf-purple); }
+#tgm-widget .tgm-iter-row input[type="range"] { accent-color: var(--tgm-rose); }
 #tgm-widget .tgm-iter-row output { font-weight: 600; font-size: 0.85rem; text-align: left; }
 #tgm-widget figcaption { margin-top: 0.6rem; font-size: 0.84rem; }
 @media (max-width: 640px) { #tgm-widget .tgm-panels { grid-template-columns: minmax(0, 1fr); } #tgm-widget .tgm-iter-row { grid-template-columns: 3rem minmax(0, 1fr); } #tgm-widget .tgm-iter-row output { grid-column: 1 / -1; } }
@@ -188,17 +191,17 @@ Drag the true match anywhere in the second frame, then step through the iteratio
     for (var j = 0; j < N; j++) for (var i = 0; i < N; i++) {
       var dx = i - C - st.tx, dy = j - C - st.ty, w = Math.exp(-(dx * dx + dy * dy) / 2.2);
       el("rect", { x: i * cell + 1, y: j * cell + 1, width: cell - 2, height: cell - 2, rx: 3, fill: "var(--tf-grid)" }, svg);
-      if (st.k === 0 && w > 0.02) el("rect", { x: i * cell + 1, y: j * cell + 1, width: cell - 2, height: cell - 2, rx: 3, fill: "var(--tf-purple)", "fill-opacity": (0.12 + 0.75 * w).toFixed(2) }, svg);
+      if (st.k === 0 && w > 0.02) el("rect", { x: i * cell + 1, y: j * cell + 1, width: cell - 2, height: cell - 2, rx: 3, fill: "var(--tgm-rose)", "fill-opacity": (0.12 + 0.75 * w).toFixed(2) }, svg);
     }
     if (st.k === 0) {
-      el("rect", { x: 1, y: 1, width: N * cell - 2, height: N * cell - 2, fill: "none", stroke: "var(--tf-purple)", "stroke-width": 2, "stroke-dasharray": "6 4", rx: 6 }, svg);
+      el("rect", { x: 1, y: 1, width: N * cell - 2, height: N * cell - 2, fill: "none", stroke: "var(--tgm-rose)", "stroke-width": 2, "stroke-dasharray": "6 4", rx: 6 }, svg);
     } else {
       var c = path[st.k - 1];
       el("rect", { x: px(c[0]) - (R_LOC + 0.5) * cell, y: px(c[1]) - (R_LOC + 0.5) * cell, width: (2 * R_LOC + 1) * cell, height: (2 * R_LOC + 1) * cell,
-        fill: "var(--tf-purple)", "fill-opacity": 0.22, stroke: "var(--tf-purple)", "stroke-width": 2.5, rx: 4 }, svg);
-      if (st.k >= 1) el("path", { d: "M" + px(0) + " " + px(0) + "L" + px(c[0]) + " " + px(c[1]), stroke: "var(--tf-purple)", "stroke-width": 1.4, "stroke-dasharray": "3 3", fill: "none" }, svg);
+        fill: "var(--tgm-rose)", "fill-opacity": 0.22, stroke: "var(--tgm-rose)", "stroke-width": 2.5, rx: 4 }, svg);
+      if (st.k >= 1) el("path", { d: "M" + px(0) + " " + px(0) + "L" + px(c[0]) + " " + px(c[1]), stroke: "var(--tgm-rose)", "stroke-width": 1.4, "stroke-dasharray": "3 3", fill: "none" }, svg);
     }
-    var u = path[st.k]; marks(svg, u, "var(--tf-purple)");
+    var u = path[st.k]; marks(svg, u, "var(--tgm-rose)");
     var err = dist(u, [st.tx, st.ty]), s = document.getElementById("tgm-status-ours");
     s.classList.remove("tf-bad");
     s.innerHTML = (st.k === 0 ? "<strong>Global matching.</strong> Every cell of the second frame is compared, so the match is found wherever it is. "
