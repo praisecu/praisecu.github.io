@@ -74,6 +74,163 @@ We present **TinyGMFlow**, an edge optical flow network that removes both limits
 
 </div>
 
+## Find the Match, Then Follow It
+
+Drag the true match anywhere in the second frame, then step through the iterations. A fixed window stays centered on the pixel, so a match outside it is never reached. TinyGMFlow first matches against the whole frame, then warps the window to its estimate and refines locally.
+
+<figure class="tf-widget" id="tgm-widget">
+<div class="tgm-panels">
+<div class="tgm-panel">
+<div class="tgm-panel-title"><span class="tgm-swatch tgm-sw-fixed"></span>Fixed window (warp-free)</div>
+<svg class="tf-svg tgm-svg" id="tgm-svg-fixed" viewBox="0 0 260 260" tabindex="0" role="img" aria-label="Fixed search window around the pixel. Drag to move the true match."></svg>
+<div class="tf-status" id="tgm-status-fixed"></div>
+</div>
+<div class="tgm-panel">
+<div class="tgm-panel-title"><span class="tgm-swatch tgm-sw-ours"></span>TinyGMFlow</div>
+<svg class="tf-svg tgm-svg" id="tgm-svg-ours" viewBox="0 0 260 260" tabindex="0" role="img" aria-label="Global matching and warped window. Drag to move the true match."></svg>
+<div class="tf-status" id="tgm-status-ours"></div>
+</div>
+</div>
+<div class="tf-range-row tgm-iter-row"><label for="tgm-iter">Step</label><input type="range" id="tgm-iter" min="0" max="3" value="0"><output id="tgm-iter-out"></output></div>
+<figcaption>Black dot: the pixel <em>x</em>. Gold star: its true match. Orange: the fixed window. Purple: global matching (shade) and the warped window around the current estimate (ring).</figcaption>
+</figure>
+
+<style>
+#tgm-widget { max-width: 720px; margin-left: auto; margin-right: auto; padding: 1rem; }
+#tgm-widget .tgm-panels { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1rem; }
+#tgm-widget .tgm-panel-title { font-weight: 700; font-size: 0.92rem; margin-bottom: 0.4rem; color: var(--pp-ink); display: flex; align-items: center; gap: 0.45rem; }
+#tgm-widget .tgm-swatch { width: 0.8rem; height: 0.8rem; border-radius: 3px; display: inline-block; }
+#tgm-widget .tgm-sw-fixed { background: var(--tf-orange); }
+#tgm-widget .tgm-sw-ours { background: var(--tf-purple); }
+#tgm-widget .tgm-svg { touch-action: none; cursor: crosshair; border-radius: var(--pp-radius-md); }
+#tgm-widget .tgm-svg:focus-visible { outline: 2px solid var(--pp-gold); outline-offset: 3px; }
+#tgm-widget .tf-status { margin-top: 0.5rem; padding: 0.45rem 0.7rem; font-size: 0.84rem; min-height: 3.2em; }
+#tgm-widget .tgm-iter-row { grid-template-columns: 3rem minmax(0, 1fr) 11rem; margin-top: 0.8rem; }
+#tgm-widget .tgm-iter-row input[type="range"] { accent-color: var(--tf-purple); }
+#tgm-widget .tgm-iter-row output { font-weight: 600; font-size: 0.85rem; text-align: left; }
+#tgm-widget figcaption { margin-top: 0.6rem; font-size: 0.84rem; }
+@media (max-width: 640px) { #tgm-widget .tgm-panels { grid-template-columns: minmax(0, 1fr); } #tgm-widget .tgm-iter-row { grid-template-columns: 3rem minmax(0, 1fr); } #tgm-widget .tgm-iter-row output { grid-column: 1 / -1; } }
+</style>
+
+<script>
+(function () {
+  "use strict";
+  var NS = "http://www.w3.org/2000/svg";
+  var root = document.getElementById("tgm-widget"); if (!root) return;
+  var N = 13, C = 6, cell = 20, R_FIX = 2, R_LOC = 1;
+  var STEPS = ["Start", "Iteration 1", "Iteration 2", "Iteration 3"];
+  var st = { tx: 4.4, ty: -3.3, k: 0 };
+  var iter = document.getElementById("tgm-iter");
+  function el(tag, attrs, parent, text) {
+    var e = document.createElementNS(NS, tag);
+    for (var a in attrs) e.setAttribute(a, attrs[a]);
+    if (text !== undefined) e.textContent = text;
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  function clear(svg) { while (svg.firstChild) svg.removeChild(svg.firstChild); }
+  function px(v) { return (C + v) * cell + cell / 2; }
+  function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+  function dist(a, b) { return Math.hypot(a[0] - b[0], a[1] - b[1]); }
+
+  /* Fixed window: correlation only within +-R_FIX of x, refinement moves toward the best cell inside it. */
+  function fixedPath() {
+    var best = [clamp(st.tx, -R_FIX, R_FIX), clamp(st.ty, -R_FIX, R_FIX)];
+    var u = [0, 0], path = [u.slice()];
+    for (var k = 1; k <= 3; k++) { u = [u[0] + 0.65 * (best[0] - u[0]), u[1] + 0.65 * (best[1] - u[1])]; path.push(u.slice()); }
+    return path;
+  }
+  /* TinyGMFlow: global matching gives u0 (softmax expectation, slightly pulled to the mean), then warp + local refinement. */
+  function oursPath() {
+    var u = [st.tx * 0.82 + 0.35, st.ty * 0.82 - 0.3], path = [u.slice()];
+    for (var k = 1; k <= 3; k++) {
+      var d = [st.tx - u[0], st.ty - u[1]];
+      var stepx = clamp(0.7 * d[0], -R_LOC - 0.5, R_LOC + 0.5), stepy = clamp(0.7 * d[1], -R_LOC - 0.5, R_LOC + 0.5);
+      u = [u[0] + stepx, u[1] + stepy]; path.push(u.slice());
+    }
+    return path;
+  }
+  function grid(svg) {
+    for (var j = 0; j < N; j++) for (var i = 0; i < N; i++)
+      el("rect", { x: i * cell + 1, y: j * cell + 1, width: cell - 2, height: cell - 2, rx: 3, fill: "var(--tf-grid)" }, svg);
+  }
+  function marks(svg, u, color) {
+    var x0 = px(0), y0 = px(0);
+    el("circle", { cx: px(st.tx), cy: px(st.ty), r: 8, fill: "none", stroke: "var(--pp-gold)", "stroke-width": 2, "stroke-dasharray": "3 2" }, svg);
+    el("path", { d: star(px(st.tx), px(st.ty), 7, 3), fill: "var(--pp-gold)", stroke: "var(--pp-ink)", "stroke-width": 1 }, svg);
+    el("line", { x1: x0, y1: y0, x2: px(u[0]), y2: px(u[1]), stroke: color, "stroke-width": 2.4 }, svg);
+    el("circle", { cx: px(u[0]), cy: px(u[1]), r: 4.5, fill: color, stroke: "var(--pp-ink)", "stroke-width": 1 }, svg);
+    el("circle", { cx: x0, cy: y0, r: 4.5, fill: "var(--pp-ink)" }, svg);
+    el("text", { x: x0 - 7, y: y0 - 6, "text-anchor": "end", "font-size": 12, class: "tf-strong" }, svg, "x");
+  }
+  function star(cx, cy, ro, ri) {
+    var d = "";
+    for (var i = 0; i < 10; i++) {
+      var r = i % 2 ? ri : ro, a = -Math.PI / 2 + i * Math.PI / 5;
+      d += (i ? "L" : "M") + (cx + r * Math.cos(a)).toFixed(1) + " " + (cy + r * Math.sin(a)).toFixed(1);
+    }
+    return d + "Z";
+  }
+  function drawFixed() {
+    var svg = document.getElementById("tgm-svg-fixed"); clear(svg); grid(svg);
+    el("rect", { x: px(-R_FIX) - cell / 2, y: px(-R_FIX) - cell / 2, width: (2 * R_FIX + 1) * cell, height: (2 * R_FIX + 1) * cell,
+      fill: "var(--tf-orange)", "fill-opacity": 0.28, stroke: "var(--tf-orange)", "stroke-width": 2.5, rx: 4 }, svg);
+    var u = fixedPath()[st.k]; marks(svg, u, "var(--tf-orange)");
+    var inside = Math.abs(st.tx) <= R_FIX + 0.5 && Math.abs(st.ty) <= R_FIX + 0.5;
+    var err = dist(u, [st.tx, st.ty]), s = document.getElementById("tgm-status-fixed");
+    s.classList.toggle("tf-bad", !inside);
+    s.innerHTML = (inside ? "<strong>Inside the window.</strong> " : "<strong>Out of reach.</strong> The window never moves, so the estimate stops at its border. ") +
+      "Error " + err.toFixed(1) + " cells.";
+  }
+  function drawOurs() {
+    var svg = document.getElementById("tgm-svg-ours"); clear(svg);
+    var path = oursPath();
+    for (var j = 0; j < N; j++) for (var i = 0; i < N; i++) {
+      var dx = i - C - st.tx, dy = j - C - st.ty, w = Math.exp(-(dx * dx + dy * dy) / 2.2);
+      el("rect", { x: i * cell + 1, y: j * cell + 1, width: cell - 2, height: cell - 2, rx: 3, fill: "var(--tf-grid)" }, svg);
+      if (st.k === 0 && w > 0.02) el("rect", { x: i * cell + 1, y: j * cell + 1, width: cell - 2, height: cell - 2, rx: 3, fill: "var(--tf-purple)", "fill-opacity": (0.12 + 0.75 * w).toFixed(2) }, svg);
+    }
+    if (st.k === 0) {
+      el("rect", { x: 1, y: 1, width: N * cell - 2, height: N * cell - 2, fill: "none", stroke: "var(--tf-purple)", "stroke-width": 2, "stroke-dasharray": "6 4", rx: 6 }, svg);
+    } else {
+      var c = path[st.k - 1];
+      el("rect", { x: px(c[0]) - (R_LOC + 0.5) * cell, y: px(c[1]) - (R_LOC + 0.5) * cell, width: (2 * R_LOC + 1) * cell, height: (2 * R_LOC + 1) * cell,
+        fill: "var(--tf-purple)", "fill-opacity": 0.22, stroke: "var(--tf-purple)", "stroke-width": 2.5, rx: 4 }, svg);
+      if (st.k >= 1) el("path", { d: "M" + px(0) + " " + px(0) + "L" + px(c[0]) + " " + px(c[1]), stroke: "var(--tf-purple)", "stroke-width": 1.4, "stroke-dasharray": "3 3", fill: "none" }, svg);
+    }
+    var u = path[st.k]; marks(svg, u, "var(--tf-purple)");
+    var err = dist(u, [st.tx, st.ty]), s = document.getElementById("tgm-status-ours");
+    s.classList.remove("tf-bad");
+    s.innerHTML = (st.k === 0 ? "<strong>Global matching.</strong> Every cell of the second frame is compared, so the match is found wherever it is. "
+      : "<strong>Warp and refine.</strong> The window is recentered on the current estimate and the flow is refined locally. ") +
+      "Error " + err.toFixed(1) + " cells.";
+  }
+  function draw() {
+    document.getElementById("tgm-iter-out").textContent = STEPS[st.k] + (st.k === 0 ? " (initial flow)" : "");
+    drawFixed(); drawOurs();
+  }
+  function setFromEvent(svg, ev) {
+    var pt = svg.createSVGPoint(); pt.x = ev.clientX; pt.y = ev.clientY;
+    var p = pt.matrixTransform(svg.getScreenCTM().inverse());
+    st.tx = clamp(p.x / cell - C - 0.5, -C, C); st.ty = clamp(p.y / cell - C - 0.5, -C, C);
+    draw();
+  }
+  ["tgm-svg-fixed", "tgm-svg-ours"].forEach(function (id) {
+    var svg = document.getElementById(id), dragging = false;
+    svg.addEventListener("pointerdown", function (e) { dragging = true; svg.setPointerCapture(e.pointerId); setFromEvent(svg, e); });
+    svg.addEventListener("pointermove", function (e) { if (dragging) setFromEvent(svg, e); });
+    svg.addEventListener("pointerup", function () { dragging = false; });
+    svg.addEventListener("keydown", function (e) {
+      var m = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
+      if (!m) return; e.preventDefault();
+      st.tx = clamp(st.tx + m[0], -C, C); st.ty = clamp(st.ty + m[1], -C, C); draw();
+    });
+  });
+  iter.addEventListener("input", function () { st.k = +iter.value; draw(); });
+  draw();
+})();
+</script>
+
 ### Global Matching on the Accelerator
 
 At 1/32, every pixel is matched against the whole second frame, as in GMFlow. With so few tokens (448 per frame at 448×1024), the attention is global and single-headed, and the flow is the expected position of the match minus the pixel's own position:
