@@ -54,6 +54,22 @@ let suppressClick = false;
       );
     });
 
+    // A video slide starts over when it is shown and rests while hidden.
+    slides.forEach((slide, slideIndex) => {
+      const video = slide.querySelector("video");
+
+      if (!video) {
+        return;
+      }
+
+      if (slideIndex === currentIndex && !prefersReducedMotion) {
+        video.currentTime = 0;
+        video.play().catch(() => {});
+      } else {
+        video.pause();
+      }
+    });
+
     indicators.forEach((indicator, indicatorIndex) => {
       const isActive = indicatorIndex === currentIndex;
 
@@ -75,7 +91,7 @@ let suppressClick = false;
 
   function stopAutomaticRotation() {
     if (intervalId !== null) {
-      window.clearInterval(intervalId);
+      window.clearTimeout(intervalId);
       intervalId = null;
     }
   }
@@ -87,11 +103,40 @@ let suppressClick = false;
       return;
     }
 
-    intervalId = window.setInterval(
-      showNextSlide,
-      6500
-    );
+    // A video slide stays for one full play of its video.
+    const video = slides[currentIndex].querySelector("video");
+    const delay =
+      video && Number.isFinite(video.duration) && video.duration > 0
+        ? Math.max(6500, video.duration * 1000)
+        : 6500;
+
+    intervalId = window.setTimeout(() => {
+      showNextSlide();
+      startAutomaticRotation();
+    }, delay);
   }
+
+  // Once a video's length is known, give its slide the full play; with
+  // reduced motion the video rests on its poster.
+  slides.forEach((slide, slideIndex) => {
+    const video = slide.querySelector("video");
+
+    if (!video) {
+      return;
+    }
+
+    if (prefersReducedMotion) {
+      video.removeAttribute("autoplay");
+      video.pause();
+      return;
+    }
+
+    video.addEventListener("loadedmetadata", () => {
+      if (slideIndex === currentIndex && intervalId !== null) {
+        startAutomaticRotation();
+      }
+    });
+  });
 
   previousButton?.addEventListener("click", () => {
     showPreviousSlide();

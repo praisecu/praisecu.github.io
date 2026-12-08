@@ -3719,3 +3719,26 @@ html:not(#_) .news-feed a.news-entry__link:focus-visible {
       line-height: 1.25 !important;
   }
 }
+
+/* =========================================================
+   Video slides: a silent looping video in place of the image
+   ========================================================= */
+
+.home-carousel__image-link video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    background: #050600;
+}
+
+.home-carousel__image-link--contain video {
+    object-fit: contain;
+}
+
+@media (max-width: 650px) {
+    .home-carousel__image-link--contain video {
+      height: auto;
+  }
+}
