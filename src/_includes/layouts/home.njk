@@ -200,13 +200,26 @@
                 rel="noopener noreferrer"
                 aria-label="{{ slide.title }}"
               >
-                <img
-                  src="{{ slide.image }}"
-                  alt="{{ slide.alt }}"
-                  {% if not loop.first %}
-                    loading="lazy"
-                  {% endif %}
-                >
+                {% if slide.video %}
+                  <video
+                    src="{{ slide.video }}"
+                    poster="{{ slide.image }}"
+                    aria-label="{{ slide.alt }}"
+                    autoplay
+                    muted
+                    loop
+                    playsinline
+                    preload="{% if loop.first %}auto{% else %}metadata{% endif %}"
+                  ></video>
+                {% else %}
+                  <img
+                    src="{{ slide.image }}"
+                    alt="{{ slide.alt }}"
+                    {% if not loop.first %}
+                      loading="lazy"
+                    {% endif %}
+                  >
+                {% endif %}
               </a>
             </article>
           {% endfor %}

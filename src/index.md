@@ -13,6 +13,14 @@ hero_slides:
   #   fit: cover
 
 
+  - title: UltimateFlow ranks first on the DSEC-Flow optical flow benchmark
+    text_url: /research/UltimateFlow
+    image_url: /research/UltimateFlow
+    video: /img/slider/ultimateflow_banner.mp4
+    image: /img/slider/ultimateflow_banner_poster.jpg
+    alt: RGB camera, event camera and UltimateFlow optical flow on two drives, and its first rank on the DSEC-Flow benchmark
+    fit: contain
+
   - title: Insect-scale Autonomy Workshop | Held at IROS 2026 in Pittsburgh, PA
     text_url: https://insect-autonomy.github.io/
     image_url: https://insect-autonomy.github.io/
