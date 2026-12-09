@@ -13,14 +13,6 @@ hero_slides:
   #   fit: cover
 
 
-  - title: UltimateFlow ranks first on the DSEC-Flow optical flow benchmark
-    text_url: /research/UltimateFlow
-    image_url: /research/UltimateFlow
-    video: /img/slider/ultimateflow_banner_3x1.mp4?v=2
-    image: /img/slider/ultimateflow_banner_3x1_poster.jpg?v=2
-    alt: RGB camera, event camera and UltimateFlow optical flow on two drives, and its first rank on the DSEC-Flow benchmark
-    fit: cover
-
   - title: NibbleFlow brings accurate optical flow to 4-bit weights on the Hailo-8
     text_url: /research/NibbleFlow
     image_url: /research/NibbleFlow
@@ -28,6 +20,14 @@ hero_slides:
     image: /img/slider/nibbleflow_banner_3x1_poster.jpg?v=3
     alt: A drone flies through a TartanAir alley while the visual odometry path from the 4-bit optical flow of NibbleFlow is drawn next to the ground truth, beside the drone camera, the flow and a top-down map of both paths
     fit: contain
+
+  - title: UltimateFlow ranks first on the DSEC-Flow optical flow benchmark
+    text_url: /research/UltimateFlow
+    image_url: /research/UltimateFlow
+    video: /img/slider/ultimateflow_banner_3x1.mp4?v=2
+    image: /img/slider/ultimateflow_banner_3x1_poster.jpg?v=2
+    alt: RGB camera, event camera and UltimateFlow optical flow on two drives, and its first rank on the DSEC-Flow benchmark
+    fit: cover
 
   - title: Insect-scale Autonomy Workshop | Held at IROS 2026 in Pittsburgh, PA
     text_url: https://insect-autonomy.github.io/
