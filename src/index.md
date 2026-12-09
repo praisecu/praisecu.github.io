@@ -24,8 +24,8 @@ hero_slides:
   - title: NibbleFlow brings accurate optical flow to 4-bit weights on the Hailo-8
     text_url: /research/NibbleFlow
     image_url: /research/NibbleFlow
-    video: /img/slider/nibbleflow_banner_3x1.mp4?v=2
-    image: /img/slider/nibbleflow_banner_3x1_poster.jpg?v=2
+    video: /img/slider/nibbleflow_banner_3x1.mp4?v=3
+    image: /img/slider/nibbleflow_banner_3x1_poster.jpg?v=3
     alt: A drone flies through a TartanAir alley while the visual odometry path from the 4-bit optical flow of NibbleFlow is drawn next to the ground truth, beside the drone camera, the flow and a top-down map of both paths
     fit: contain
 
