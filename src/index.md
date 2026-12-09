@@ -24,10 +24,10 @@ hero_slides:
   - title: NibbleFlow brings accurate optical flow to 4-bit weights on the Hailo-8
     text_url: /research/NibbleFlow
     image_url: /research/NibbleFlow
-    video: /img/slider/nibbleflow_banner_3x1.mp4?v=1
-    image: /img/slider/nibbleflow_banner_3x1_poster.jpg?v=1
-    alt: RGB frames of a TartanAir alley, the 4-bit optical flow of NibbleFlow on the Hailo-8, and the visual odometry path it gives next to the ground truth
-    fit: cover
+    video: /img/slider/nibbleflow_banner_3x1.mp4?v=2
+    image: /img/slider/nibbleflow_banner_3x1_poster.jpg?v=2
+    alt: A drone flies through a TartanAir alley while the visual odometry path from the 4-bit optical flow of NibbleFlow is drawn next to the ground truth, beside the drone camera, the flow and a top-down map of both paths
+    fit: contain
 
   - title: Insect-scale Autonomy Workshop | Held at IROS 2026 in Pittsburgh, PA
     text_url: https://insect-autonomy.github.io/
